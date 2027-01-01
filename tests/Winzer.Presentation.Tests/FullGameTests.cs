@@ -98,8 +98,8 @@ public class FullGameTests
     {
         var session = NewSession(2, seed, target: target);
         var pilot = new AutoPilot { Adventurous = false };
-        var play = Task.Run(() => pilot.PlayToEnd(session));
-        var finished = await Task.WhenAny(play, Task.Delay(TimeSpan.FromSeconds(20))) == play;
+        var play = Task.Run(() => pilot.PlayToEnd(session), TestContext.Current.CancellationToken);
+        var finished = await Task.WhenAny(play, Task.Delay(TimeSpan.FromSeconds(20), TestContext.Current.CancellationToken)) == play;
         Assert.True(finished, $"hängt nach {pilot.Turns} Zügen: {RulesV2.TurnName(session.State)} Jahr {session.State.Year}, Sieger {session.State.WinnerId}, beendet {session.State.Finished}, vorbei {session.Over}");
         await play;
         Assert.True(session.Over,
