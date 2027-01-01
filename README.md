@@ -10,7 +10,7 @@ Rundenbasierte Weingut-Simulation – Neuauflage von [Tee.WinzerAI](https://gith
 - [docs/portierung.md](docs/portierung.md) – Regeln für die 1:1-Übertragung der TypeScript-Engine
 - [docs/gegner.md](docs/gegner.md) – die gelernten Computergegner und das Werkzeug dazu
 - [docs/oberflaeche.md](docs/oberflaeche.md) – Bausteine und Regeln der Oberfläche
-- [docs/leistung-drawnui.md](docs/leistung-drawnui.md) – Bildrate mit DrawnUi 1.10.8.25 und 1.10.8.26, warum das Spiel bei 1.10.8.25 bleibt
+- [docs/leistung-drawnui.md](docs/leistung-drawnui.md) – Bildrate mit DrawnUi 1.10.8.25, 1.10.8.26 und 1.11.0.16, warum das Spiel 1.10.8.26 übersprungen hat
 - [docs/mockups](docs/mockups) – Entwürfe
 
 ## Entwicklung

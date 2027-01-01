@@ -1,4 +1,27 @@
-# Bildrate: DrawnUi 1.10.8.25 und 1.10.8.26 im Vergleich
+# Bildrate: DrawnUi-Versionen im Vergleich
+
+## Nachtrag 01.01.2027: Umstieg auf 1.11.0.16
+
+**WinzerAI verwendet jetzt DrawnUi 1.11.0.16.** Der Einbruch von 1.10.8.26 tritt damit nicht mehr auf. Gemessen auf
+einem ARM64-Rechner mit 60 Hz, 1440 × 912 bei 200 %, .NET 11.0.1, Akku, `--takt wpf`, `--sekunden 3`, abwechselnd je
+drei Läufe (Mittelwerte):
+
+| Ansicht | 1.10.8.25 | 1.11.0.16 |
+|---|---|---|
+| Hauptmenü | 52,9 · 7,2 ms | 54,5 · 6,7 ms |
+| Gut | 56,4 · 3,6 ms | 57,5 · 3,4 ms |
+| Weinberg | 49,2 · 6,2 ms | 55,9 · 5,6 ms |
+| Keller | 58,0 · 2,3 ms | 58,0 · 2,1 ms |
+| Markt | 58,2 · 1,4 ms | 57,0 · 1,4 ms |
+| Kontor | 57,9 · 1,7 ms | 58,3 · 1,8 ms |
+| Dorf | 41,1 · 6,9 ms | 55,6 · 5,6 ms |
+| **Mittel** | **53,4 · 4,2 ms** | **56,7 · 3,8 ms** |
+
+Angegeben sind Bilder/s und die mittlere Zeichenzeit je Bild. Was die Bibliothek am Takt geändert hat, wurde nicht
+untersucht. Der Rest dieses Dokuments ist der Stand vom 14.11.2026, seine Empfehlung zu 1.10.8.25 ist damit überholt.
+Neue Versionen werden weiterhin vor der Übernahme gemessen, jetzt gegen 1.11.0.16.
+
+## Untersuchung vom 14.11.2026: 1.10.8.25 und 1.10.8.26
 
 Stand: 14.11.2026 · Ergebnis: **WinzerAI bleibt auf DrawnUi 1.10.8.25.** Mit 1.10.8.26 zeichnet das Spiel auf dem Testrechner
 in den meisten Ansichten nur noch etwa 30 statt 55 Bilder pro Sekunde. Die Ursache ist der neue Bildtakt der WPF-Ansicht
