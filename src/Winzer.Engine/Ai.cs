@@ -131,6 +131,7 @@ public static class Ai
     /// </summary>
     public static GameState PlayAiTurn(GameState state)
     {
+        if (Rules.CurrentPlayer(state).Level is not null) return Opponents.Opponent.PlayTurn(state);
         var profile = AiProfiles[Rules.CurrentPlayer(state).Ai ?? AiProfileId.Tradition];
         var s = state;
         if (RulesV2.On(s)) s = RulesV2.AiTurn(s);

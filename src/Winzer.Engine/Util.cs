@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 namespace Winzer.Engine;
 
@@ -10,6 +11,24 @@ public static class Js
 
     /// <summary>Number.MAX_SAFE_INTEGER</summary>
     public const double MaxSafeInteger = 9007199254740991;
+}
+
+/// <summary>Logbuchtext, der nur zusammengesetzt wird, wenn das Logbuch geführt wird</summary>
+[InterpolatedStringHandler]
+public ref struct LogText
+{
+    DefaultInterpolatedStringHandler inner;
+
+    public LogText(int literalLength, int formattedCount, GameState state, out bool enabled)
+    {
+        enabled = !state.Silent;
+        inner = enabled ? new DefaultInterpolatedStringHandler(literalLength, formattedCount) : default;
+    }
+
+    public void AppendLiteral(string value) => inner.AppendLiteral(value);
+    public void AppendFormatted<T>(T value) => inner.AppendFormatted(value);
+    public void AppendFormatted<T>(T value, string? format) => inner.AppendFormatted(value, format);
+    public override string ToString() => inner.ToStringAndClear();
 }
 
 public static class Util
@@ -28,8 +47,15 @@ public static class Util
     /// <summary><paramref name="playerId"/> null = öffentliche Meldung, die alle Spieler sehen</summary>
     public static void AddLog(GameState state, string? playerId, string text, LogTone? tone = null)
     {
+        if (state.Silent) return;
         state.Log.Add(new LogEntry { Year = state.Year, Month = state.Month, PlayerId = playerId, Text = text, Tone = tone });
         if (state.Log.Count > MaxLog) state.Log.RemoveRange(0, state.Log.Count - MaxLog);
+    }
+
+    /// <summary>Wie oben; ohne Logbuch (<see cref="GameState.Silent"/>) wird der Text gar nicht erst gebaut.</summary>
+    public static void AddLog(GameState state, string? playerId, [InterpolatedStringHandlerArgument("state")] LogText text, LogTone? tone = null)
+    {
+        if (!state.Silent) AddLog(state, playerId, text.ToString(), tone);
     }
 
     /// <summary>Wie toLocaleString('de-DE', Währung EUR, ohne Nachkommastellen): „1.234 €“ mit geschütztem Leerzeichen.</summary>

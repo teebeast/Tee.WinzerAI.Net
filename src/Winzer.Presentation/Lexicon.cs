@@ -11,8 +11,10 @@ public static class Lexicon
     /// </summary>
     public static readonly IReadOnlyList<LexiconEntry> Entries =
     [
+        new("Ambition",
+            "Geheimes Fernziel der erweiterten Regeln: Zwei von sechs wählst du, spätestens bis zum Ende des zweiten Jahres. Leichte bringen wenige Punkte, schwere viele – einmalig, sobald das Ziel erreicht ist. Was du schon geschafft hast, steht nicht mehr zur Wahl. Der Sektbaron zum Beispiel setzt in vier verschiedenen Jahren Sekt an, je mindestens 5 hl."),
         new("Amtliche Prüfung (AP-Nummer)",
-            "Jeder Qualitätswein muss vor dem Verkauf eine amtliche Prüfung bestehen. Erst dann darf er seine Stufe (Kabinett, Spätlese …) tragen. Im Spiel bringt die Prüfung Siegpunkte und ist Voraussetzung für Großhandel, Export und Prämierungen. Ab 5 hl (665 Flaschen)."),
+            "Jeder Qualitätswein muss vor dem Verkauf eine amtliche Prüfung bestehen. Erst dann darf er seine Stufe (Kabinett, Spätlese …) tragen. Im Spiel bringt die Prüfung Siegpunkte und ist Voraussetzung für Großhandel, Export und Prämierungen. Ab 5 hl (665 Flaschen). Mit den erweiterten Regeln zählt jeder Wein nur einmal: Weitere Posten aus derselben Charge bringen keine Punkte mehr. Sekt zählt je Sorte und Jahrgang."),
         new("Auslese",
             "Prädikatswein aus vollreifen Trauben ab 90 °Oechsle. Oft von Hand selektiert, edel und gesucht."),
         new("Barrique",
@@ -42,9 +44,11 @@ public static class Lexicon
         new("Kabinett",
             "Leichtester Prädikatswein, ab 73 °Oechsle. Frisch, oft mit feiner Restsüße."),
         new("Kellermeister",
-            "Verantwortlich für Gärung, Ausbau und Abfüllung. Je nach Talent holt er +1 bis +5 Güte aus jedem Jahrgang, mit den Dienstjahren bis zu +2 mehr. Fähigkeiten entscheiden, was im Keller möglich ist: Sekt und Barrique nur mit dem passenden Können, Spezialisten für Rot-, Weiß- oder edelsüße Weine holen zusätzlich Güte heraus."),
+            "Verantwortlich für Gärung, Ausbau und Abfüllung. Je nach Talent holt er +1 bis +5 Güte aus jedem Jahrgang, mit den Dienstjahren bis zu +2 mehr. Fähigkeiten entscheiden, was im Keller möglich ist: Sekt und Barrique nur mit dem passenden Können, Spezialisten für Rot-, Weiß- oder edelsüße Weine holen zusätzlich Güte heraus. Mit den erweiterten Regeln arbeitet sich ein neuer Kellermeister erst drei Monate ein; so lange wirken weder Zuschlag noch Fähigkeiten."),
         new("Kirschessigfliege",
             "Eingeschleppter Schädling, der im Spätsommer vor allem dünnhäutige rote Trauben ansticht. Folgen: Essigfäule und Ernteverlust."),
+        new("Kleinmengen",
+            "Mit den erweiterten Regeln lohnt sich für Winzigkeiten niemand: Abfüllen, Sekt ansetzen und Fassverkauf gehen ab 1 hl, der Großhandel nimmt ab 60 Flaschen. Kleinere Reste gehen nur als Ganzes."),
         new("Klimawandel",
             "Es wird wärmer: Trauben reifen früher und zuckerreicher, Hitzewellen nehmen zu, strenge Dezemberfröste – und damit Eiswein – werden seltener. Rotwein gedeiht zunehmend auch in kühlen Gebieten."),
         new("Kundenauftrag",
@@ -68,7 +72,7 @@ public static class Lexicon
         new("PIWI",
             "Pilzwiderstandsfähige Rebsorten wie Regent oder Solaris. Sie brauchen kaum Pflanzenschutz, gelten bei Kunden aber noch als weniger edel (−10 % im Preis)."),
         new("Prämierung",
-            "Weinwettbewerbe, bei denen Fachjurys Medaillen vergeben – regional im Juni, bundesweit bei der Großen Rebenkrone im November. Medaillen bringen Siegpunkte und Bekanntheit."),
+            "Weinwettbewerbe, bei denen Fachjurys Medaillen vergeben – regional im Juni, bundesweit bei der Großen Rebenkrone im November. Medaillen bringen Siegpunkte und Bekanntheit. Jeder Wein kann je Wettbewerb nur einmal gewinnen; mit den erweiterten Regeln gilt das auch, wenn er auf mehrere Posten verteilt ist."),
         new("Qualitätswein",
             "Wein aus einem bestimmten Anbaugebiet, ab 60 °Oechsle und mit amtlicher Prüfung. Die Basis des deutschen Weinrechts."),
         new("Rosé",
@@ -85,6 +89,8 @@ public static class Lexicon
             "Weinberg mit mehr als 30 % Gefälle, oft nur von Hand zu bewirtschaften. Pflege und Lese sind teurer, doch Sonne und karge Böden bringen besonders gute Weine – die Mosel und der Mittelrhein sind berühmt dafür."),
         new("Straußwirtschaft",
             "Ausschank auf dem eigenen Hof, höchstens vier Monate im Jahr – erkennbar am Strauß über der Tür. Lockt Gäste an und bringt mehr Absatz ab Hof."),
+        new("Stufen der Gegner",
+            "Mit den erweiterten Regeln hat jeder Computergegner einen Charakter und eine von vier Stufen: Anfänger, Fortgeschritten, Könner und Meister. Sie unterscheiden sich im Können, nicht im Startgeld, und spielen nach denselben Regeln wie du. Der Meister spielt vor jedem Zug mehrere Pläne durch und braucht dafür einen Augenblick."),
         new("Trockenbeerenauslese (TBA)",
             "Die Krönung: aus edelfaulen, rosinenartig eingeschrumpften Beeren ab 150 °Oechsle. Winzige Mengen, höchste Preise."),
         new("Tröpfchenbewässerung",
@@ -92,6 +98,6 @@ public static class Lexicon
         new("Vinothek",
             "Verkaufs- und Probierraum direkt am Weingut. Lockt Gäste an und steigert den Ab-Hof-Verkauf."),
         new("Weinbergversteigerung",
-            "Alle 8–16 Monate kommen Weinberge unter den Hammer, angekündigt einen Monat vorher. Geboten wird live gegen Nachbarn und auswärtige Investoren: Wer bereit ist, am meisten zu zahlen, bekommt den Zuschlag."),
+            "Alle 8–16 Monate kommen Weinberge unter den Hammer, angekündigt einen Monat vorher. Geboten wird live gegen Nachbarn und auswärtige Investoren: Wer bereit ist, am meisten zu zahlen, bekommt den Zuschlag. Mit den erweiterten Regeln bringt eine ersteigerte Lage in den ersten drei Jahren beim Direktverkauf höchstens 90 % des Zuschlagspreises."),
     ];
 }

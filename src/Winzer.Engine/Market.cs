@@ -34,13 +34,22 @@ public static class Market
         double basePrice;
         if (lot.Sparkling) basePrice = Economy.SektBottlePrice * (lot.Registered ? 1 : 0.5);
         else basePrice = Quality.QualityInfo(lot.Registered ? lot.Level : QualityLevel.DeutscherWein).BottlePrice;
-        var bio = 1 + (BioData.BioInfo(player)?.PriceBonus ?? 0);
+        var bio = 1 + (player.BioLabel is { } label ? RulesV2.BioPriceBonus(state, label) : 0);
         var prestige = 1 + Regions.All[player.RegionId].Character.Prestige * Economy.PrestigePricePerLevel;
         // Rosé geht im Sommer besonders gut
         var roseSeason = lot.Rose && !lot.Sparkling && Economy.RoseSummerMonths.Contains(state.Month) ? 1 + Economy.RoseSummerBonus : 1;
         var piwi = Grapes.All[lot.Grape].Piwi ? Economy.PiwiPriceFactor : 1;
         var price = basePrice * (0.5 + lot.Quality / 100) * (0.8 + player.Reputation / 250) * bio * prestige * piwi * PriceFactor(player) * Trends.TrendFactor(state, lot) * roseSeason;
+        if (RulesV2.On(state) && lot.Awards.Count > 0) price *= MedalPriceFactor(lot);
         return Js.Round(price * 100) / 100;
+    }
+
+    /// <summary>Prämierter Wein verkauft sich teurer, es zählt die beste Medaille (Regelversion 2)</summary>
+    public static double MedalPriceFactor(BottleLot lot)
+    {
+        var factor = 1.0;
+        foreach (var award in lot.Awards) factor = Math.Max(factor, award.Medal switch { Medal.Gold => 1.15, Medal.Silber => 1.08, _ => 1.04 });
+        return factor;
     }
 
     /// <summary>Je mehr Flaschen ein Weingut im Jahr an den Großhandel drückt, desto weniger zahlt er.</summary>
@@ -109,6 +118,13 @@ public static class Market
         if (!lot.Registered) return "Nur amtlich geprüfte Weine dürfen teilnehmen.";
         if (player.CompetitionEntries.Contains(lot.Id)) return "Der Wein ist bereits angemeldet.";
         if (lot.Awards.Any(a => a.Competition == competition.Id)) return "Der Wein wurde hier schon prämiert.";
+        // Lose aus derselben Charge sind ein Wein: Er tritt nur einmal an und wird nur einmal prämiert (erweiterte Regeln)
+        if (lot.Origin is not null)
+        {
+            if (player.Bottles.Any(l => l.Id != lot.Id && RulesV2.SameWine(l, lot) && player.CompetitionEntries.Contains(l.Id)))
+                return "Ein anderes Los desselben Weins ist schon angemeldet.";
+            if (player.ScoredWines.Contains(RulesV2.AwardKey(competition.Id, lot))) return "Der Wein wurde hier schon prämiert.";
+        }
         if (player.CompetitionEntries.Count >= competition.MaxEntries) return $"Höchstens {competition.MaxEntries} Weine pro Prämierung.";
         if (player.Money < competition.Fee) return "Nicht genug Geld für die Teilnahmegebühr.";
         return null;

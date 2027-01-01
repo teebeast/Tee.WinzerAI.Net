@@ -223,16 +223,6 @@ internal static class CellarParts
         }
     }
 
-    /// <summary>Warum Sekt oder Barrique gesperrt sind – null, wenn der Kellermeister beides kann</summary>
-    public static string? MasterHint(Player player)
-    {
-        if (player.CellarMaster is not { } master) return "Ohne Kellermeister gibt es weder Sekt noch Barriqueweine.";
-        var missing = new List<string>();
-        if (!CellarMasters.HasSkill(player, CellarSkill.Sekt)) missing.Add("Sekt");
-        if (!CellarMasters.HasSkill(player, CellarSkill.Barrique)) missing.Add("den Barrique-Ausbau");
-        return missing.Count > 0 ? $"{master.Name} beherrscht {string.Join(" und ", missing)} nicht." : null;
-    }
-
     /// <summary>Wo der Wein weggeht: „Ab Hof &amp; online gehen etwa … Flaschen im Monat weg.“</summary>
     public static string DemandText(Player player) =>
         $"Ab Hof{(player.HasOnlineShop ? " & online" : "")}{(player.HasVinothek ? " & Vinothek" : "")} gehen etwa {Util.FormatNumber(Live.Demand(player))} Flaschen im Monat weg.";

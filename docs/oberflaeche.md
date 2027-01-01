@@ -59,6 +59,10 @@ Beim Wechsel zwischen Hauptmenü und Szenen (`AppHost.View`) wird übergeblendet
 
 `session.Run(new GameAction.Bottle(id, hl))` führt aus, sichert und baut neu auf. `session.Problem(action)` liefert den Grund, warum ein Zug nicht geht, oder `null`. Regeln und Berechnungen (Preise, Vorschau, Kosten) kommen aus `Winzer.Engine` – nichts davon in der Oberfläche nachrechnen, wenn die Engine eine Funktion dafür hat.
 
+Reglermengen und Hinweise zu den erweiterten Regeln stehen in `RuleTexts` (Presentation) und sind dort getestet: kleinste Mengen, „0 Punkte, dieser Wein zählte schon“, Einarbeitung des Kellermeisters, Frist der Ambitionen, Deckel beim Weiterverkauf. Für Prüfpunkte gilt `RulesV2.RegistrationPoints(state, player, lot)`, nicht `Market.RegistrationPoints`. Charakter und Stufe eines Gegners nennt `OpponentInfo.Title`.
+
+**Gegnerzüge im Hintergrund.** Der Meister denkt spürbar nach. Der Kopf setzt deshalb `AppHost.Post` auf seinen Dispatcher; nach dem Zugende rechnen die Gegner auf einem anderen Thread, und das Ergebnis kommt über `Post` zurück. Bis dahin ist `session.Busy` wahr: `Run` und die Tastatur tun nichts, `session.State` bleibt der alte Stand, und über der Szene liegt „… überlegt“ (`Overlays.Thinking`). Ohne `Post` – Tests, Autopilot, `--shot`, `--selbstspiel`, `--messen` – läuft alles nacheinander im Aufruf, mit demselben Ergebnis. Szenen dürfen `State` nur lesen, nie ändern.
+
 ## Ansehen ohne Klicken
 
 ```powershell
@@ -67,7 +71,7 @@ dotnet build src\Winzer.Desktop
 src\Winzer.Desktop\bin\Debug\net11.0-windows\WinzerAI.exe --shot bild.png --scene Keller --tab 1 --months 33 --play
 ```
 
-`--shot` spielt eine Partie die angegebenen Züge weiter (`--play` liest, füllt ab und leiht dabei), zeigt Szene und Reiter, speichert ein Bild (1280 × 720) und beendet sich. Mit den erweiterten Regeln hat ein Jahr 14 Züge, `--months 9` ist also die erste Oktoberhälfte. Weitere Schalter: `--seed`, `--region`, `--rules 1|2`, `--overlay Lexicon|Menu|Decision|Plan|Review|Show|Auto`, `--otab`, `--summary`, `--menu`.
+`--shot` spielt eine Partie die angegebenen Züge weiter (`--play` liest, füllt ab und leiht dabei), zeigt Szene und Reiter, speichert ein Bild (1280 × 720) und beendet sich. Mit den erweiterten Regeln hat ein Jahr 14 Züge, `--months 9` ist also die erste Oktoberhälfte. Weitere Schalter: `--seed`, `--region`, `--rules 1|2`, `--level anfaenger|fortgeschritten|koenner|meister` (ohne: Gegner nach alter Art), `--overlay Lexicon|Menu|Decision|Plan|Review|Show|Auto`, `--otab`, `--summary`, `--menu`.
 
 `--click 1750,1015` klickt vor dem Foto mit der echten Maus an eine Stelle der Entwurfsfläche, `--key Space` drückt eine echte Taste (`Space`, `Escape`, `Tab`, `Enter`, Ziffer oder Buchstabe); beides mehrfach und in dieser Reihenfolge. Neben dem Bild entsteht `bild.png.txt` mit dem Stand danach (Szene, Zug, Konto, Chargen …) – so lässt sich prüfen, ob eine Schaltfläche wirklich wirkt. Mehrere Prüfläufe gleichzeitig warten aufeinander, weil Klicks das vorderste Fenster treffen.
 
@@ -76,7 +80,7 @@ src\Winzer.Desktop\bin\Debug\net11.0-windows\WinzerAI.exe --shot bild.png --scen
 ## Eine ganze Partie von selbst spielen
 
 ```powershell
-WinzerAI.exe --selbstspiel ordner [--seed 7] [--rules 1|2] [--region mosel] [--humans 2] [--target 600] [--wild] [--delay 70]
+WinzerAI.exe --selbstspiel ordner [--seed 7] [--rules 1|2] [--region mosel] [--humans 2] [--target 600] [--level koenner] [--wild] [--delay 70]
 ```
 
 Der Autopilot (`Winzer.Presentation.AutoPilot`) zieht für die Menschen über die Spielsitzung; nach jedem Zug werden reihum alle Szenen, Reiter und Überlagerungen mit dem aktuellen Stand gezeichnet. Im Ordner landen Bildschirmfotos und `bericht.txt` mit Verlauf, benutzten Zugarten, der Zahl der Zeichenvorgänge und allen Fehlern. `--wild` lässt den Piloten auch riskante Züge ausprobieren (Panschen, Sabotage, Eiswein-Wette, Roden …). Der Lauf endet mit Code 0, wenn die Partie zu Ende gespielt wurde und nichts schiefging.

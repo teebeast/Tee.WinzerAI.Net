@@ -17,7 +17,12 @@ public static class Json
 
     public static string Serialize(GameState state) => JsonSerializer.Serialize(state, Options);
 
-    public static GameState? DeserializeState(string json) => JsonSerializer.Deserialize<GameState>(json, Options);
+    public static GameState? DeserializeState(string json)
+    {
+        var state = JsonSerializer.Deserialize<GameState>(json, Options);
+        if (state is not null) RulesV2.UpgradeSave(state);
+        return state;
+    }
 
     /// <summary>Liest einen Enum-Wert aus seinem Namen im Spielstand, z. B. "mueller-thurgau".</summary>
     public static T Enum<T>(string name) where T : struct, System.Enum =>

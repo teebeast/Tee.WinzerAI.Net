@@ -76,6 +76,8 @@ public static class Auction
         var regions = state.Players.Where(p => !p.Bankrupt).Select(p => p.RegionId).Distinct().ToList();
         var year = state.Month == 12 ? state.Year + 1 : state.Year;
         var month = state.Month % 12 + 1;
+        // Erweiterte Regeln: Januar und Februar sind ein Zug – was darin angekündigt wird, kommt erst im März unter den Hammer
+        if (RulesV2.On(state) && month == 2) month = 3;
         var lots = new List<AuctionLot>();
         foreach (var regionId in regions)
         {
@@ -442,6 +444,8 @@ public static class Auction
             HarvestedThisYear = false,
             Botrytis = false,
             IceWineGamble = false,
+            BoughtFor = RulesV2.On(state) ? lot.Price : null,
+            BoughtYear = RulesV2.On(state) ? state.Year : null,
         });
 
         // Fehlbetrag automatisch über den Kredit decken – der neue Weinberg erhöht bereits den Rahmen.

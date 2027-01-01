@@ -71,6 +71,7 @@ public static class Cellar
         var cost = Js.Round(bottles * SektCost(player));
         player.Money -= cost;
         player.Stats.Sekt++;
+        if (RulesV2.On(state)) RulesV2.OnSekt(state, player, hectoliters);
         Rules.RemoveBatchVolume(player, batch, hectoliters);
         player.Bottles.Add(NewLot(state, batch, bottles, true));
         Util.AddLog(
@@ -132,6 +133,7 @@ public static class Cellar
         Quality = sparkling ? Math.Min(100, batch.Quality + Economy.SektQualityBonus) : batch.Quality,
         Adulterated = batch.Adulterated,
         Rose = batch.Rose,
+        Origin = batch.Origin,
         Bottles = bottles,
         Sparkling = sparkling,
         MonthsUntilReady = sparkling ? Economy.SektMonths : 0,

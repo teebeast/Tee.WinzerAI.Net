@@ -2,13 +2,15 @@ using DrawnUi.Draw;
 using SkiaSharp;
 using Winzer.Engine;
 using Winzer.Engine.Data;
+using Winzer.Engine.Opponents;
 using Winzer.Presentation;
 
 namespace Winzer.Ui.Scenes;
 
 /// <summary>
-/// Dorf: der Dorfplatz mit den Häusern aller Weingüter. Drei Reiter – Rangliste (mit Meilensteinen),
-/// Nachbarschaft (Verhältnis der Computergegner, Intrigen) und Versteigerung (angekündigte Lose).
+/// Dorf: der Dorfplatz mit den Häusern aller Weingüter. Vier Reiter – Rangliste (mit Meilensteinen),
+/// Nachbarschaft (Verhältnis der Computergegner, Intrigen), Versteigerung (angekündigte Lose) und Dorfgespräch
+/// (was man von den Nachbarn sieht).
 /// </summary>
 public static class VillageScene
 {
@@ -22,7 +24,7 @@ public static class VillageScene
         var state = session.State;
         var player = session.Player;
         var scene = Kit.Layer(0, 0, Shell.StageWidth, Shell.StageHeight);
-        var tab = (session.Nav.Tab % 3 + 3) % 3;
+        var tab = (session.Nav.Tab % 4 + 4) % 4;
 
         // Dorfplatz: je Weingut ein Haus
         var slots = VillagePaint.HouseSlots(state.Players.Count);
@@ -51,7 +53,9 @@ public static class VillageScene
         }
 
         var announced = state.Auction is { } auction && auction.Lots.Any(l => l.RegionId == player.RegionId);
-        scene.With(Kit.Tabs(28, 20, ["Rangliste", "Nachbarschaft", "Versteigerung"], tab, session.Nav.SetTab, [0, 0, announced ? 1 : 0]));
+        // Der Kirchturm ragt hinter den letzten Reiter
+        scene.With(Kit.Box(16, 10, 770, 66, Theme.C("#c71c1418"), 33));
+        scene.With(Kit.Tabs(28, 20, ["Rangliste", "Nachbarschaft", "Versteigerung", "Dorfgespräch"], tab, session.Nav.SetTab, [0, 0, announced ? 1 : 0, 0]));
 
         switch (tab)
         {
@@ -60,6 +64,9 @@ public static class VillageScene
                 break;
             case 2:
                 AuctionTab(session, scene);
+                break;
+            case 3:
+                Talk(session, scene);
                 break;
             default:
                 Ranking(session, scene);
@@ -94,7 +101,7 @@ public static class VillageScene
     static string EstateLine(Player p)
     {
         var line = Regions.All[p.RegionId].Name;
-        if (p.Ai is { } ai) line += $" · KI {Ai.AiProfiles[ai].Name}";
+        if (p.Ai is { } ai) line += $" · KI {OpponentInfo.Title(ai, p.Level)}";
         return line;
     }
 
@@ -145,8 +152,11 @@ public static class VillageScene
             row.With(Kit.Paint(14, mid - 26, 52, 52, (c, w, _) => Medal(c, w, place)));
             row.With(Kit.Text((place + 1).ToString(), 14, mid - 15, 52, 30, 22, place < 3 ? Theme.Ink : Theme.Cream, bold: true, serif: true, align: Align.Center));
             row.With(Kit.Box(76, mid - 22, 6, 44, Theme.C(VillagePaint.EstateColors[index % VillagePaint.EstateColors.Length]), 3));
-            row.With(Kit.Text(p.Name + (own ? " (du)" : ""), 92, mid - 28, 320, 30, 21, own ? Theme.Gold : Theme.Cream, bold: true));
-            row.With(Kit.Text(EstateLine(p), 92, mid + 3, p.Bankrupt ? 226 : 320, 24, 15, Theme.CreamSoft));
+            // Gelernte Gegner brauchen eine eigene Zeile für Charakter und Stufe, wenn die Reihe hoch genug ist
+            var tall = p is { Ai: not null, Level: not null } && h >= 80;
+            row.With(Kit.Text(p.Name + (own ? " (du)" : ""), 92, mid - (tall ? 38 : 28), 320, 30, 21, own ? Theme.Gold : Theme.Cream, bold: true));
+            row.With(Kit.Text(tall ? Regions.All[p.RegionId].Name : EstateLine(p), 92, mid + (tall ? -9 : 3), p.Bankrupt ? 226 : 320, 24, 15, Theme.CreamSoft));
+            if (tall) row.With(Kit.Text($"KI {OpponentInfo.Title(p.Ai!.Value, p.Level)}", 92, mid + 12, p.Bankrupt ? 226 : 320, 24, 15, Theme.CreamSoft));
             if (p.Bankrupt)
             {
                 row.With(Kit.Box(322, mid + 2, 92, 24, Theme.Alert, 12)
@@ -379,6 +389,11 @@ public static class VillageScene
             var chipWidth = 60 + (label.Text.Length + Signed(value).Length) * 11.5;
             card.With(Kit.Box(132, 82, chipWidth, 34, Theme.C(hex), 17)
                 .With(Kit.Text($"{label.Text} ({Signed(value)})", 0, 5, chipWidth, 26, 18, Theme.Ink, bold: true, align: Align.Center)));
+            if (rival.Level is { } skill)
+            {
+                card.With(Kit.Box(142 + chipWidth, 82, 150, 34, Theme.PaperLine, 17)
+                    .With(Kit.Text(Characters.LevelName(skill), 0, 6, 150, 24, 16, Theme.Ink, bold: true, align: Align.Center)));
+            }
             // Skala −100 … +100 mit den Schwellen der Stimmungen
             card.With(Kit.Paint(24, 132, w - 48, 54, (c, sw, sh) => RelationScale(c, sw, value)));
             card.With(Kit.Text("verfeindet", 24, 164, 160, 20, 13, Theme.InkSoft));
@@ -443,8 +458,14 @@ public static class VillageScene
         {
             var profile = Ai.AiProfiles[ai];
             card.With(Kit.Text($"{where} · KI {profile.Name}", 32, y, 460, 26, 18, Theme.InkSoft));
-            card.With(Kit.Text(profile.Description, 32, y + 30, 460, 48, 16, Theme.InkSoft, maxLines: 2));
-            y += 88;
+            card.With(Kit.Text(OpponentInfo.StyleText(ai, rival.Level), 32, y + 30, 460, 48, 16, Theme.InkSoft, maxLines: 2));
+            y += 78;
+            if (rival.Level is { } skill)
+            {
+                card.With(Kit.Text($"{Characters.LevelName(skill)}: {Characters.LevelText(skill)}", 32, y - 2, 460, 48, 16, Theme.Ink, maxLines: 2));
+                y += 46;
+            }
+            y += 10;
             var value = Rivals.Relation(rival, player.Id);
             var label = Rivals.RelationLabel(value);
             card.With(Kit.Row("Verhältnis zu dir", $"{label.Text} ({Signed(value)})", 32, y, 460,
@@ -531,6 +552,57 @@ public static class VillageScene
         }
     }
 
+    // ---- Reiter 3: Dorfgespräch ----
+
+    /// <summary>Je Nachbar eine Karte: was man von außen über sein Gut weiß und was er zuletzt getan hat</summary>
+    static void Talk(GameSession session, SkiaLayout scene)
+    {
+        var rivals = session.State.Players.Where(p => p.Id != session.Player.Id).ToList();
+        if (rivals.Count == 0)
+        {
+            var empty = Kit.Glass(28, PanelTop, 1204, 120, 22);
+            empty.With(Kit.Text("Du wirtschaftest allein – es gibt keine Nachbarn, über die man reden könnte.", 28, 44, 1148, 32, 20, Theme.Cream));
+            scene.With(empty);
+            return;
+        }
+        const int perPage = 3;
+        const double w = 574;
+        var pages = Math.Max(1, (int)Math.Ceiling(rivals.Count / (double)perPage));
+        var page = session.Nav.Page("dorf.gespraech", pages);
+        var x = 28.0;
+        foreach (var rival in rivals.Skip(page * perPage).Take(perPage))
+        {
+            var index = session.State.Players.IndexOf(rival);
+            var card = Kit.Card(x, PanelTop, w, PanelHeight, 20);
+            card.With(Kit.Box(24, 22, 8, 34, Theme.C(VillagePaint.EstateColors[index % VillagePaint.EstateColors.Length]), 4));
+            card.With(Kit.Text(rival.Name, 44, 20, w - 68, 36, 26, Theme.Ink, bold: true, serif: true));
+            var y = 66.0;
+            foreach (var (label, text) in VillageNews.Portrait(session.State, rival))
+            {
+                var tall = text.Length > 46;
+                card.With(Kit.Text(label, 24, y, 130, 24, 16, Theme.InkSoft));
+                card.With(Kit.Text(text, 156, y, w - 180, tall ? 46 : 24, 16, Theme.Ink, bold: true, maxLines: tall ? 2 : 1));
+                y += tall ? 48 : 27;
+            }
+            card.With(Kit.Box(24, y + 4, w - 48, 2, Theme.PaperLine));
+            card.With(Kit.Text("Zuletzt gesehen", 24, y + 12, 300, 28, 19, Theme.Wine, bold: true, serif: true));
+            y += 44;
+            var seen = session.VillageTalk.Where(e => e.PlayerId == rival.Id).Reverse().ToList();
+            if (seen.Count == 0) card.With(Kit.Text("Noch nichts Neues.", 24, y, w - 48, 24, 16, Theme.InkSoft));
+            var fresh = session.VillageToday.ToHashSet();
+            foreach (var entry in seen)
+            {
+                if (y + 26 > PanelHeight - 12) break;
+                card.With(Kit.Text(entry.When, 24, y, 160, 24, 15, Theme.InkSoft));
+                card.With(Kit.Text(entry.Text, 190, y, w - 214, 24, 16, Theme.Ink, bold: fresh.Contains(entry)));
+                y += 27;
+            }
+            scene.With(card);
+            x += w + 17;
+        }
+        if (pages > 1) scene.With(Kit.Pager(1524, PanelTop - 48, 260, page, pages, p => session.Nav.SetPage("dorf.gespraech", p)));
+    }
+
     // ---- Reiter 2: Versteigerung ----
 
     static void AuctionTab(GameSession session, SkiaLayout scene)
@@ -552,7 +624,7 @@ public static class VillageScene
         head.With(Kit.Paint(22, 14, 68, 68, (c, w, _) => VillagePaint.Gavel(c, w, Theme.SkGold, Theme.SkGoldDark)));
         head.With(Kit.Text($"Weinbergversteigerung {(announced ? $"im {Game.MonthNames[auction.Month - 1]}" : "läuft")}", 104, 10, 700, 36, 27, Theme.Gold, bold: true, serif: true));
         head.With(Kit.Text(announced
-                ? $"Nächsten Monat wird live geboten: Du bietest Runde für Runde gegen Nachbarn und auswärtige Investoren. Wer am meisten zahlt, bekommt den Zuschlag. Finanzierbar sind derzeit bis zu {Util.FormatEuro(Auction.MaxAffordableBid(player))}."
+                ? $"{(auction.Month == state.Month % 12 + 1 ? "Nächsten Monat" : $"Im {Game.MonthNames[auction.Month - 1]}")} wird live geboten: Du bietest Runde für Runde gegen Nachbarn und auswärtige Investoren. Wer am meisten zahlt, bekommt den Zuschlag. Finanzierbar sind derzeit bis zu {Util.FormatEuro(Auction.MaxAffordableBid(player))}."
                 : "Die Versteigerung dieses Monats: Zuschläge und offene Lose in deinem Anbaugebiet.",
             104, 46, 1076, 46, 16, Theme.Cream, maxLines: 2));
         scene.With(head);
@@ -591,7 +663,7 @@ public static class VillageScene
             var row = Kit.Box(18, ry, w - 36, 64, Theme.C("#14f4ead7"), 12);
             row.With(Kit.Paint(12, 10, 44, 44, (c, s, _) => VillagePaint.Face(c, s, level)));
             row.With(Kit.Text(rival.Name, 68, 7, w - 290, 28, 19, Theme.Cream, bold: true));
-            row.With(Kit.Text(rival.Ai is { } ai ? $"KI {Ai.AiProfiles[ai].Name}" : "Mitspieler – bietet live", 68, 34, w - 290, 24, 15, Theme.CreamSoft));
+            row.With(Kit.Text(rival.Ai is { } ai ? $"KI {OpponentInfo.Title(ai, rival.Level)}" : "Mitspieler – bietet live", 68, 34, w - 290, 24, 15, Theme.CreamSoft));
             row.With(Kit.Text(Hectares(Market.TotalHectares(rival)), w - 220, 18, 170, 28, 19, Theme.Cream, align: Align.End));
             panel.With(row);
             ry += 72;
@@ -734,14 +806,15 @@ public static class VillageScene
         y += 18;
         card.With(Kit.Text("So läuft die Versteigerung", 32, y, 460, 34, 25, Theme.Wine, bold: true, serif: true));
         y += 44;
-        string[] steps =
+        List<string> steps =
         [
             "Menschen bieten live im Versteigerungsmonat – ein verdecktes Vorabgebot gibt es für dich nicht.",
             "Computergegner und auswärtige Investoren haben Höchstgebote hinterlegt und überbieten Schritt für Schritt.",
             "Ein Fehlbetrag wird beim Zuschlag automatisch über den Kredit gedeckt.",
             "Wer mitgeboten und verloren hat, ist auf den Gewinner nicht gut zu sprechen.",
         ];
-        for (var i = 0; i < steps.Length && y < 880; i++)
+        if (RulesV2.On(state)) steps.Add($"In den ersten {RulesV2.ResaleYears} Jahren bringt der Direktverkauf höchstens {Js.Round(Economy.PlotSaleShare * 100)} % des Zuschlagspreises.");
+        for (var i = 0; i < steps.Count && y < 880; i++)
         {
             card.With(Kit.Box(32, y + 2, 28, 28, Theme.Wine, 14)
                 .With(Kit.Text((i + 1).ToString(), 0, 3, 28, 22, 16, Theme.Paper, bold: true, align: Align.Center)));

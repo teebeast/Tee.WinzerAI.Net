@@ -81,14 +81,15 @@ internal static class CellarBottles
         return ("Restposten – ohne Prüfung", Theme.InkSoft);
     }
 
-    static (string Text, Color Color) ShortStatus(BottleLot lot)
+    /// <summary>Am Regal zählt, ob der Wein ab Hof verkauft wird</summary>
+    static (string Text, Color Color) ShortStatus(Player player, BottleLot lot) => FarmShop.Status(player, lot) switch
     {
-        if (lot.MonthsUntilReady > 0) return ($"reift {lot.MonthsUntilReady} Mon.", Theme.InkSoft);
-        if (lot.Registered) return ("geprüft", Theme.Good);
-        if (!lot.Sparkling && lot.Level == QualityLevel.DeutscherWein) return ("", Theme.InkSoft);
-        if (lot.Bottles >= Economy.RegisterMinBottles) return ("ungeprüft", Theme.Alert);
-        return ("Rest", Theme.InkSoft);
-    }
+        SaleStatus.Reift => ($"reift {lot.MonthsUntilReady} Mon.", Theme.InkSoft),
+        SaleStatus.Angemeldet => ("gesperrt", Theme.Alert),
+        SaleStatus.Zurueckgehalten => ("hältst du", Theme.Alert),
+        SaleStatus.Ungeprueft => ("ungeprüft", Theme.Alert),
+        _ => ("im Verkauf", Theme.Good),
+    };
 
     /// <summary>Ein Platz im Regal: Flasche mit Medaillen, darunter das Schild am Regalbrett</summary>
     static SkiaControl Cell(GameSession session, BottleLot lot, double x, double top, bool on)
@@ -103,7 +104,7 @@ internal static class CellarBottles
         tag.With(Kit.Text(CellarParts.GrapeName(lot) + (lot.Adulterated is not null ? " 🧪" : ""), 10, 8, 170, 26, 18, Theme.Ink, bold: true, align: Align.Center));
         var kind = lot.Sparkling ? "Sekt" : Quality.QualityInfo(lot.Level).Name;
         tag.With(Kit.Text($"{(lot.Rose ? "Rosé " : "")}{kind} · Jg. {lot.Vintage}", 8, 36, 174, 24, 15, Theme.InkSoft, align: Align.Center));
-        var status = ShortStatus(lot);
+        var status = ShortStatus(session.Player, lot);
         tag.With(Kit.Text($"{Util.FormatNumber(lot.Bottles)} Fl.", 12, 64, 100, 24, 15, Theme.Ink, bold: true));
         tag.With(Kit.Text(status.Text, 90, 64, 90, 24, 15, status.Color, bold: true, align: Align.End));
         cell.With(tag);
@@ -118,9 +119,9 @@ internal static class CellarBottles
         var player = session.Player;
         var nav = session.Nav;
         var card = CellarParts.Inspector();
-        var (name, vintage) = CellarParts.NameOf(lot);
+        var (name, _) = CellarParts.NameOf(lot);
         if (lot.Adulterated is { } method) CellarParts.Head(card, name, $"Jg. {lot.Vintage} · gepanscht: {Economy.Adulteration[method].Name}", Theme.Alert);
-        else CellarParts.Head(card, name, $"{vintage} · {(lot.Sparkling ? "Flaschengärung" : "abgefüllt")}");
+        else CellarParts.Head(card, name, $"Jg. {lot.Vintage} · {FarmShop.StatusText(state, player, lot)}", FarmShop.Sellable(player, lot) ? Theme.Good : Theme.Alert);
 
         card.With(CellarParts.QualityRing(CellarParts.Pad, 108, lot.Quality));
         // Erweiterte Regeln: eigener Preisaufschlag ab Hof
@@ -171,8 +172,12 @@ internal static class CellarBottles
 
         const double top = 544;
         var register = new GameAction.Register(lot.Id);
-        card.With(CellarParts.Action("Prüfen lassen", CellarParts.Pad, top, CellarParts.Inner, 84, () => session.Run(register), ButtonKind.Primary,
-            $"amtliche Prüfung · kostet {Util.FormatEuro(Economy.RegisterFee)} · +{Util.FormatNumber(Market.RegistrationPoints(lot))} Punkte", session.Problem(register)));
+        var hold = new GameAction.HoldWine(lot.Id, !lot.HoldBack);
+        // Ist der Wein geprüft, steht an dieser Stelle die nächste Entscheidung: verkaufen oder zurückhalten
+        if (lot.Registered && RulesV2.On(state)) card.With(CellarParts.Action(lot.HoldBack ? "Für den Verkauf freigeben" : "Zurückhalten", CellarParts.Pad, top, CellarParts.Inner, 84, () => session.Run(hold), ButtonKind.Primary,
+            lot.HoldBack ? "Der Hofladen verkauft ihn dann wieder" : "Der Hofladen verkauft ihn nicht, bis du ihn freigibst", session.Problem(hold)));
+        else card.With(CellarParts.Action("Prüfen lassen", CellarParts.Pad, top, CellarParts.Inner, 84, () => session.Run(register), ButtonKind.Primary,
+            $"amtliche Prüfung · kostet {Util.FormatEuro(Economy.RegisterFee)} · {RuleTexts.RegistrationReward(state, player, lot)}", session.Problem(register)));
         card.With(Kit.Button("Großhandel ›", CellarParts.Pad, top + 96, CellarParts.Inner, 84, () => nav.Go(Scene.Markt, 1), ButtonKind.Secondary,
             lot.Registered
                 ? $"Verkauf im Markt · alle Flaschen ≈ +{Util.FormatEuro(wholesale * lot.Bottles)}"
@@ -203,6 +208,11 @@ internal static class CellarBottles
         card.With(Kit.Row("Mindestmenge", $"{Util.FormatNumber(Economy.RegisterMinBottles)} Fl. (5 hl)", CellarParts.Pad, 292, CellarParts.Inner));
         card.With(Kit.Row("Absatz ab Hof", $"≈ {Util.FormatNumber(Live.Demand(player))} Fl./Monat", CellarParts.Pad, 332, CellarParts.Inner));
         card.With(Kit.Row($"Prämierung im {Game.MonthNames[competition.Month - 1]}", competition.Name, CellarParts.Pad, 372, CellarParts.Inner, size: 18));
+        if (RulesV2.On(session.State))
+        {
+            card.With(Kit.Text("Jeder Wein bringt seine Prüfpunkte nur einmal, egal auf wie viele Posten er verteilt ist. Sekt zählt je Sorte und Jahrgang.",
+                CellarParts.Pad, 424, CellarParts.Inner, 80, 17, Theme.InkSoft, maxLines: 3));
+        }
         card.With(Kit.Button("Zu den Tanks ›", CellarParts.Pad, 560, CellarParts.Inner, 84, () => session.Nav.SetTab(0), ButtonKind.Primary, "ausgebauten Wein abfüllen"));
         card.With(Kit.Button("Großhandel ›", CellarParts.Pad, 656, CellarParts.Inner, 84, () => session.Nav.Go(Scene.Markt, 1), ButtonKind.Secondary, "Verkauf im Markt"));
         card.With(Kit.Button("Prämierung ›", CellarParts.Pad, 752, CellarParts.Inner, 84, () => session.Nav.Go(Scene.Markt, 3), ButtonKind.Secondary,

@@ -57,7 +57,7 @@ public static class Bio
         Util.AddLog(
             state,
             null,
-            $"{info.Icon} {player.Name} ist jetzt {info.Name}-zertifiziert (+{Util.JsNumber(Js.Round(info.PriceBonus * 100))} % auf die Flaschenpreise).",
+            $"{info.Icon} {player.Name} ist jetzt {info.Name}-zertifiziert (+{Util.JsNumber(Js.Round(RulesV2.BioPriceBonus(state, next) * 100))} % auf die Flaschenpreise).",
             LogTone.Good);
     }
 
@@ -67,6 +67,8 @@ public static class Bio
         var label = BioData.BioInfo(player);
         player.BioLabel = null;
         player.BioLabelSince = null;
+        // Erweiterte Regeln: Auch die Umstellungszeit beginnt neu – sonst wäre das Siegel nach einem Skandal sofort wieder zu haben
+        if (RulesV2.On(state) && player.BioSince is not null) player.BioSince = GameMonth(state);
         if (label is not null) Util.AddLog(state, null, $"{player.Name} verliert das {label.Name}-Siegel: {reason}.", LogTone.Bad);
     }
 

@@ -247,10 +247,16 @@ public static class EstateScene
         var month = state.Month == 1 ? 12 : state.Month - 1;
         var year = state.Month == 1 ? state.Year - 1 : state.Year;
         var lines = new List<(string Text, Color Dot)>();
+        if (session.VillageVoice is { } voice) lines.Add(($"{state.Players.Find(p => p.Id == voice.PlayerId)?.Name}: „{voice.Text}“", Theme.Gold));
         foreach (var e in state.Log)
         {
             if (e.Tone is null || e.Month != month || e.Year != year || (e.PlayerId is not null && e.PlayerId != player.Id)) continue;
             lines.Add((e.Text, e.Tone == LogTone.Good ? Theme.GoodLight : Theme.Warn));
+        }
+        // Was die Nachbarn sichtbar getan haben; ausführlich im Dorf unter „Dorfgespräch“
+        foreach (var entry in session.VillageToday)
+        {
+            lines.Add(($"{state.Players.Find(p => p.Id == entry.PlayerId)?.Name} {entry.Text}", Theme.CreamSoft));
         }
         foreach (var effect in player.Effects)
         {

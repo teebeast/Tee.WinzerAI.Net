@@ -154,7 +154,7 @@ internal static class VineyardCare
                 step.With(Kit.Text(text, 36, y, 230, 26, 17, tone > 0 ? Theme.GoodLight : tone < 0 ? Theme.Warn : Theme.Cream));
                 y += 30;
             }
-            Line($"Preise +{Percent(info.PriceBonus)}", 1);
+            Line($"Preise +{Percent(RulesV2.BioPriceBonus(state, id))}", 1);
             if (info.DemandBonus > 0) Line($"Nachfrage +{Percent(info.DemandBonus)}", 1);
             if (info.Quality > 0) Line($"+{Util.FormatNumber(info.Quality)} Güte bei jeder Lese", 1);
             if (info.YieldFactor < 1) Line($"Ertrag −{Percent(1 - info.YieldFactor)}", -1);
@@ -225,7 +225,7 @@ internal static class VineyardCare
             Row("Jahresgebühr", Util.FormatEuro(nextInfo.AnnualFee));
             Row("Wartezeit", wait is null ? "erst mit Bio-Pflanzenschutz" : wait == 0 ? "jetzt beantragbar" : $"noch {wait} Monat{(wait == 1 ? "" : "e")}",
                 wait == 0 ? Theme.Good : null);
-            var effects = new List<string> { $"Preise +{Percent(nextInfo.PriceBonus)}" };
+            var effects = new List<string> { $"Preise +{Percent(RulesV2.BioPriceBonus(state, nextId))}" };
             if (nextInfo.DemandBonus > 0) effects.Add($"Nachfrage +{Percent(nextInfo.DemandBonus)}");
             if (nextInfo.Quality > 0) effects.Add($"+{Util.FormatNumber(nextInfo.Quality)} Güte");
             if (nextInfo.YieldFactor < 1) effects.Add($"Ertrag −{Percent(1 - nextInfo.YieldFactor)}");

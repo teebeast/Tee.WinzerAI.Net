@@ -22,17 +22,23 @@ internal static class CellarMasterTab
         head.With(Kit.Text($"Bewerbungen Jahr {state.Year}", 24, 10, 500, 38, 27, Theme.Gold, bold: true, serif: true));
         head.With(Kit.Text($"Jeden Januar bewerben sich neue Kandidaten. Erfahrung: alle {Economy.CellarMasterYearsPerExperience} Dienstjahre +1 Güte (höchstens +{Economy.CellarMasterMaxExperience}).",
             24, 50, 1150, 26, 17, Theme.CreamSoft));
+        if (RulesV2.On(state))
+        {
+            head.With(Kit.Text($"Wer neu anfängt, arbeitet sich {RulesV2.SettlingMonths} Monate ein und wirkt erst danach.", 540, 18, 638, 26, 17, Theme.Cream, bold: true, align: Align.End));
+        }
         scene.With(head);
 
         for (var i = 0; i < Economy.CellarMasterCandidates; i++)
         {
             var x = 28 + i * 407.0;
-            if (i < candidates.Count) scene.With(CandidateCard(session, i, candidates[i], x));
+            // Erweiterte Regeln: Wer eingestellt ist, bleibt in der Liste – die Bewerber stellen sich jedem Gut vor
+            var hired = i < candidates.Count && RulesV2.On(state) && player.CellarMaster?.Name == candidates[i].Name;
+            if (i < candidates.Count && !hired) scene.With(CandidateCard(session, i, candidates[i], x));
             else
             {
                 var gone = Kit.Box(x, 194, 388, 768, Theme.C("#14f4ead7"), 18, Theme.GlassLine, 2);
                 gone.With(Kit.Paint(129, 250, 130, 130, (c, w, h) => PaintPortrait(c, 130, null)));
-                gone.With(Kit.Text(candidates.Count == 0 && i == 1 ? "Alle Bewerber sind vergeben" : "Stelle vergeben", 20, 400, 348, 30, 21, Theme.Cream, bold: true, align: Align.Center));
+                gone.With(Kit.Text(hired ? $"{candidates[i].Name} arbeitet bei dir" : candidates.Count == 0 && i == 1 ? "Alle Bewerber sind vergeben" : "Stelle vergeben", 20, 400, 348, 30, 21, Theme.Cream, bold: true, align: Align.Center));
                 gone.With(Kit.Text("Im Januar kommen neue Bewerbungen.", 20, 434, 348, 26, 17, Theme.CreamSoft, align: Align.Center));
                 scene.With(gone);
             }
@@ -95,6 +101,7 @@ internal static class CellarMasterTab
 
         var hire = new GameAction.HireCellarMaster(index);
         var problem = session.Problem(hire);
+        var settling = RulesV2.On(state) ? $" · wirkt nach {RulesV2.SettlingMonths} Monaten" : "";
         var token = Token(session, $"hire{index}");
         if (current is not null && problem is null && Confirming(session) == token)
         {
@@ -109,7 +116,7 @@ internal static class CellarMasterTab
                     if (current is null) session.Run(hire);
                     else nav.Select(ConfirmKey, token);
                 }, ButtonKind.Primary,
-                current is null ? $"erstes Gehalt {Util.FormatEuro(candidate.Salary)}" : $"löst {current.Name} ab", problem));
+                current is null ? $"erstes Gehalt {Util.FormatEuro(candidate.Salary)}{settling}" : $"löst {current.Name} ab{settling}", problem));
         }
         return card;
     }
@@ -128,7 +135,10 @@ internal static class CellarMasterTab
 
         card.With(Kit.Row("Talent", $"+{Util.FormatNumber(master.Talent)} Güte", CellarParts.Pad, 184, CellarParts.Inner));
         card.With(Kit.Row("Erfahrung", experience > 0 ? $"+{Util.FormatNumber(experience)} Güte" : "noch keine", CellarParts.Pad, 220, CellarParts.Inner));
-        card.With(Kit.Row("Güte für jede Lese", $"+{Util.FormatNumber(master.Talent + experience)}", CellarParts.Pad, 256, CellarParts.Inner, Theme.Good));
+        var bonus = $"+{Util.FormatNumber(master.Talent + experience)}";
+        card.With(master.Settling > 0
+            ? Kit.Row("Güte für jede Lese", $"{bonus} – erst in {(master.Settling == 1 ? "1 Monat" : $"{master.Settling} Monaten")}", CellarParts.Pad, 256, CellarParts.Inner, Theme.Alert)
+            : Kit.Row("Güte für jede Lese", bonus, CellarParts.Pad, 256, CellarParts.Inner, Theme.Good));
         string next;
         if (experience >= Economy.CellarMasterMaxExperience || master.HiredYear is null) next = "erreicht";
         else
@@ -142,9 +152,9 @@ internal static class CellarMasterTab
 
         card.With(Kit.Text("Fähigkeiten", CellarParts.Pad, 388, 300, 30, 21, Theme.Wine, bold: true, serif: true));
         Skills(card, master, CellarParts.Pad, 432, CellarParts.Inner, 86);
-        if (CellarParts.MasterHint(player) is { } hint)
+        if (RuleTexts.MasterHint(player) is { } hint)
         {
-            card.With(Kit.Text(hint, CellarParts.Pad, 432 + Math.Max(1, master.Skills.Count) * 86 + 6, CellarParts.Inner, 50, 17, Theme.Alert, bold: true, maxLines: 2));
+            card.With(Kit.Text(hint, CellarParts.Pad, 432 + Math.Max(1, master.Skills.Count) * 86 + 2, CellarParts.Inner, 72, 17, Theme.Alert, bold: true, maxLines: 3));
         }
 
         var fire = new GameAction.FireCellarMaster();

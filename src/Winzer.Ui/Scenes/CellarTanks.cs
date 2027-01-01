@@ -116,9 +116,6 @@ internal static class CellarTanks
         return 1 - batch.MonthsUntilReady / (double)Math.Max(total, batch.MonthsUntilReady);
     }
 
-    static double AmountOf(double share, double total) =>
-        share >= 0.999 ? total : Math.Min(total, Math.Max(1, Js.Round(share * total)));
-
     /// <summary>Gestrichelter Platz „+ … kaufen“</summary>
     static SkiaControl BuySlot(double x, double y, double height, string title, string price, bool on, Action tap)
     {
@@ -148,8 +145,8 @@ internal static class CellarTanks
         var state = session.State;
         var player = session.Player;
         var lines = new List<(string Text, Color Dot, Action? Tap)> { (CellarParts.DemandText(player), Theme.Gold, null) };
-        if (CellarParts.MasterHint(player) is { } hint)
-            lines.Add(($"{hint} Bewerber findest du unter „Kellermeister“ ›", Theme.Warn, () => session.Nav.SetTab(3)));
+        if (RuleTexts.MasterHint(player) is { } hint)
+            lines.Add((RuleTexts.SettlingText(player) is null ? $"{hint} Bewerber findest du unter „Kellermeister“ ›" : hint, Theme.Warn, () => session.Nav.SetTab(3)));
         if (state.BulkCrisisMonths > 0)
             lines.Add(($"Krise der Großkellereien: Fasswein bringt noch {CellarParts.Months(state.BulkCrisisMonths)} nur den halben Preis.", Theme.C("#ff9b8a"), () => session.Nav.SetTab(2)));
         var panel = Kit.Glass(28, 866, 1202, 96, 16, shadow: false);
@@ -195,9 +192,9 @@ internal static class CellarTanks
         card.With(CellarParts.Divider(322));
 
         var share = nav.Amount("keller.amount");
-        var amount = AmountOf(share, batch.Hectoliters);
+        var amount = RuleTexts.Hectoliters(share, batch.Hectoliters);
         var bottles = Market.HlToBottles(amount);
-        card.With(Kit.Text("Menge für die Aktion", CellarParts.Pad, 334, CellarParts.Inner, 30, 20, Theme.Ink, bold: true));
+        card.With(Kit.Text(RulesV2.On(state) ? $"Menge für die Aktion (ab {Util.FormatNumber(RulesV2.MinHectoliters)} hl)" : "Menge für die Aktion", CellarParts.Pad, 334, CellarParts.Inner, 30, 20, Theme.Ink, bold: true));
         card.With(Kit.AmountSlider(CellarParts.Pad, 374, CellarParts.Inner, share,
             $"{CellarParts.Hl(amount)} von {CellarParts.Hl(batch.Hectoliters)}", s => nav.SetAmount("keller.amount", s)));
 
@@ -208,7 +205,7 @@ internal static class CellarTanks
         {
             var bottle = new GameAction.Bottle(id, amount);
             card.With(CellarParts.Action("Abfüllen", CellarParts.Pad, top, CellarParts.Inner, 84, () => session.Run(bottle), ButtonKind.Primary,
-                $"{Util.FormatNumber(bottles)} Flaschen · kostet {Util.FormatEuro(Js.Round(bottles * Cellar.BottleCost(player)))}", session.Problem(bottle)));
+                $"{Util.FormatNumber(bottles)} Flaschen · kostet {Util.FormatEuro(Js.Round(bottles * Cellar.BottleCost(player)))}{(RuleTexts.AlreadyScored(state, player, probe) ? " · Prüfpunkte schon geholt" : "")}", session.Problem(bottle)));
 
             var bulk = new GameAction.SellBulk(id, amount);
             card.With(CellarParts.Action("Als Fasswein verkaufen", CellarParts.Pad, top + 96, CellarParts.Inner, 84, () => session.Run(bulk), ButtonKind.Secondary,
@@ -217,12 +214,12 @@ internal static class CellarTanks
 
             var sekt = new GameAction.MakeSekt(id, amount);
             card.With(CellarParts.Action("Sekt ansetzen", CellarParts.Pad, top + 192, CellarParts.Inner, 84, () => session.Run(sekt), ButtonKind.Secondary,
-                $"{Economy.SektMonths} Monate Reife · +{Util.FormatNumber(Economy.SektQualityBonus)} Güte · kostet {Util.FormatEuro(Js.Round(bottles * Cellar.SektCost(player)))}",
-                session.Problem(sekt)));
+                $"{CellarOutlook.SektText(state, player, batch, amount)} · −{Util.FormatEuro(Js.Round(bottles * Cellar.SektCost(player)))}{(RuleTexts.SektbaronNote(state, player, amount) is { } baron ? $" · {baron}" : "")}",
+                RuleTexts.SkillProblem(player, CellarSkill.Sekt, session.Problem(sekt))));
 
             var barrique = new GameAction.ToBarrique(id);
             card.With(CellarParts.Action("Ins Barrique umlagern", CellarParts.Pad, top + 288, CellarParts.Inner, 84, () => session.Run(barrique), ButtonKind.Secondary,
-                $"ganze Charge · {Economy.BarriqueMonths} Monate im Eichenfass · +{Util.FormatNumber(Cellar.BarriqueBonus(batch))} Güte", session.Problem(barrique)));
+                $"ganze Charge · {CellarOutlook.BarriqueText(state, batch)}", RuleTexts.SkillProblem(player, CellarSkill.Barrique, session.Problem(barrique))));
 
             card.With(Kit.Text(fresh ? $"Jetzt möglich: {Products.FederweisserName(batch)} – unter „…“" : "Mehr unter „…“: Federweißer, Panschen",
                 CellarParts.Pad, 880, 380, 26, 17, fresh ? Theme.Wine : Theme.InkSoft, bold: fresh));
@@ -307,9 +304,9 @@ internal static class CellarTanks
             ? $"Eichenfässer – vor allem Rotwein gewinnt an Güte (+{Util.FormatNumber(Economy.BarriqueQualityRed)}, Weißwein +{Util.FormatNumber(Economy.BarriqueQualityWhite)}). Der Wein reift {Economy.BarriqueMonths} Monate im Fass und macht so lange Platz im Tank. Nutzbar nur mit einem Kellermeister, der Barrique beherrscht."
             : "Was bei der Lese nicht mehr in die Tanks passt, geht sofort billig an die Kellerei. Wein im Barrique belegt keinen Tank.",
             CellarParts.Pad, 572, CellarParts.Inner, 130, 18, Theme.InkSoft, maxLines: 5));
-        if (barrique && CellarParts.MasterHint(player) is { } hint && !CellarMasters.HasSkill(player, CellarSkill.Barrique))
+        if (barrique && RuleTexts.MasterHint(player) is { } hint && !CellarMasters.HasSkill(player, CellarSkill.Barrique))
         {
-            card.With(Kit.Text(hint, CellarParts.Pad, 706, CellarParts.Inner, 50, 17, Theme.Alert, bold: true, maxLines: 2));
+            card.With(Kit.Text(hint, CellarParts.Pad, 706, CellarParts.Inner, 72, 17, Theme.Alert, bold: true, maxLines: 3));
         }
 
         card.With(Kit.Button(barrique ? "Edelstahltanks ›" : "Barriquefässer ›", CellarParts.Pad, 784, CellarParts.Inner, 64,
@@ -344,7 +341,7 @@ internal static class CellarTanks
         Row("Barriquefässer", player.BarriqueCapacityHl > 0 ? CellarParts.Hl(player.BarriqueCapacityHl) : "keine");
         Row("Flaschenlager", $"{Util.FormatNumber(player.Bottles.Sum(l => l.Bottles))} Fl.");
         Row("Absatz ab Hof", $"≈ {Util.FormatNumber(Live.Demand(player))} Fl./Monat");
-        Row("Kellermeister", player.CellarMaster?.Name ?? "keiner");
+        Row("Kellermeister", player.CellarMaster is { } master ? master.Name + (master.Settling > 0 ? $" · noch {master.Settling} Mon." : "") : "keiner");
         card.With(Kit.Row($"Prämierung im {Game.MonthNames[competition.Month - 1]}", competition.Name, CellarParts.Pad, y, CellarParts.Inner, size: 18));
 
         card.With(Kit.Button("Zum Weinberg ›", CellarParts.Pad, 560, CellarParts.Inner, 84, () => nav.Go(Scene.Weinberg, 0), ButtonKind.Primary,

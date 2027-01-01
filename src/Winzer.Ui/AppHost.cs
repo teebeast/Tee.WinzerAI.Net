@@ -28,6 +28,11 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
     /// <summary>Lizenzhinweise der mitgelieferten Fremdsoftware für die Lizenzseite</summary>
     public INotices Notices { get; init; } = new NoNotices();
     public GameSession? Session { get; private set; }
+    /// <summary>
+    /// Stellt Arbeit an den Thread der Oberfläche zu. Setzt der Kopf sie, überlegen Computergegner im Hintergrund
+    /// (<see cref="GameSession.Post"/>); Prüfläufe lassen sie weg und spielen nacheinander.
+    /// </summary>
+    public Action<Action>? Post { get; set; }
     /// <summary>Zustand des Hauptmenüs (Schritt, Auswahl), der einen Neuaufbau überdauert</summary>
     public MenuState Menu { get; } = new();
     public event Action? Changed;
@@ -55,6 +60,8 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
 
     public void ShowMenu()
     {
+        // Erst den laufenden Zug der Computergegner abwarten – sonst sicherte er über einen inzwischen geladenen Stand
+        if (Session is { Busy: true }) return;
         Session = null;
         Anim.Reset();
         Menu.Reset();
@@ -66,8 +73,9 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
         var id = saveId ?? NewSaveId(DateTime.Now);
         if (saveId is null) Store.Write(id, state);
         Anim.Reset();
-        Session = new GameSession(state, id, Store, Audio);
+        Session = new GameSession(state, id, Store, Audio) { Post = Post };
         Session.Changed += () => Changed?.Invoke();
+        Session.Resume();
         Changed?.Invoke();
     }
 
@@ -129,6 +137,8 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
     public bool HandleKey(string key)
     {
         if (Session is not { } session) return false;
+        // Während die Computergegner ziehen, wirkt keine Taste
+        if (session.Busy) return true;
         var nav = session.Nav;
         if (key == "Escape")
         {

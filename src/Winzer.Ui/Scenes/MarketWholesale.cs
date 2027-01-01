@@ -32,7 +32,7 @@ public static partial class MarketScene
             var empty = Kit.Glass(28, 96, 1202, 300);
             empty.With(Kit.Text("Noch keine geprüften Flaschen im Lager", 40, 44, 1120, 46, 32, Theme.Cream, bold: true, serif: true));
             empty.With(Kit.Text(
-                "Der Großhandel nimmt nur amtlich geprüfte Weine – dafür sofort und in jeder Menge. Fülle im Keller ausgebauten Wein ab und lass ihn prüfen; dann steht jeder Posten hier zur Auswahl.",
+                $"Der Großhandel nimmt nur amtlich geprüfte Weine – dafür sofort{(RulesV2.On(state) ? $", ab {RulesV2.MinWholesaleBottles} Flaschen" : " und in jeder Menge")}. Fülle im Keller ausgebauten Wein ab und lass ihn prüfen; dann steht jeder Posten hier zur Auswahl.",
                 40, 104, 1000, 90, 21, Theme.CreamSoft, maxLines: 3));
             empty.With(Kit.Button("Zum Keller ›", 40, 212, 240, 60, () => session.Nav.Go(Scene.Keller), ButtonKind.Dark, fontSize: 21, align: Align.Center));
             scene.With(empty);
@@ -46,7 +46,7 @@ public static partial class MarketScene
                     22, 9, 680, 26, 17, Theme.Cream)));
             if (pages > 1) scene.With(GridPager(session, "markt.lots", page, pages, "Seite", 920));
         }
-        scene.With(selected is null ? WholesaleIntro(player) : WholesaleInspector(session, selected));
+        scene.With(selected is null ? WholesaleIntro(state, player) : WholesaleInspector(session, selected));
     }
 
     static SkiaControl AwardDots(BottleLot lot, double x, double y, double size = 26)
@@ -112,7 +112,7 @@ public static partial class MarketScene
         var wholesale = Market.WholesalePrice(lot, player, state);
         var trend = Trends.TrendFactor(state, lot);
         var share = session.Nav.Amount("markt.amount", 1);
-        var bottles = Math.Clamp(Js.Round(lot.Bottles * share), 1, lot.Bottles);
+        var bottles = RuleTexts.WholesaleBottles(state, share, lot.Bottles);
 
         var card = Inspector();
         card.With(Bottle(lot, 420, 24, 56, 168));
@@ -136,7 +136,7 @@ public static partial class MarketScene
         card.With(SaturationBlock(player, 346));
         card.With(Rule(496));
 
-        card.With(Kit.Text("Menge für den Verkauf", 32, 512, 460, 30, 20, Theme.Ink, bold: true));
+        card.With(Kit.Text(RulesV2.On(state) ? $"Menge für den Verkauf (ab {RulesV2.MinWholesaleBottles} Flaschen)" : "Menge für den Verkauf", 32, 512, 460, 30, 20, Theme.Ink, bold: true));
         card.With(Kit.AmountSlider(32, 556, 460, share, $"{Util.FormatNumber(bottles)} von {Util.FormatNumber(lot.Bottles)} Fl.", v => session.Nav.SetAmount("markt.amount", v)));
 
         var action = new GameAction.SellWholesale(lot.Id, bottles);
@@ -144,7 +144,7 @@ public static partial class MarketScene
         card.With(Kit.Button("An den Großhandel verkaufen", 32, 656, 460, 84, () => session.Run(action), ButtonKind.Primary,
             $"{Util.FormatNumber(bottles)} Flaschen · sofort +{Util.FormatEuro(revenue)}", session.Problem(action)));
 
-        var direct = Js.Round(farm * RulesV2.DirectPriceFactor(state, player) * bottles * (1 - Economy.DirectSalesCostShare));
+        var direct = Js.Round(farm * RulesV2.DirectPriceFactor(state, player) * bottles * (1 - RulesV2.SalesCostShare(state, player)));
         card.With(Kit.Text(
             $"Zum Vergleich: Ab Hof brächten dieselben Flaschen etwa {Util.FormatEuro(direct)} (nach Vertriebskosten) – dort gehen aber nur rund {Util.FormatNumber(Live.Demand(player))} Flaschen im Monat weg.",
             32, 760, 460, 76, 17, Theme.InkSoft, maxLines: 3));
@@ -160,13 +160,13 @@ public static partial class MarketScene
         return card;
     }
 
-    static SkiaControl WholesaleIntro(Player player)
+    static SkiaControl WholesaleIntro(GameState state, Player player)
     {
         var card = Inspector();
         card.With(Kit.Text("Großhandel", 32, 32, 460, 46, 32, Theme.Ink, bold: true, serif: true));
         card.With(Kit.Text("Sofort Geld statt Warten", 32, 78, 460, 28, 19, Theme.InkSoft));
         card.With(Kit.Text(
-            $"Der Großhandel kauft geprüfte Flaschen in jeder Menge – für {Js.Round(Economy.WholesaleShare * 100)} % des Preises ab Hof. Das lohnt sich, wenn das Lager überquillt oder das Konto leer ist.",
+            $"Der Großhandel kauft geprüfte Flaschen {(RulesV2.On(state) ? $"ab {RulesV2.MinWholesaleBottles} Stück oder ganze Restposten" : "in jeder Menge")} – für {Js.Round(Economy.WholesaleShare * 100)} % des Preises ab Hof. Das lohnt sich, wenn das Lager überquillt oder das Konto leer ist.",
             32, 130, 460, 110, 19, Theme.Ink, maxLines: 4));
         card.With(Rule(256));
         card.With(SaturationBlock(player, 274));

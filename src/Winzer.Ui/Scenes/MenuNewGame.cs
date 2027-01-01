@@ -1,6 +1,8 @@
 using DrawnUi.Draw;
 using Winzer.Engine;
 using Winzer.Engine.Data;
+using Winzer.Engine.Opponents;
+using Winzer.Presentation;
 
 namespace Winzer.Ui.Scenes;
 
@@ -88,7 +90,9 @@ internal static class MenuNewGame
             card.With(tile);
             d++;
         }
-        card.With(Kit.Text($"{Economy.Difficulties[setup.Difficulty].Description}. Die Computergegner spielen immer gleich stark.",
+        card.With(Kit.Text($"{Economy.Difficulties[setup.Difficulty].Description}. {(setup.ExtendedRules
+                ? $"Computergegner spielen auf der Stufe „{Characters.LevelName(OpponentInfo.DefaultLevel(setup.Difficulty))}“ – in Schritt 3 für jeden einzeln änderbar."
+                : "Mit den Originalregeln spielen die Computergegner immer gleich stark.")}",
             40, 654, 1050, 60, 21, Theme.InkSoft, maxLines: 2));
 
         layer.With(card, Summary(setup));
@@ -138,7 +142,7 @@ internal static class MenuNewGame
         {
             card.With(Kit.Box(40, y + 9, 12, 12, seat.Ai is null ? Theme.Wine : Theme.GoldDark, 6));
             card.With(Kit.Text(seat.Name, 64, y, 250, 30, 20, Theme.Ink, bold: true));
-            card.With(Kit.Text(seat.Ai is { } ai ? $"KI: {Ai.AiProfiles[ai].Name}" : "Mensch", 300, y + 1, 200, 28, 18, Theme.InkSoft, align: Align.End));
+            card.With(Kit.Text(seat.Ai is { } ai ? $"KI: {(setup.LevelOf(seat) is { } level ? Characters.LevelName(level) : Ai.AiProfiles[ai].Name)}" : "Mensch", 300, y + 1, 200, 28, 18, Theme.InkSoft, align: Align.End));
             y += 36;
         }
         return card;
@@ -276,11 +280,12 @@ internal static class MenuNewGame
         var regionIds = Regions.All.Keys.ToList();
         var kinds = new List<AiProfileId?> { null };
         kinds.AddRange(Ai.AiProfiles.Keys.Cast<AiProfileId?>());
+        const double pitch = 118;
         for (var i = 0; i < setup.Seats.Count; i++)
         {
             var seat = setup.Seats[i];
             var index = i;
-            var y = 104 + i * 102;
+            var y = 104 + i * pitch;
             var human = seat.Ai is null;
             card.With(Kit.Box(40, y, 52, 52, human ? Theme.Wine : Theme.C("#8a7a5c"), 26)
                 .With(Kit.Text((i + 1).ToString(), 0, 10, 52, 32, 24, Theme.Paper, bold: true, serif: true, align: Align.Center)));
@@ -295,7 +300,7 @@ internal static class MenuNewGame
             card.With(MenuUi.Cycler(regionX, y, regionW, Regions.All[seat.RegionId].Name, () => Move(-1), () => Move(1)));
 
             void Kind(int step) => Change(() => setup.SetKind(seat, kinds[(kinds.IndexOf(seat.Ai) + step + kinds.Count) % kinds.Count]));
-            var kindText = seat.Ai is { } ai ? $"KI: {Ai.AiProfiles[ai].Name}{(ai == AiProfileId.Genossenschaft ? " (leicht)" : "")}" : "Mensch";
+            var kindText = seat.Ai is { } ai ? $"KI: {Ai.AiProfiles[ai].Name}{(ai == AiProfileId.Genossenschaft && !setup.ExtendedRules ? " (leicht)" : "")}" : "Mensch";
             card.With(MenuUi.Cycler(kindX, y, kindW, kindText, () => Kind(-1), () => Kind(1)));
 
             if (setup.Seats.Count > 1)
@@ -303,6 +308,25 @@ internal static class MenuNewGame
                 card.With(Kit.Box(removeX, y + 4, 44, 44, Theme.PaperLine, 11)
                     .With(Kit.Text("✕", 0, 9, 44, 28, 19, Theme.Ink, bold: true, align: Align.Center))
                     .Tap(() => Change(() => setup.Seats.RemoveAt(index))).Tip("Mitspieler entfernen"));
+            }
+            var chosen = setup.LevelOf(seat);
+            if (chosen is { } level)
+            {
+                // Links, was dieser Gegner tut und was er kann; rechts die vier Stufen
+                card.With(Kit.Text(OpponentInfo.StyleText(seat.Ai!.Value, level), nameX + 4, y + 56, 610, 24, 16, Theme.InkSoft));
+                card.With(Kit.Text(Characters.LevelText(level), nameX + 4, y + 79, 610, 24, 15.5, Theme.Ink));
+                double[] widths = [96, 146, 86, 92];
+                var left = 1160 - widths.Sum() - 3 * 6;
+                for (var k = 0; k < Characters.Levels.Length; k++)
+                {
+                    var option = Characters.Levels[k];
+                    var on = option == level;
+                    card.With(Kit.Box(left, y + 60, widths[k], 36, on ? Theme.Wine : Theme.PaperLine, 18)
+                        .With(Kit.Text(Characters.LevelName(option), 0, 7, widths[k], 24, 16, on ? Theme.Paper : Theme.Ink, bold: true, align: Align.Center))
+                        .Tap(() => Change(() => seat.Level = option)));
+                    left += widths[k] + 6;
+                }
+                continue;
             }
             var note = seat.Ai is { } described ? Ai.AiProfiles[described].Description
                 : setup.Seats.Count(s => s.Ai is null) > 1 ? "Spielt im Wechsel mit den anderen Menschen am selben Gerät (Hot-Seat)." : "Das bist du.";
@@ -312,7 +336,7 @@ internal static class MenuNewGame
         // Freie Plätze: der erste nimmt das nächste Weingut auf
         for (var i = setup.Seats.Count; i < 4; i++)
         {
-            var y = 104 + i * 102;
+            var y = 104 + i * pitch;
             var first = i == setup.Seats.Count;
             var slot = Kit.Box(40, y, 1120, 84, Theme.C(first ? "#40d9c7a3" : "#24d9c7a3"), 14);
             slot.With(Kit.Box(0, 16, 52, 52, Theme.C("#59d9c7a3"), 26)
@@ -328,9 +352,9 @@ internal static class MenuNewGame
             }
             card.With(slot);
         }
-        card.With(Kit.Box(40, 590, 1120, 2, Theme.PaperLine));
+        card.With(Kit.Box(40, 582, 1120, 2, Theme.PaperLine));
         card.With(Kit.Text("Mehrere Menschen spielen abwechselnd am selben Gerät (Hot-Seat). Versteigerungen gibt es nur unter Weingütern im selben Gebiet – und gegen auswärtige Investoren.",
-            40, 604, 1120, 58, 19, Theme.InkSoft, maxLines: 2));
+            40, 594, 1120, 58, 19, Theme.InkSoft, maxLines: 2));
         if (!setup.HasHuman)
         {
             card.With(Kit.Text("Mindestens ein Weingut muss von einem Menschen gespielt werden.", 40, 670, 1120, 30, 20, Theme.Alert, bold: true));
@@ -356,7 +380,7 @@ internal static class MenuNewGame
         world.With(Kit.Text("📜 Erweiterte Regeln", 36, 558, 300, 34, 23, Theme.Ink, bold: true));
         world.With(MenuUi.Toggle(350, 554, setup.ExtendedRules, () => Change(() => setup.ExtendedRules = !setup.ExtendedRules)));
         world.With(Kit.Text(setup.ExtendedRules
-            ? "Preise selbst setzen, Jahresziele, Ambitionen, Gutsausbau, Lese in Halbmonaten, Prämierung mit Jury."
+            ? "Preise selbst setzen, Jahresziele, Ambitionen, Gutsausbau, Lese in Halbmonaten, Gegner in vier Stufen."
             : "Klassisch: die Regeln des ursprünglichen Spiels, ein Zug je Monat.", 36, 602, 398, 84, 18, Theme.InkSoft, maxLines: 3));
 
         layer.With(card, world);

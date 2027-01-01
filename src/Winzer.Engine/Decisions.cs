@@ -79,6 +79,8 @@ public static class Decisions
     static WineBatch? SellableBatch(EventContext ctx) =>
         ctx.Player.Cellar
             .Where(b => !b.Barrique && b.MonthsUntilReady == 0 && b.Hectoliters >= 20)
+            // Erweiterte Regeln: Der Nachbar probiert vor dem Kauf – Gepanschtes lässt sich ihm nicht unterschieben
+            .Where(b => b.Adulterated is null || !RulesV2.On(ctx.State))
             .OrderByDescending(b => b.Hectoliters)
             .FirstOrDefault();
 

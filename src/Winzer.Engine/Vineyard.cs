@@ -233,6 +233,7 @@ public static class Vineyard
             player.Stats.Harvests++;
             player.Stats.Edelsuess++;
             player.Stats.BestLevelRank = Math.Max(player.Stats.BestLevelRank, Rules.LevelRank(QualityLevel.Eiswein));
+            if (RulesV2.On(state)) RulesV2.NoteBestLevel(player, QualityLevel.Eiswein);
             Rules.StoreWine(state, player, new WineBatch
             {
                 Grape = grape.Id,
@@ -263,5 +264,16 @@ public static class Vineyard
             strategy == ProtectionStrategy.Bio
                 ? "Umstellung auf Bio-Weinbau begonnen – nach zwei Jahren kann das Grünblatt-Siegel beantragt werden."
                 : $"Pflanzenschutz: {Economy.Protection[strategy].Name}.");
+    }
+
+    /// <summary>Mostgewicht, das eine Lage in einem mittleren Herbst bis November erreicht</summary>
+    public static double AutumnOechsle(GameState state, Player player, Plot plot)
+    {
+        var grape = Grapes.All[plot.Grape!.Value];
+        var warmth = 0.8 + (Regions.All[player.RegionId].Warmth + Rules.ClimateWarming(state)) * 0.04;
+        var oechsle = RipeningStartOechsle;
+        foreach (var gain in stackalloc double[] { 20 * 1.09, 18 * 1.07, 12 * 1.01, 2.5 * 0.94 })
+            oechsle += gain * warmth * (grape.MaxOechsle - oechsle) / (grape.MaxOechsle - RipeningStartOechsle) / grape.RipeningNeed;
+        return oechsle;
     }
 }

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Winzer.Probe/Winzer.Probe.csproj" />
     <Project Path="src/Winzer.Desktop/Winzer.Desktop.csproj" />
     <Project Path="src/Winzer.Engine/Winzer.Engine.csproj" />
     <Project Path="src/Winzer.Presentation/Winzer.Presentation.csproj" />
@@ -10,6 +11,8 @@
     <Project Path="tests/Winzer.Presentation.Tests/Winzer.Presentation.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/Winzer.Arena/Winzer.Arena.csproj" />
+    <Project Path="tools/Winzer.Luecken/Winzer.Luecken.csproj" />
     <Project Path="tools/Winzer.Sim/Winzer.Sim.csproj" />
   </Folder>
 </Solution>

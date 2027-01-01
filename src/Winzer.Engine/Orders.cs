@@ -13,6 +13,11 @@ public static class Orders
     public const int MaxOrders = 3;
     const int MaxOffers = 3;
     const double OfferChance = 0.3;
+    /// <summary>
+    /// Erweiterte Regeln: Chance nach Monaten ohne Anfrage. Im Mittel kommen etwa so viele wie mit fester Chance, aber ohne
+    /// lange Durststrecken – sonst entschied das Würfelglück bei den Aufträgen über bis zu 30 Punkte.
+    /// </summary>
+    static readonly double[] PauseChance = [0.05, 0.15, 0.35, 0.6, 1];
     /// <summary>Monate, die eine Anfrage gilt (einschließlich des laufenden)</summary>
     const int OfferMonths = 2;
     public const double OrderPenaltyShare = 0.15;
@@ -50,14 +55,15 @@ public static class Orders
             .Where(l =>
                 l.MonthsUntilReady == 0 &&
                 !l.Rose && // Kunden bestellen Weiß-, Rot- oder Sekt – Rosé ist kein Ersatz
-                !player.CompetitionEntries.Contains(l.Id) &&
+                !FarmShop.LockedByShow(player, l) &&
                 l.Sparkling == order.Sparkling &&
                 (l.Registered || (!order.Sparkling && order.MinLevel == QualityLevel.DeutscherWein)) &&
                 (order.Grape is null || l.Grape == order.Grape) &&
                 (order.Color is null || Grapes.All[l.Grape].Color == order.Color) &&
                 Rules.LevelRank(l.Level) >= Rules.LevelRank(order.MinLevel) &&
                 l.Quality >= order.MinQuality)
-            .OrderBy(l => l.Quality)
+            // Angemeldetes und Zurückgehaltenes zuletzt
+            .OrderBy(l => l.HoldBack || player.CompetitionEntries.Contains(l.Id) ? 1 : 0).ThenBy(l => l.Quality)
             .ToList();
     }
 
@@ -65,6 +71,19 @@ public static class Orders
     {
         var sum = 0.0;
         foreach (var l in OrderEligible(player, order)) sum += l.Bottles;
+        return sum;
+    }
+
+    /// <summary>Flaschen, die auf den Auftrag passen, samt Wein, der noch im Keller reift</summary>
+    public static double WineFor(Player player, CustomerOrder order)
+    {
+        if (order.BioLabel is { } wanted && (player.BioLabel is not { } held || Array.IndexOf(BioData.BioOrder, held) < Array.IndexOf(BioData.BioOrder, wanted))) return 0;
+        bool Fits(GrapeId grape, bool rose, QualityLevel level, double quality) =>
+            !rose && (order.Grape is null || grape == order.Grape) && (order.Color is null || Grapes.All[grape].Color == order.Color) &&
+            Rules.LevelRank(level) >= Rules.LevelRank(order.MinLevel) && quality >= order.MinQuality;
+        var sum = player.Bottles.Where(l => l.Sparkling == order.Sparkling && Fits(l.Grape, l.Rose, l.Level, l.Quality)).Sum(l => l.Bottles);
+        // Sekt entsteht erst nach dem Abfüllen, im Tank liegt er nicht
+        if (!order.Sparkling) sum += player.Cellar.Where(b => Fits(b.Grape, b.Rose, b.Level, b.Quality)).Sum(b => b.Hectoliters) * Economy.BottlesPerHl;
         return sum;
     }
 
@@ -82,7 +101,30 @@ public static class Orders
     /// <summary>Monatsende: gelegentlich eine neue Anfrage, ab dem zweiten Jahr</summary>
     public static void MaybeOfferOrder(GameState state, Player player)
     {
-        if (state.Year < 2 || player.OrderOffers.Count >= MaxOffers || Rng.NextFloat(state.Rng) >= OfferChance) return;
+        if (state.Year < 2 || player.OrderOffers.Count >= MaxOffers) return;
+        var extended = RulesV2.On(state);
+        var chance = extended ? PauseChance[Math.Min(player.OrderPause, PauseChance.Length - 1)] : OfferChance;
+        player.OrderPause = extended ? player.OrderPause + 1 : 0;
+        if (Rng.NextFloat(state.Rng) >= chance) return;
+        var order = DrawOrder(state, player);
+        if (extended)
+        {
+            // Kunden fragen nach dem, was sie beim Winzer probiert haben: Nie zweimal nacheinander etwas, das er nicht hat
+            for (var tries = 0; tries < 20 && player.OrderMissed && WineFor(player, order) < order.Bottles; tries++) order = DrawOrder(state, player);
+            player.OrderMissed = WineFor(player, order) < order.Bottles;
+            player.OrderPause = 0;
+        }
+        order.Id = Util.NewId(state, "order");
+        player.OrderOffers.Add(order);
+        Util.AddLog(
+            state,
+            player.Id,
+            $"{order.Icon} Auftragsanfrage von {order.Customer}: {Util.JsNumber(order.Bottles)} Flaschen {DescribeWine(order)} – siehe Aufträge.",
+            LogTone.Good);
+    }
+
+    static CustomerOrder DrawOrder(GameState state, Player player)
+    {
         double Roll() => Rng.NextFloat(state.Rng);
         double Between((double Min, double Max) range) => range.Min + Roll() * (range.Max - range.Min);
         T Pick<T>(IReadOnlyList<T> items) => items[(int)Math.Floor(Roll() * items.Count)];
@@ -120,9 +162,8 @@ public static class Orders
         var pricePerBottle = Js.Round(listPrice * (0.5 + minQuality / 100) * Between(customer.Premium) * 100) / 100;
         var levelBonus = Array.FindIndex(Quality.QualityLevels, q => q.Level == minLevel);
         var now = Bio.GameMonth(state);
-        var order = new CustomerOrder
+        return new CustomerOrder
         {
-            Id = Util.NewId(state, "order"),
             Customer = customer.Name,
             Icon = customer.Icon,
             Grape = grape,
@@ -139,12 +180,6 @@ public static class Orders
             Deadline = now + OfferMonths + 2 + (int)Math.Floor(Roll() * 7),
             OfferExpires = now + OfferMonths,
         };
-        player.OrderOffers.Add(order);
-        Util.AddLog(
-            state,
-            player.Id,
-            $"{order.Icon} Auftragsanfrage von {order.Customer}: {Util.JsNumber(order.Bottles)} Flaschen {DescribeWine(order)} – siehe Aufträge.",
-            LogTone.Good);
     }
 
     public static string? ValidateAccept(Player player, string orderId)

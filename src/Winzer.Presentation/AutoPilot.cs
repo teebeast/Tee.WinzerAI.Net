@@ -112,8 +112,11 @@ public sealed class AutoPilot
         {
             // Am liebsten jemand, der Barrique oder Sekt beherrscht
             var candidates = session.State.CellarMasterCandidates;
-            var index = candidates.FindIndex(c => c.Skills.Contains(CellarSkill.Barrique));
-            if (index < 0) index = candidates.FindIndex(c => c.Skills.Contains(CellarSkill.Sekt));
+            // Am besten beides, sonst das, was in dieser Partie noch fehlt
+            var missing = once.Contains("barrique") && sektYear == 0 ? CellarSkill.Sekt : CellarSkill.Barrique;
+            var index = candidates.FindIndex(c => c.Skills.Contains(CellarSkill.Barrique) && c.Skills.Contains(CellarSkill.Sekt));
+            if (index < 0) index = candidates.FindIndex(c => c.Skills.Contains(missing));
+            if (index < 0) index = candidates.FindIndex(c => c.Skills.Contains(CellarSkill.Sekt) || c.Skills.Contains(CellarSkill.Barrique));
             Try(session, new GameAction.HireCellarMaster(Math.Max(0, index)));
         }
 
@@ -262,6 +265,13 @@ public sealed class AutoPilot
                 Try(session, new GameAction.EnterCompetition(lot.Id));
             }
         }
+        // Angemeldeten Wein hin und wieder bis nach der Prämierung zurückhalten, danach wieder freigeben
+        if (!Adventurous || !RulesV2.On(state)) return;
+        foreach (var lot in session.Player.Bottles.Where(l => l.Registered).ToList())
+        {
+            var hold = session.Player.Money > 60_000 && session.Player.CompetitionEntries.Contains(lot.Id);
+            if (lot.HoldBack != hold) Try(session, new GameAction.HoldWine(lot.Id, hold));
+        }
     }
 
     void Sales(GameSession session)
@@ -288,7 +298,7 @@ public sealed class AutoPilot
             {
                 if (stock <= demand * keep) break;
                 var count = Math.Min(lot.Bottles, stock - demand * keep);
-                if (count >= 1 && Try(session, new GameAction.SellWholesale(lot.Id, Math.Floor(count)))) stock -= Math.Floor(count);
+                if (count >= Math.Min(RuleTexts.MinWholesale(state), lot.Bottles) && Try(session, new GameAction.SellWholesale(lot.Id, Math.Floor(count)))) stock -= Math.Floor(count);
             }
         }
         if (Tight(session)) return;

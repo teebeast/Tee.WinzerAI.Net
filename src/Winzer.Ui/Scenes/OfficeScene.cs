@@ -262,7 +262,7 @@ public static class OfficeScene
             box.With(Kit.Paint(20, 22, 44, 44, OfficeKit.WarningSign));
             box.With(Kit.Text("Insolvenzwarnung!", 78, 22, 360, 40, 27, Theme.Alert, bold: true, serif: true));
             box.With(Kit.Text(
-                $"Das Konto ist im Minus und es ist kein Kreditrahmen mehr frei. Noch {left} Monat{(left == 1 ? "" : "e")} bis zur Insolvenz – verkaufe Wein oder Land.",
+                $"{(RulesV2.On(session.State) ? "Das Konto ist tiefer im Minus, als dein freier Kreditrahmen reicht" : "Das Konto ist im Minus und es ist kein Kreditrahmen mehr frei")}. Noch {left} Monat{(left == 1 ? "" : "e")} bis zur Insolvenz – verkaufe Wein oder Land.",
                 20, 76, 420, 96, 18, Theme.Ink, maxLines: 4));
             card.With(box);
         }

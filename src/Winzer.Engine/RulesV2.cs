@@ -3,6 +3,7 @@ using Winzer.Engine.Data;
 namespace Winzer.Engine;
 
 /// <summary>Jahresziel: eines von drei Angeboten im Januar, Abrechnung im Dezember</summary>
+/// <param name="Points">Nur noch für Spielstände aus älteren Fassungen; sonst gilt <see cref="GoalRating"/></param>
 public sealed record GoalDef(
     string Id, string Title, double Points,
     Func<GameState, Player, string> Text,
@@ -39,6 +40,19 @@ public sealed record BuildingDef(string Id, string Icon, string Name, double Cos
 public static class RulesV2
 {
     public static bool On(GameState state) => state.RulesVersion >= 2;
+
+    // ---- Bio ----
+
+    /// <summary>
+    /// Aufschlag eines Bio-Siegels auf die Flaschenpreise. Mit den alten 10, 18 und 28 % gewann Bio-Anbau gegen jede andere
+    /// Spielweise: Alle starken Güter wären Bio-Güter geworden.
+    /// </summary>
+    public static double BioPriceBonus(GameState state, BioLabel label) => !On(state) ? BioData.BioLabels[label].PriceBonus : label switch
+    {
+        BioLabel.Basis => 0.03,
+        BioLabel.Verband => 0.06,
+        _ => 0.09,
+    };
 
     // ---- Zeit: Halbmonate und Winterzug ----
 
@@ -96,15 +110,77 @@ public static class RulesV2
         state.Forecast = Weather.MakeForecast(state.Rng, state.Month, 0.8);
     }
 
+    // ---- Ein Wein zählt einmal ----
+    // Prüfpunkte, Medaillen und „Sektbaron“ hängen am Wein, nicht am Los: Wer eine Charge in kleine Lose aufteilt,
+    // bekommt dafür nichts extra.
+
+    /// <summary>Kleinste Menge für Abfüllung, Sekt und Fassverkauf – kleinere nur als ganzer Rest</summary>
+    public const double MinHectoliters = 1;
+    public const double MinWholesaleBottles = 60;
+    /// <summary>So lange zahlt beim Direktverkauf niemand mehr als den Zuschlagspreis (abzüglich des üblichen Abschlags)</summary>
+    public const int ResaleYears = 3;
+    /// <summary>So lange arbeitet sich ein neuer Kellermeister ein</summary>
+    public const int SettlingMonths = 3;
+    /// <summary>Kleinster Sektansatz, der für „Sektbaron“ zählt</summary>
+    public const double SektMinHectoliters = 5;
+
+    /// <summary>Kennung des Weins. Sekt zählt je Sorte und Jahrgang, stiller Wein je Charge.</summary>
+    public static string WineKey(BottleLot lot) => lot.Sparkling
+        ? $"sekt:{(int)lot.Grape}:{lot.Vintage}"
+        : $"wein:{lot.Origin ?? $"{(int)lot.Grape}:{lot.Vintage}:{(int)lot.Level}:{lot.Quality}:{(lot.Rose ? 1 : 0)}"}";
+
+    public static bool SameWine(BottleLot a, BottleLot b) => WineKey(a) == WineKey(b);
+
+    public static string AwardKey(CompetitionId competition, BottleLot lot) => $"{(int)competition}/{WineKey(lot)}";
+
+    /// <summary>Siegpunkte der amtlichen Prüfung: Jeder Wein bringt sie nur einmal, egal in wie vielen Losen er liegt.</summary>
+    public static double RegistrationPoints(GameState state, Player player, BottleLot lot) =>
+        On(state) && player.ScoredWines.Contains(WineKey(lot)) ? 0 : Market.RegistrationPoints(lot);
+
+    internal static void MarkRegistered(GameState state, Player player, BottleLot lot)
+    {
+        if (On(state) && !player.ScoredWines.Contains(WineKey(lot))) player.ScoredWines.Add(WineKey(lot));
+    }
+
+    /// <summary>Kleinstmengen würden durch das Runden auf ganze Flaschen und Euro bevorzugt</summary>
+    internal static string? VolumeProblem(GameState state, Player player, string batchId, double hectoliters)
+    {
+        if (!On(state) || hectoliters >= MinHectoliters) return null;
+        var batch = player.Cellar.Find(b => b.Id == batchId);
+        return batch is not null && hectoliters < batch.Hectoliters ? "Mindestens 1 hl oder der ganze Rest." : null;
+    }
+
+    internal static void OnSekt(GameState state, Player player, double hectoliters)
+    {
+        if (hectoliters < SektMinHectoliters || player.SektYear == state.Year) return;
+        player.SektYear = state.Year;
+        player.SektYears++;
+    }
+
+    /// <summary>
+    /// Zahlungsunfähig ist, wer tiefer im Minus steht, als sein freier Kreditrahmen reicht. Im Original genügt ein Euro freier
+    /// Rahmen, um unbegrenzt überziehen zu können.
+    /// </summary>
+    internal static bool CreditExhausted(GameState state, Player player) => On(state)
+        ? player.Money + Market.AvailableCredit(player) < 0
+        : player.Loan >= Market.CreditLimit(player);
+
+    internal static void NoteBestLevel(Player player, QualityLevel level) =>
+        player.YearStart["bestThisYear"] = Math.Max(Start(player, "bestThisYear"), Rules.LevelRank(level));
+
     // ---- Preise ----
 
     public const double MinPriceLevel = -0.2;
-    public const double MaxPriceLevel = 0.4;
+    /// <summary>Mehr als +20 % gibt es nicht: Der Wein ist knapper als die Kundschaft, mit +40 % wäre „immer am teuersten“ stets die beste Wahl.</summary>
+    public const double MaxPriceLevel = 0.2;
+
+    /// <summary>Geltender Aufschlag; ältere Spielstände können noch mehr als erlaubt verlangen</summary>
+    static double PriceLevel(Player player) => Math.Clamp(player.PriceLevel, MinPriceLevel, MaxPriceLevel);
 
     /// <summary>Wie die Ab-Hof-Nachfrage auf den eigenen Preis reagiert: Bekannte Güter können mehr verlangen.</summary>
     public static double PriceDemandFactor(Player player)
     {
-        var level = player.PriceLevel;
+        var level = PriceLevel(player);
         if (level >= 0)
         {
             var elasticity = Math.Max(1.2, 2.2 - player.Reputation / 100);
@@ -126,14 +202,24 @@ public static class RulesV2
     public static double DirectPriceFactor(GameState state, Player player)
     {
         if (!On(state)) return 1;
-        return (1 + player.PriceLevel) * (player.Buildings.Contains("schatzkammer") ? 1.1 : 1);
+        return (1 + PriceLevel(player)) * (player.Buildings.Contains("schatzkammer") ? 1.1 : 1);
     }
+
+    /// <summary>
+    /// Vertriebskosten ab Hof als Anteil am Erlös. Günstiger Wein verkauft sich fast von selbst, teurer braucht Werbung und Beratung:
+    /// je 10 % Aufschlag 5 Prozentpunkte mehr. So ist der Preis eine Stilfrage und „immer teuer“ nicht von vornherein besser.
+    /// </summary>
+    public static double SalesCostShare(GameState state, Player player) =>
+        On(state) ? Economy.DirectSalesCostShare + PriceLevel(player) / 2 : Economy.DirectSalesCostShare;
 
     // ---- Jahresziele ----
 
     static double Start(Player p, string key) => p.YearStart.GetValueOrDefault(key);
 
-    static double SalesTarget(Player p) => Math.Max(2000, Js.Round((1500 + 500 * Start(p, "planted")) / 500) * 500);
+    internal static double SalesTarget(Player p) => Math.Max(2000, Js.Round((1500 + 500 * Start(p, "planted")) / 500) * 500);
+
+    /// <summary>Kredit abzüglich Guthaben: Wer Geld aufnimmt und liegen lässt, hat nicht mehr Schulden als vorher</summary>
+    static double NetDebt(Player p) => Math.Max(0, p.Loan - Math.Max(0, p.Money));
 
     public static readonly GoalDef[] Goals =
     [
@@ -146,9 +232,9 @@ public static class RulesV2
             (s, p) => s.Year >= 2,
             (s, p) => (p.Stats.BottlesSold - Start(p, "bottlesSold"), SalesTarget(p))),
         new("schulden", "Schulden halbieren", 8,
-            (s, p) => $"Senke den Kredit bis Jahresende auf höchstens {Util.FormatEuro(Math.Floor(Start(p, "loan") / 2))}.",
-            (s, p) => p.Loan >= 20_000,
-            (s, p) => (Math.Max(0, Start(p, "loan") - p.Loan), Math.Ceiling(Start(p, "loan") / 2))),
+            (s, p) => $"Senke den Kredit abzüglich Guthaben bis Jahresende auf höchstens {Util.FormatEuro(Math.Floor(Start(p, "loan") / 2))}.",
+            (s, p) => NetDebt(p) >= 20_000,
+            (s, p) => (Math.Max(0, Start(p, "loan") - NetDebt(p)), Math.Ceiling(Start(p, "loan") / 2))),
         new("bekanntheit", "Bekannter werden", 8,
             (s, p) => $"Erreiche zum Jahresende eine Bekanntheit von {Util.JsNumber(Js.Round(Start(p, "reputation")) + 6)}.",
             (s, p) => p.Reputation < 80,
@@ -191,13 +277,14 @@ public static class RulesV2
                 ["medals"] = player.Stats.Medals,
                 ["bottlesSold"] = player.Stats.BottlesSold,
                 ["netWorth"] = Market.NetWorth(player),
-                ["loan"] = player.Loan,
+                ["loan"] = NetDebt(player),
                 ["reputation"] = player.Reputation,
                 ["planted"] = Market.PlantedHectares(player),
                 ["orders"] = player.Stats.OrdersDelivered,
                 ["points"] = player.Points,
                 ["bestThisYear"] = -1,
             };
+            GoalRating.Fix(state, player);
             var pool = Goals.Where(g => g.Available(state, player)).Select(g => g.Id).ToList();
             var offers = new List<string>();
             while (offers.Count < 3 && pool.Count > 0)
@@ -207,8 +294,8 @@ public static class RulesV2
                 pool.RemoveAt(index);
             }
             player.GoalOffers = offers;
-            // Computergegner nehmen das erste Angebot
-            player.Goal = player.Ai is not null ? offers.FirstOrDefault() : null;
+            // Gegner nach alter Art nehmen das erste Angebot, gelernte wählen selbst
+            player.Goal = player.Ai is not null && player.Level is null ? offers.FirstOrDefault() : null;
         }
     }
 
@@ -224,7 +311,6 @@ public static class RulesV2
     /// <summary>Jahresende: Ziel abrechnen und den Rückblick festhalten.</summary>
     public static void EndYear(GameState state)
     {
-        var ranking = state.Players.OrderByDescending(p => p.Points).ThenByDescending(Market.NetWorth).ToList();
         var stars = VintageStars(state);
         foreach (var player in state.Players)
         {
@@ -238,9 +324,9 @@ public static class RulesV2
             var reached = goal is not null && GoalReached(state, player, goal);
             if (goal is not null && reached)
             {
-                player.Points += goal.Points;
+                player.Points += GoalRating.Points(player, goal);
                 Rules.ChangeReputation(player, 2);
-                Util.AddLog(state, player.Id, $"Jahresziel erreicht: {goal.Title}. +{Util.JsNumber(goal.Points)} Punkte.", LogTone.Good);
+                Util.AddLog(state, player.Id, $"Jahresziel erreicht: {goal.Title}. +{Util.JsNumber(GoalRating.Points(player, goal))} Punkte.", LogTone.Good);
             }
             else if (goal is not null)
             {
@@ -251,22 +337,30 @@ public static class RulesV2
                 Year = state.Year,
                 GoalText = goal?.Title ?? "kein Ziel gewählt",
                 GoalReached = reached,
-                GoalPoints = reached ? goal!.Points : 0,
+                GoalPoints = reached ? GoalRating.Points(player, goal!) : 0,
                 PointsGained = player.Points - Start(player, "points"),
                 NetWorthChange = Market.NetWorth(player) - Start(player, "netWorth"),
                 BottlesSold = player.Stats.BottlesSold - Start(player, "bottlesSold"),
                 Medals = (int)(player.Stats.Medals - Start(player, "medals")),
-                Rank = ranking.IndexOf(player) + 1,
                 VintageStars = stars,
             };
             player.Goal = null;
             player.GoalOffers = [];
+        }
+        // Rang erst, wenn alle Zielpunkte gebucht sind
+        var ranking = state.Players.OrderByDescending(p => p.Points).ThenByDescending(Market.NetWorth).ToList();
+        foreach (var player in ranking)
+        {
+            if (!player.Bankrupt && player.Review is not null) player.Review.Rank = ranking.IndexOf(player) + 1;
         }
     }
 
     // ---- Ambitionen ----
 
     public const int AmbitionCount = 2;
+    /// <summary>Ambitionen legt man früh fest – sonst wählte man einfach, was man schon geschafft hat</summary>
+    public const int AmbitionYears = 2;
+    public static bool AmbitionsOpen(GameState state) => state.Year <= (state.AmbitionsUntil ?? AmbitionYears);
     const int CleanYears = 7;
     /// <summary>Fläche für den Großgrundbesitzer</summary>
     public const double EstateHectares = 20;
@@ -275,7 +369,8 @@ public static class RulesV2
     // - Saubermann tritt von selbst ein, wenn man nichts Unrechtes tut (praktisch immer, in Jahr 8).
     // - Sekt ist eine Frage des Entschlusses, sobald ein Kellermeister da ist.
     // - Zwei Exportverträge brauchen Bekanntheit und zwei Jahre lückenlose Lieferung.
-    // - Lunaris erreicht, wer konsequent umstellt, um Jahr 6 – bezahlt aber mit Ertrag und Kosten.
+    // - Lunaris erreicht, wer konsequent umstellt, spätestens um Jahr 6, und verdient dabei schon an den Siegeln. Mit 30 Punkten war Bio
+    //   für jede starke Spielweise der schnellste Weg; seither zählt es so viel wie der Saubermann.
     // - Drei Goldmedaillen mit einer Sorte schafften gut zwei Drittel der soliden Güter, im Mittel in Jahr 6.
     // - Land ist knapp: Rund 45 ha kommen in zehn Jahren für alle zusammen unter den Hammer. 30 ha erreichte kein
     //   solide wirtschaftendes Gut; wer es erzwang, ging in zwei von drei Partien pleite. 20 ha schaffte etwa jedes
@@ -286,12 +381,12 @@ public static class RulesV2
             (s, p) => (p.GoldByGrape.Count == 0 ? 0 : p.GoldByGrape.Values.Max(), 3)),
         new("grossgrund", "🗺️", "Großgrundbesitzer", $"Bewirtschafte {Util.JsNumber(EstateHectares)} Hektar.", 60,
             (s, p) => (Market.TotalHectares(p), EstateHectares)),
-        new("biovorreiter", "🌙", "Bio-Vorreiter", "Erreiche das Lunaris-Siegel.", 30,
+        new("biovorreiter", "🌙", "Bio-Vorreiter", "Erreiche das Lunaris-Siegel.", 10,
             (s, p) => (p.BioLabel is { } label ? Array.IndexOf(BioData.BioOrder, label) + 1 : 0, 3)),
         new("exportmeister", "🌍", "Exportmeister", "Erfülle zwei Exportverträge vollständig.", 25,
             (s, p) => (p.Stats.ExportsCompleted, 2)),
-        new("sektbaron", "🍾", "Sektbaron", "Setze viermal Sekt an.", 20,
-            (s, p) => (p.Stats.Sekt, 4)),
+        new("sektbaron", "🍾", "Sektbaron", "Setze in vier Jahren Sekt an, je mindestens 5 hl.", 20,
+            (s, p) => (p.SektYears, 4)),
         new("saubermann", "🕊️", "Saubermann", $"Wirtschafte {CleanYears} Jahre, ohne je zu panschen oder zu sabotieren.", 15,
             (s, p) => (p.Tainted ? 0 : Math.Min(CleanYears, s.Year - 1), CleanYears)),
     ];
@@ -349,7 +444,11 @@ public static class RulesV2
         switch (action)
         {
             case GameAction.SetPriceLevel a:
-                if (!double.IsFinite(a.Level) || a.Level < MinPriceLevel - 1e-9 || a.Level > MaxPriceLevel + 1e-9) return "Der Preisaufschlag muss zwischen −20 % und +40 % liegen.";
+                if (!double.IsFinite(a.Level) || a.Level < MinPriceLevel - 1e-9 || a.Level > MaxPriceLevel + 1e-9) return "Der Preisaufschlag muss zwischen −20 % und +20 % liegen.";
+                return null;
+            case GameAction.HoldWine a:
+                if (player.Bottles.Find(l => l.Id == a.LotId) is not { } wine) return "Unbekannter Flaschenposten.";
+                if (wine.HoldBack == a.Hold) return a.Hold ? "Der Wein wird schon zurückgehalten." : "Der Wein ist schon freigegeben.";
                 return null;
             case GameAction.ChooseGoal a:
                 if (player.Goal is not null) return "Das Jahresziel steht schon fest.";
@@ -376,6 +475,8 @@ public static class RulesV2
                 if (Ambition(a.AmbitionId) is null) return "Diese Ambition gibt es nicht.";
                 if (player.Ambitions.Contains(a.AmbitionId)) return "Diese Ambition ist schon gewählt.";
                 if (player.Ambitions.Count >= AmbitionCount) return $"Mehr als {AmbitionCount} Ambitionen gibt es nicht.";
+                if (!AmbitionsOpen(state)) return $"Ambitionen wählt man bis zum Ende des {state.AmbitionsUntil ?? AmbitionYears}. Jahres.";
+                if (Ambition(a.AmbitionId)!.Progress(state, player) is var (value, target) && value >= target) return "Das hast du schon erreicht – eine Ambition ist ein Ziel für die Zukunft.";
                 return null;
             case GameAction.Construct a:
                 if (Building(a.BuildingId) is not { } building) return "Diesen Ausbau gibt es nicht.";
@@ -417,6 +518,9 @@ public static class RulesV2
             case GameAction.SetPriceLevel a:
                 player.PriceLevel = Math.Clamp(Js.Round(a.Level * 100) / 100, MinPriceLevel, MaxPriceLevel);
                 break;
+            case GameAction.HoldWine a:
+                player.Bottles.Find(l => l.Id == a.LotId)!.HoldBack = a.Hold;
+                break;
             case GameAction.ChooseGoal a:
                 player.Goal = a.GoalId;
                 Util.AddLog(state, player.Id, $"Jahresziel: {Goal(a.GoalId)!.Title}.");
@@ -447,19 +551,48 @@ public static class RulesV2
 
     // ---- Einhängepunkte im Spielablauf ----
 
+    /// <summary>
+    /// Spielstände von vor den Regeln „Ein Wein zählt einmal“: Bisheriger Fortschritt beim Sekt bleibt erhalten, schon geprüfte
+    /// Weine haben ihre Punkte gehabt, und für die Ambitionen gibt es noch mindestens ein ganzes Jahr Zeit.
+    /// </summary>
+    public static void UpgradeSave(GameState state)
+    {
+        if (!On(state) || state.AmbitionsUntil is not null) return;
+        state.AmbitionsUntil = Math.Max(AmbitionYears, state.Year + 1);
+        foreach (var player in state.Players)
+        {
+            player.SektYears = Math.Max(player.SektYears, player.Stats.Sekt);
+            foreach (var batch in player.Cellar) batch.Origin ??= batch.Id;
+            foreach (var lot in player.Bottles)
+            {
+                // Lose ohne bekannte Charge gelten als derselbe Wein, wenn sie in allem übereinstimmen
+                lot.Origin ??= "alt:" + WineKey(lot);
+                if (lot.Registered) MarkRegistered(state, player, lot);
+                foreach (var award in lot.Awards)
+                {
+                    var key = AwardKey(award.Competition, lot);
+                    if (!player.ScoredWines.Contains(key)) player.ScoredWines.Add(key);
+                }
+            }
+            // Beim Jahresziel „Schulden halbieren“ zählt jetzt der Kredit abzüglich Guthaben
+            if (player.YearStart.TryGetValue("loan", out var loan)) player.YearStart["loan"] = Math.Min(loan, Math.Max(NetDebt(player), loan - Math.Max(0, player.Money)));
+        }
+    }
+
     /// <summary>Neue Partie: Ambitionen der Computergegner, erstes Jahr.</summary>
     public static void StartGame(GameState state)
     {
+        state.AmbitionsUntil = AmbitionYears;
         foreach (var player in state.Players)
         {
-            if (player.Ai is { } profile) player.Ambitions = [.. AiAmbitions[profile]];
+            if (player.Ai is { } profile && player.Level is null) player.Ambitions = [.. AiAmbitions[profile]];
         }
         StartYear(state);
     }
 
     public static void OnHarvest(GameState state, Player player, Plot plot, HarvestPreview preview)
     {
-        player.YearStart["bestThisYear"] = Math.Max(Start(player, "bestThisYear"), Rules.LevelRank(preview.Level));
+        NoteBestLevel(player, preview.Level);
         if (player.Buildings.Contains("brennerei"))
         {
             var income = Js.Round(250 * plot.Hectares);
@@ -479,6 +612,7 @@ public static class RulesV2
             Util.AddLog(state, player.Id, $"Gästehaus: +{Util.FormatEuro(income)}.");
         }
         player.Money -= costs;
+        if (player.CellarMaster is { Settling: > 0 } master) master.Settling--;
         // Wer bis Ende Februar kein Ziel wählt, bekommt das erste Angebot
         if (state.Month == 2 && player.Goal is null && player.GoalOffers.Count > 0) player.Goal = player.GoalOffers[0];
         CheckAmbitions(state, player);
@@ -500,13 +634,20 @@ public static class RulesV2
     public static IEnumerable<Hint> Hints(GameState state, Player player)
     {
         if (!On(state)) yield break;
-        if (player.Ambitions.Count < AmbitionCount)
+        if (player.Ambitions.Count < AmbitionCount && AmbitionsOpen(state))
         {
             yield return new Hint { Area = HintArea.Hof, Important = true, Text = "Wähle deine zwei Ambitionen – geheime Fernziele. Leichte bringen wenige Punkte, schwere viele." };
         }
         if (player.Goal is null && player.GoalOffers.Count > 0)
         {
             yield return new Hint { Area = HintArea.Hof, Important = true, Text = "Wähle dein Jahresziel aus drei Angeboten." };
+        }
+        // Wer volle Regale hat und trotzdem nichts verkauft, soll wissen, woran es liegt. Wichtig (hält das Vorspulen an) nur,
+        // solange er etwas tun kann: Angemeldetes ist bis zur Prämierung nicht zu ändern
+        var shop = FarmShop.Of(state, player);
+        if (shop.Untested + shop.Held > 0 && shop.Ready < shop.Demand)
+        {
+            yield return new Hint { Area = HintArea.Auftraege, Important = shop.Untested >= shop.Demand, Text = $"Der Hofladen hat {(shop.Ready > 0 ? "zu wenig" : "nichts")} zu verkaufen: {shop.BlockedText()}." };
         }
     }
 

@@ -146,6 +146,7 @@ public static class Rules
                 Barrique = false,
             };
             batch.CopyInfoFrom(wine);
+            batch.Origin = RulesV2.On(state) ? batch.Id : null;
             batch.Adulterated = null;
             player.Cellar.Add(batch);
         }

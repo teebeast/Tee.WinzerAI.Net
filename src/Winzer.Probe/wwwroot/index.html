@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>WinzerAI Probespiel</title>
+<meta name="claude:search" content="Rundenbasiertes Weinbau-Strategiespiel im Browser: ein Mensch gegen drei Computergegner, Ziel 600 Punkte. Man liest, keltert, verkauft, bietet bei Versteigerungen mit und rät am Ende die Charaktere der Nachbarn. Vier Gegner lassen sich auch allein beim Rennen beobachten. Gezeichnetes Tal mit vier Weingütern, das sich mit den Jahreszeiten ändert. Dazu der Stand der Entwicklung und offene Bitten. Deutsch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Grenze:wght@700;800&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="leiste">
+  <a class="marke" href="#start">WinzerAI Probespiel</a>
+  <nav aria-label="Seite"><a href="#start">Spielen</a><a href="#rennen">Rennen</a><a href="#stand">Stand</a><a href="#bitten">Deine Hilfe</a></nav>
+</header>
+
+<main id="uebersicht">
+  <section id="start" class="buehne">
+    <div id="titelbild" class="szene"></div>
+    <div class="auftakt">
+      <div class="gruss">
+        <h1>Drei Nachbarn, ein Tal, 600 Punkte</h1>
+        <p>Führ dein Weingut gegen drei Computergegner. Sie haben das Spiel durch viele Partien gegen sich selbst gelernt und bekommen weder Geld geschenkt noch verdeckte Zahlen zu sehen.</p>
+        <div id="ladung" class="ladung" role="status"><span id="ladetext">Die Spielregeln werden geladen …</span><progress id="ladebalken" max="100" value="0" aria-label="Ladefortschritt"></progress></div>
+        <div class="losreihe"><button id="los" class="haupt gross" type="button" disabled>Losspielen</button><button id="weiterspielen" class="gross" type="button" hidden>Partie fortsetzen</button></div>
+        <p id="losmeldung" class="klein" role="status"></p>
+        <div class="regeln"><h2>So kommst du auf 600</h2><p>Punkte bringen vor allem geprüfte Weine, Medaillen im Juni und November, gelieferte Aufträge, dein Jahresziel und deine beiden Ambitionen. Später kaufst du dir mit Spenden an die Stiftung noch welche dazu. In den ersten Proben war nach vier bis sechs Spieljahren Schluss.</p></div>
+      </div>
+      <form id="einstellungen" autocomplete="off">
+        <h2>Deine Partie</h2>
+        <div class="paar">
+          <label>Gebiet<select id="gebiet"></select></label>
+          <label>Schwierigkeit für dich<select id="grad"></select></label>
+        </div>
+        <p id="gebiettext" class="klein"></p>
+        <label class="haken"><input type="checkbox" id="blind" checked><span>Charaktere verbergen. Ich rate am Ende, wer wer ist.</span></label>
+        <div id="gegnerwahl"></div>
+        <label>Startwert<input id="startwert" inputmode="numeric" maxlength="9" placeholder="zufällig"></label>
+      </form>
+    </div>
+  </section>
+
+  <section id="rennen" class="band wald">
+    <div class="innen zwei">
+      <div><h2>Sieh den vieren beim Rennen zu</h2><p>Vier Computergegner spielen allein bis 600 Punkte. Du siehst den Punkteverlauf und was sich die Meister bei ihrem Zug gedacht haben.</p>
+      <p id="weitsicht" class="klein"></p>
+      <button id="rennlos" class="haupt gross" type="button" disabled>Rennen starten</button><dl id="charaktere" class="charaktere"></dl></div>
+      <form id="rennwahl" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section id="stand" class="band"><div class="innen"><h2>Stand</h2><p id="standtext"></p><ol id="ziele" class="ziele"></ol></div></section>
+  <section id="bitten" class="band gelb"><div class="innen"><h2>Was ich von dir brauche</h2><ol id="bittenliste" class="bitten"></ol></div></section>
+</main>
+
+<main id="spiel" hidden>
+  <div id="tal" class="szene"></div>
+  <div id="denkt" class="denkt" role="status" hidden></div>
+  <div class="kopf">
+    <div class="datum"><b id="datum"></b><span id="prognose"></span></div>
+    <dl id="werte"></dl>
+    <button id="zugende" class="haupt" type="button"></button>
+  </div>
+  <div class="tisch">
+    <aside>
+      <section><h2>Was jetzt wichtig ist</h2><ul id="hinweise" class="hinweise"></ul></section>
+      <section><h2>Punktestand</h2><div id="tafel" class="tafel"></div></section>
+      <section><h2>Was die Nachbarn tun</h2><div id="dorf" class="dorf"></div></section>
+      <section><h2>Seit deinem letzten Zug</h2><ul id="neues" class="log"></ul><details><summary>Ältere Meldungen</summary><ul id="log" class="log"></ul></details></section>
+      <section class="nebenbei"><button id="spulen" type="button">Vorspulen, bis etwas ansteht</button><button id="verlassen" type="button">Zur Übersicht</button><p class="klein">Die Partie wird bei jedem Zug auf diesem Gerät gesichert.</p></section>
+    </aside>
+    <div class="arbeit">
+      <div id="hammer" hidden></div>
+      <div id="reiter" class="reiter" role="tablist" aria-label="Bereiche"></div>
+      <div id="blatt" role="tabpanel" tabindex="-1"></div>
+    </div>
+  </div>
+</main>
+
+<main id="ende" hidden><div id="endbild" class="szene"></div><div id="endtext" class="band"></div></main>
+
+<main id="rennbahn" hidden>
+  <div id="renntal" class="szene"></div>
+  <div class="kopf"><div class="datum"><b id="renndatum"></b><span id="rennstatus" role="status"></span></div>
+    <div class="regler"><button id="pause" class="haupt" type="button">Pause</button><label>Tempo<select id="tempo"><option value="700">Langsam</option><option value="150" selected>Normal</option><option value="0">So schnell es geht</option></select></label><button id="neuesrennen" type="button">Neues Rennen</button><button id="rennzurueck" type="button">Zur Übersicht</button></div></div>
+  <div class="innen rennteil"><section><h2>Punkte über die Jahre</h2><div id="kurve" class="kurve"></div></section><section><h2>Die vier Güter</h2><div id="laeufer" class="laeufer"></div></section></div>
+</main>
+
+<p id="meldung" class="meldung" role="status" hidden></p>
+<script type="module" src="spiel.js"></script>
+</body>
+</html>

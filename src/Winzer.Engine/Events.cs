@@ -87,7 +87,7 @@ public static class Events
     /// <summary>Verkaufsfertige Flaschen, die nicht für eine Prämierung angemeldet sind</summary>
     public static List<BottleLot> SellableLots(EventContext ctx, bool registeredOnly = false) =>
         ctx.Player.Bottles
-            .Where(l => l.MonthsUntilReady == 0 && !ctx.Player.CompetitionEntries.Contains(l.Id) && (!registeredOnly || l.Registered))
+            .Where(l => l.MonthsUntilReady == 0 && !l.HoldBack && !ctx.Player.CompetitionEntries.Contains(l.Id) && (!registeredOnly || l.Registered))
             .ToList();
 
     public static double BottleCount(IEnumerable<BottleLot> lots)

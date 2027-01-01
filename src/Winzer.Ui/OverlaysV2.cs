@@ -40,7 +40,7 @@ public static class OverlaysV2
         var card = Frame(session, "Gutsplanung", "Wohin soll das Weingut? Ziele für dieses Jahr, Fernziele, Ausbau und Preise.", out _);
         var tab = Math.Clamp(session.Nav.OverlayTab, 0, 2);
         var player = session.Player;
-        var open = (player.Goal is null && player.GoalOffers.Count > 0 ? 1 : 0) + (player.Ambitions.Count < RulesV2.AmbitionCount ? 1 : 0);
+        var open = (player.Goal is null && player.GoalOffers.Count > 0 ? 1 : 0) + (RuleTexts.CanChooseAmbition(session.State, player) ? 1 : 0);
         card.With(Kit.Tabs(48, 132, ["Ziele & Ambitionen", "Ausbau & Stiftung", "Preise"], tab, session.Nav.SetOverlayTab, [open, 0, 0]));
         card.With(tab switch
         {
@@ -50,6 +50,10 @@ public static class OverlaysV2
         });
         return back.With(card);
     }
+
+    /// <summary>z. B. „schwer · +8 Punkte“</summary>
+    static string PointsText(Player player, GoalDef goal) =>
+        (GoalRating.Label(player, goal) is { Length: > 0 } label ? label + " · " : "") + $"+{Util.JsNumber(GoalRating.Points(player, goal))} Punkte";
 
     static SkiaControl Goals(GameSession session)
     {
@@ -61,14 +65,14 @@ public static class OverlaysV2
         layer.With(Kit.Text($"Jahresziel {state.Year}", 0, 0, 560, 36, 26, Theme.Cream, bold: true, serif: true));
         if (player.Goal is null && player.GoalOffers.Count > 0)
         {
-            layer.With(Kit.Text("Wähle eines. Erreichst du es bis Dezember, gibt es Punkte und Ansehen.", 0, 38, 560, 28, 17, Theme.CreamSoft));
+            layer.With(Kit.Text("Wähle eines. Je schwerer es für dein Gut ist, desto mehr Punkte bringt es.", 0, 38, 560, 28, 17, Theme.CreamSoft));
             var y = 80.0;
             foreach (var id in player.GoalOffers)
             {
                 if (RulesV2.Goal(id) is not { } goal) continue;
                 var tile = Kit.Box(0, y, 560, 150, Tile, 16);
-                tile.With(Kit.Text(goal.Title, 24, 16, 380, 34, 24, Theme.Gold, bold: true));
-                tile.With(Kit.Text($"+{Util.JsNumber(goal.Points)} Punkte", 400, 20, 140, 28, 19, Theme.Cream, bold: true, align: Align.End));
+                tile.With(Kit.Text(goal.Title, 24, 16, 290, 34, 24, Theme.Gold, bold: true));
+                tile.With(Kit.Text(PointsText(player, goal), 300, 20, 240, 28, 19, Theme.Cream, bold: true, align: Align.End));
                 tile.With(Kit.Text(goal.Text(state, player), 24, 54, 512, 50, 17, Theme.Cream, maxLines: 2));
                 tile.With(Kit.Button("Dieses Ziel wählen", 24, 100, 240, 40, () => session.Run(new GameAction.ChooseGoal(goal.Id)), ButtonKind.Gold,
                     problem: session.Problem(new GameAction.ChooseGoal(goal.Id)), fontSize: 17, align: Align.Center));
@@ -81,8 +85,8 @@ public static class OverlaysV2
             var (value, target) = goal.Progress(state, player);
             var done = value >= target;
             var tile = Kit.Box(0, 56, 560, 220, Tile, 16);
-            tile.With(Kit.Text(goal.Title, 24, 20, 380, 36, 26, Theme.Gold, bold: true));
-            tile.With(Kit.Text($"+{Util.JsNumber(goal.Points)} Punkte", 400, 24, 140, 28, 19, Theme.Cream, bold: true, align: Align.End));
+            tile.With(Kit.Text(goal.Title, 24, 20, 290, 36, 26, Theme.Gold, bold: true));
+            tile.With(Kit.Text(PointsText(player, goal), 300, 24, 240, 28, 19, Theme.Cream, bold: true, align: Align.End));
             tile.With(Kit.Text(goal.Text(state, player), 24, 66, 512, 54, 18, Theme.Cream, maxLines: 2));
             tile.With(Progress(24, 136, 512, value, target, done ? Theme.GoodLight : Theme.Gold));
             tile.With(Kit.Text(done ? "Erreicht – die Punkte gibt es im Dezember, wenn es so bleibt." : $"Stand: {Number(value)} von {Number(target)}",
@@ -99,10 +103,11 @@ public static class OverlaysV2
         }
 
         // Rechts: Ambitionen
-        var choosing = player.Ambitions.Count < RulesV2.AmbitionCount;
+        var choosing = RuleTexts.CanChooseAmbition(state, player);
         layer.With(Kit.Text("Ambitionen", 620, 0, 500, 36, 26, Theme.Cream, bold: true, serif: true));
         layer.With(Kit.Text(choosing
-            ? $"Wähle {RulesV2.AmbitionCount} geheime Fernziele ({player.Ambitions.Count} gewählt). Je schwerer, desto mehr Punkte – einmalig beim Erreichen."
+            ? $"Wähle {RulesV2.AmbitionCount} geheime Fernziele ({player.Ambitions.Count} gewählt), spätestens bis Ende von Jahr {state.AmbitionsUntil ?? RulesV2.AmbitionYears}. Je schwerer, desto mehr Punkte."
+            : player.Ambitions.Count == 0 ? $"Keine gewählt. Ambitionen legt man bis zum Ende des {state.AmbitionsUntil ?? RulesV2.AmbitionYears}. Jahres fest."
             : $"Deine geheimen Fernziele – die Mitspieler kennen sie nicht. Die Punkte gibt es einmalig beim Erreichen.",
             620, 38, 784, 28, 17, Theme.CreamSoft));
         var shown = choosing ? RulesV2.Ambitions.ToList() : RulesV2.Ambitions.Where(a => player.Ambitions.Contains(a.Id)).ToList();
@@ -123,6 +128,7 @@ public static class OverlaysV2
             {
                 tile.With(Kit.Text(worth, 196, 130, 170, 26, 17, Theme.Cream, bold: true, align: Align.End));
                 if (chosen) tile.With(Kit.Text("gewählt", 20, 130, 170, 26, 17, Theme.Gold, bold: true));
+                else if (session.Problem(new GameAction.ChooseAmbition(ambition.Id)) is not null) tile.With(Kit.Text("schon erreicht", 20, 130, 170, 26, 17, Theme.CreamSoft));
                 else tile.With(Kit.Button("Wählen", 20, 122, 160, 40, () => session.Run(new GameAction.ChooseAmbition(ambition.Id)), ButtonKind.Gold, fontSize: 17, align: Align.Center));
             }
             else
@@ -185,12 +191,12 @@ public static class OverlaysV2
         var player = session.Player;
         var layer = Kit.Layer(48, 204, 1404, 660);
         layer.With(Kit.Text("Preise ab Hof", 0, 0, 800, 36, 26, Theme.Cream, bold: true, serif: true));
-        layer.With(Kit.Text("Dein Aufschlag auf den Richtpreis für Hofladen und Online-Shop. Teurer heißt: mehr je Flasche, aber weniger Kundschaft.",
+        layer.With(Kit.Text("Dein Aufschlag auf den Richtpreis für Hofladen und Online-Shop. Teurer heißt: mehr je Flasche, aber weniger Kundschaft und mehr Vertriebskosten.",
             0, 38, 1300, 28, 17, Theme.CreamSoft));
 
-        // Stufen von −20 % bis +40 %
+        // Stufen von −20 % bis +20 %
         var x = 0.0;
-        for (var step = -4; step <= 8; step++)
+        for (var step = -4; step <= 4; step++)
         {
             var level = step * 0.05;
             var on = Math.Abs(player.PriceLevel - level) < 0.001;
@@ -208,14 +214,16 @@ public static class OverlaysV2
 
         var baseDemand = Market.MonthlyDemand(player);
         var demand = RulesV2.DirectDemand(state, player);
-        var factor = RulesV2.DirectPriceFactor(state, player);
+        // Was je Flasche hängen bleibt, im Vergleich zum Richtpreis mit seinen Vertriebskosten
+        var costs = RulesV2.SalesCostShare(state, player);
+        var factor = RulesV2.DirectPriceFactor(state, player) * (1 - costs) / (1 - Economy.DirectSalesCostShare);
         var stock = player.Bottles.Where(l => l.MonthsUntilReady == 0).Sum(l => l.Bottles);
         var tile = Kit.Box(0, 200, 680, 400, Tile, 16);
         tile.With(Kit.Text("Was das gerade bedeutet", 28, 22, 600, 34, 22, Theme.Gold, bold: true));
         tile.With(Kit.Row("Kundschaft beim Richtpreis", $"{Util.FormatNumber(baseDemand)} Fl. im Monat", 28, 76, 624, Theme.Cream, labelColor: Theme.CreamSoft));
         tile.With(Kit.Row("Kundschaft bei deinem Preis", $"{Util.FormatNumber(demand)} Fl. im Monat", 28, 118, 624, demand < baseDemand ? Theme.Warn : Theme.GoodLight, labelColor: Theme.CreamSoft));
-        tile.With(Kit.Row("Erlös je Flasche", $"{Js.Round(factor * 100)} % des Richtpreises", 28, 160, 624, Theme.Cream, labelColor: Theme.CreamSoft));
-        tile.With(Kit.Row("Umsatz gegenüber Richtpreis", $"{Js.Round(demand / Math.Max(1, baseDemand) * factor * 100)} %", 28, 202, 624, Theme.Cream, labelColor: Theme.CreamSoft));
+        tile.With(Kit.Row("Erlös je Flasche", $"{Js.Round(factor * 100)} % · {Js.Round(costs * 100)} % gehen an den Vertrieb", 28, 160, 624, Theme.Cream, labelColor: Theme.CreamSoft));
+        tile.With(Kit.Row("Einnahmen gegenüber Richtpreis", $"{Js.Round(demand / Math.Max(1, baseDemand) * factor * 100)} %", 28, 202, 624, Theme.Cream, labelColor: Theme.CreamSoft));
         tile.With(Kit.Row("Verkaufsfertiger Vorrat", $"{Util.FormatNumber(stock)} Fl.", 28, 244, 624, Theme.Cream, labelColor: Theme.CreamSoft));
         var months = demand > 0 ? stock / demand : 0;
         tile.With(Kit.Text(stock <= 0 ? "Kein verkaufsfertiger Wein im Lager."
@@ -230,7 +238,7 @@ public static class OverlaysV2
         [
             "Bekannte Weingüter verlieren bei gleichem Aufschlag weniger Kundschaft – Medaillen machen Preise möglich.",
             "Der Aufschlag gilt nur ab Hof und online. Großhandel, Export und Aufträge zahlen ihre eigenen Preise.",
-            "Was im Monat nicht verkauft wird, bleibt im Lager und bindet Geld. Vor der Lese sollte Platz sein.",
+            "Günstiger Wein verkauft sich fast von selbst, teurer braucht Werbung und Beratung: Je 10 % Aufschlag gehen 5 % mehr vom Erlös an den Vertrieb.",
             player.Buildings.Contains("schaenke") ? "Deine Gutsschänke bringt ein Viertel mehr Kundschaft." : "Eine Gutsschänke (Ausbau) bringt ein Viertel mehr Kundschaft.",
         ];
         for (var i = 0; i < lines.Length; i++)

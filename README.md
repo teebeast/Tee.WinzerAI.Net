@@ -8,6 +8,7 @@ Rundenbasierte Weingut-Simulation – Neuauflage von [Tee.WinzerAI](https://gith
 
 - [docs/konzept.md](docs/konzept.md) – Architektur, Oberfläche, Spielkonzept, Phasen, Risiken und Stand der Umsetzung
 - [docs/portierung.md](docs/portierung.md) – Regeln für die 1:1-Übertragung der TypeScript-Engine
+- [docs/gegner.md](docs/gegner.md) – die gelernten Computergegner und das Werkzeug dazu
 - [docs/oberflaeche.md](docs/oberflaeche.md) – Bausteine und Regeln der Oberfläche
 - [docs/leistung-drawnui.md](docs/leistung-drawnui.md) – Bildrate mit DrawnUi 1.10.8.25 und 1.10.8.26, warum das Spiel bei 1.10.8.25 bleibt
 - [docs/mockups](docs/mockups) – Entwürfe
@@ -55,18 +56,22 @@ Es entsteht je Architektur (x64, ARM64) ein ZIP zum Entpacken und Starten; die A
 | Projekt | Inhalt |
 |---|---|
 | `src/Winzer.Engine` | Spielregeln ohne UI-Abhängigkeit. `Game.ApplyAction(state, action)` ist eine reine Funktion, der Zufall ist Seed-basiert. Eine Datei je Modul des Originals; `RulesV2.cs` enthält die erweiterten Regeln. |
-| `src/Winzer.Presentation` | `GameSession` (Züge, Computergegner, Vorspulen, Sichern), `Navigator` (Zustand der Oberfläche), `FileSaveStore`, `AutoPilot` (spielt zum Prüfen für den Menschen), Lexikon, Schnittstellen für Spielstände und Ton |
+| `src/Winzer.Presentation` | `GameSession` (Züge, Computergegner im Hintergrund, Vorspulen, Sichern), `OpponentInfo` und `RuleTexts` (Stufen, Mengen und Hinweise zu den erweiterten Regeln), `Navigator` (Zustand der Oberfläche), `FileSaveStore`, `AutoPilot` (spielt zum Prüfen für den Menschen), Lexikon, Schnittstellen für Spielstände und Ton |
 | `src/Winzer.Ui` | Oberfläche aus DrawnUi-Steuerelementen in C#: `Kit` (Bausteine), `Shell` (Rahmen), `Scenes/` (Gut, Weinberg, Keller, Markt, Kontor, Dorf, Hauptmenü, Versteigerung, Lexikon) |
 | `src/Winzer.Desktop` | WPF-Fenster mit einer gezeichneten Fläche, Klänge, Entwicklerhilfen (`--shot`, `--selbstspiel`); Spielstände liegen unter `%LOCALAPPDATA%\WinzerAI\Spielstände` |
 | `tests/Winzer.Engine.Tests` | Übertragene Regeltests, `TraceTests` (70 KI-Partien des Originals Zug für Zug), `SaveCompatTests` (Spielstände des alten Spiels), `RulesV2Tests`, `WinnerTests` |
-| `tests/Winzer.Presentation.Tests` | Ganze Partien über die Spielsitzung mit dem Autopiloten, Hot-Seat, Spielstände auf der Platte |
+| `tests/Winzer.Presentation.Tests` | Ganze Partien über die Spielsitzung mit dem Autopiloten, Hot-Seat, Gegnerzüge im Hintergrund, Regelhinweise, Spielstände auf der Platte |
 | `installer` | Build-Skript für die Auslieferung und Inno-Setup-Skript |
 | `tools/Winzer.Sim` | Balancing-Report |
 
 ## Regelversionen
 
 - **1 – Original:** verhält sich wie das TypeScript-Spiel (bewusste Abweichungen siehe [docs/portierung.md](docs/portierung.md)). Die Vergleichsprotokolle in `tests/Winzer.Engine.Tests/Traces` erzeugt `npm run trace` im alten Repository.
-- **2 – Erweitert:** Ab-Hof-Preise selbst setzen, Jahresziele mit Jahresrückblick, Ambitionen, Gutsausbau und Stiftung, Prämierung mit drei Juroren, eigene Parzellen zur Versteigerung geben, Lese in Halbmonaten und ein gemeinsamer Winterzug für Januar und Februar.
+- **2 – Erweitert:** Ab-Hof-Preise selbst setzen, Jahresziele mit Jahresrückblick, Ambitionen, Gutsausbau und Stiftung, Prämierung mit drei Juroren, eigene Parzellen zur Versteigerung geben, Lese in Halbmonaten und ein gemeinsamer Winterzug für Januar und Februar. Jeder Wein bringt Prüfpunkte und Medaillen nur einmal, egal auf wie viele Posten er verteilt ist.
+
+## Computergegner
+
+Mit den erweiterten Regeln hat jeder Gegner einen Charakter (Traditionswinzer, Genossenschafts-Typ, Biopionier, Schlitzohr) und eine Stufe: Anfänger, Fortgeschritten, Könner oder Meister. Voreingestellt ist sie nach dem Schwierigkeitsgrad (Leicht → Anfänger, Normal → Fortgeschritten, Schwierig → Könner); den Meister gibt es nur auf ausdrückliche Wahl. Mit den Originalregeln und in älteren Spielständen spielen die bisherigen Gegner.
 
 ## Pipeline
 

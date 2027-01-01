@@ -12,7 +12,7 @@ namespace Winzer.Ui.Scenes;
 /// in einem <see cref="MenuSetup"/> unter <c>app.Menu</c>.
 /// <para>
 /// Entwicklerhilfe für Bildschirmfotos: Die Umgebungsvariable <c>WINZER_MENU_STEP</c> (0–6) wählt die Seite beim
-/// ersten Aufbau, <c>WINZER_MENU_SET</c> setzt Werte, z. B. <c>length=0;seats=4;region=Pfalz;human=0;demo=8;page=1;confirm=1</c>
+/// ersten Aufbau, <c>WINZER_MENU_SET</c> setzt Werte, z. B. <c>length=0;seats=4;region=Pfalz;level=Meister;human=0;demo=8;page=1;confirm=1</c>
 /// (<c>demo</c> legt nur in der Ablage im Arbeitsspeicher Beispiel-Spielstände an).
 /// </para>
 /// </summary>
@@ -108,6 +108,8 @@ internal sealed class MenuSeat
     public RegionId RegionId = RegionId.Mosel;
     /// <summary>null = Mensch</summary>
     public AiProfileId? Ai;
+    /// <summary>Ausdrücklich gewählte Stufe; null = Voreinstellung nach Schwierigkeitsgrad</summary>
+    public AiLevel? Level;
 }
 
 /// <summary>Alles, was im Hauptmenü eingestellt ist; liegt unter dem Schlüssel „setup“ in <c>app.Menu</c>.</summary>
@@ -172,8 +174,12 @@ internal sealed class MenuSetup
             Name = s.Name.Trim().Length > 0 ? s.Name.Trim() : $"Spieler {i + 1}",
             RegionId = s.RegionId,
             Ai = s.Ai,
+            Level = LevelOf(s),
         }).ToList(),
     };
+
+    /// <summary>Stufe, mit der dieser Platz spielt; null bei Menschen und mit den Originalregeln</summary>
+    public AiLevel? LevelOf(MenuSeat seat) => OpponentInfo.LevelFor(seat.Ai, seat.Level, Difficulty, ExtendedRules);
 
     /// <summary>Das eigene Gebiet wechseln: Wer im selben Gebiet saß wie das erste Weingut, zieht mit um.</summary>
     public void SetHomeRegion(RegionId id)
@@ -208,6 +214,7 @@ internal sealed class MenuSetup
         }
         else
         {
+            seat.Level = null;
             seat.Name = "";
             seat.Name = FreeName();
         }
@@ -233,6 +240,9 @@ internal sealed class MenuSetup
                     break;
                 case "region":
                     if (Enum.TryParse<RegionId>(parts[1], true, out var region)) SetHomeRegion(region);
+                    break;
+                case "level":
+                    if (Enum.TryParse<AiLevel>(parts[1], true, out var level)) Seats[^1].Level = level;
                     break;
                 case "page": SavesPage = number; break;
                 case "demo" when app.Store is MemorySaveStore:

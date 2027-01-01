@@ -24,6 +24,18 @@ public static class Overlays
         return toast;
     }
 
+    /// <summary>Ein Computergegner überlegt: Die Szene bleibt sichtbar, nimmt aber keine Eingaben an.</summary>
+    public static SkiaControl Thinking(Thinking thinking)
+    {
+        var cover = Kit.Box(0, 0, Kit.DesignWidth, Kit.DesignHeight, Theme.C("#33140a0e"));
+        cover.Block();
+        var height = thinking.Skipping is null ? 72 : 104;
+        var pill = Kit.Box(610, 1040 - height, 700, height, Theme.C("#f21c1418"), 24, Theme.Gold, 2, shadow: true);
+        pill.With(Kit.Text($"{thinking.PlayerName} überlegt …", 24, 18, 652, 36, 25, Theme.Cream, bold: true, serif: true, align: Align.Center));
+        if (thinking.Skipping is { } turn) pill.With(Kit.Text($"Vorspulen: {turn}", 24, 58, 652, 28, 18, Theme.CreamSoft, align: Align.Center));
+        return cover.With(pill);
+    }
+
     /// <summary>Entscheidungsereignis: Titel, Beschreibung, Frist und je Möglichkeit eine Schaltfläche mit Folgen.</summary>
     public static SkiaControl Decision(GameSession session)
     {

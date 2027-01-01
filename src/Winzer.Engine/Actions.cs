@@ -48,6 +48,7 @@ namespace Winzer.Engine;
 [JsonDerivedType(typeof(EndTurn), "endTurn")]
 [JsonDerivedType(typeof(AutoSkipTurn), "autoSkip")]
 [JsonDerivedType(typeof(SetPriceLevel), "setPriceLevel")]
+[JsonDerivedType(typeof(HoldWine), "holdWine")]
 [JsonDerivedType(typeof(ChooseGoal), "chooseGoal")]
 [JsonDerivedType(typeof(ChooseAmbition), "chooseAmbition")]
 [JsonDerivedType(typeof(Construct), "construct")]
@@ -105,6 +106,8 @@ public abstract record GameAction
 
     /// <summary>Auf- oder Abschlag auf den Ab-Hof-Preis</summary>
     public sealed record SetPriceLevel(double Level) : GameAction;
+    /// <summary>Einen Posten aus dem freien Verkauf nehmen oder wieder freigeben</summary>
+    public sealed record HoldWine(string LotId, bool Hold) : GameAction;
     /// <summary>Jahresziel aus den Angeboten wählen</summary>
     public sealed record ChooseGoal(string GoalId) : GameAction;
     public sealed record ChooseAmbition(string AmbitionId) : GameAction;

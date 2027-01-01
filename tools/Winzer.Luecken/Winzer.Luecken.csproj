@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Rote Gruppe: stellt Regellücken nach und sucht neue (docs/gegner.md) -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Winzer.Engine\Winzer.Engine.csproj" />
+    <Compile Include="..\Winzer.Arena\Match.cs" />
+    <Compile Include="..\Winzer.Arena\Tournament.cs" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+</Project>

@@ -69,6 +69,7 @@ public static class Game
                 Name = p.Name,
                 RegionId = p.RegionId,
                 Ai = ai,
+                Level = ai is not null && options.RulesVersion >= 2 ? p.Level : null,
                 Difficulty = difficulty,
                 Money = money,
                 Points = 0,
@@ -161,7 +162,11 @@ public static class Game
             Site = plot.Site,
             RegionId = player.RegionId,
         };
-        return Js.Round(Auction.ParcelValue(parcel, year) * Economy.PlotSaleShare / 1000) * 1000;
+        var price = Js.Round(Auction.ParcelValue(parcel, year) * Economy.PlotSaleShare / 1000) * 1000;
+        // Nur erweiterte Regeln füllen BoughtFor: Frisch Ersteigertes lässt sich nicht mit Gewinn an den Nächstbesten weiterreichen
+        if (plot.BoughtFor is { } paid && plot.BoughtYear is { } bought && year - bought < RulesV2.ResaleYears)
+            price = Math.Min(price, Math.Floor(paid * Economy.PlotSaleShare / 1000) * 1000);
+        return price;
     }
 
     public static HarvestPreview HarvestPreview(GameState state, Player player, Plot plot)
@@ -222,12 +227,12 @@ public static class Game
                 var batch = FindBatch(a.BatchId);
                 if (batch is null) return "Unbekannte Charge.";
                 if (!(a.Hectoliters > 0) || a.Hectoliters > batch.Hectoliters) return "Ungültige Menge.";
-                return null;
+                return RulesV2.VolumeProblem(state, player, a.BatchId, a.Hectoliters);
             }
             case GameAction.Bottle a:
-                return Cellar.ValidateBottle(player, a.BatchId, a.Hectoliters);
+                return Cellar.ValidateBottle(player, a.BatchId, a.Hectoliters) ?? RulesV2.VolumeProblem(state, player, a.BatchId, a.Hectoliters);
             case GameAction.MakeSekt a:
-                return Cellar.ValidateSekt(player, a.BatchId, a.Hectoliters);
+                return Cellar.ValidateSekt(player, a.BatchId, a.Hectoliters) ?? RulesV2.VolumeProblem(state, player, a.BatchId, a.Hectoliters);
             case GameAction.Register a:
             {
                 var lot = FindLot(a.LotId);
@@ -248,6 +253,7 @@ public static class Game
                 {
                     return "Ungültige Menge.";
                 }
+                if (RulesV2.On(state) && a.Bottles < Math.Min(RulesV2.MinWholesaleBottles, lot.Bottles)) return $"Der Großhandel nimmt mindestens {RulesV2.MinWholesaleBottles} Flaschen oder den ganzen Rest.";
                 return null;
             }
             case GameAction.EnterCompetition a:
@@ -306,7 +312,7 @@ public static class Game
             case GameAction.ApplyBioLabel:
                 return Bio.ValidateBioLabel(state, player);
             case GameAction.SellFederweisser a:
-                return Products.ValidateFederweisser(state, player, a.BatchId, a.Hectoliters);
+                return Products.ValidateFederweisser(state, player, a.BatchId, a.Hectoliters) ?? RulesV2.VolumeProblem(state, player, a.BatchId, a.Hectoliters);
             case GameAction.OpenStrausswirtschaft:
                 return Products.ValidateStrauss(state, player);
             case GameAction.AcceptOrder a:
@@ -356,7 +362,7 @@ public static class Game
                 return null;
             case GameAction.AutoSkipTurn:
                 return player.Ai is not null ? "Computergegner spulen nicht vor." : null;
-            case GameAction.SetPriceLevel or GameAction.ChooseGoal or GameAction.ChooseAmbition or GameAction.Construct or GameAction.Donate
+            case GameAction.SetPriceLevel or GameAction.HoldWine or GameAction.ChooseGoal or GameAction.ChooseAmbition or GameAction.Construct or GameAction.Donate
                 or GameAction.OfferPlot or GameAction.WithdrawPlot:
                 return RulesV2.Validate(state, player, action);
             default:
@@ -372,6 +378,24 @@ public static class Game
         if (!string.IsNullOrEmpty(error)) throw new RuleException(error);
 
         var next = state.Clone();
+        Execute(next, action);
+        return next;
+    }
+
+    /// <summary>
+    /// Wie <see cref="ApplyAction"/>, verändert aber den übergebenen Spielstand. Nur für Gedankenspiele und Messläufe, denen
+    /// der Spielstand allein gehört. Liefert die Fehlermeldung, wenn der Zug nicht erlaubt ist – dann bleibt alles beim Alten.
+    /// </summary>
+    public static string? ApplyInPlace(GameState state, GameAction action)
+    {
+        var error = ValidateAction(state, action);
+        if (!string.IsNullOrEmpty(error)) return error;
+        Execute(state, action);
+        return null;
+    }
+
+    static void Execute(GameState next, GameAction action)
+    {
         var player = Rules.CurrentPlayer(next);
         WineBatch BatchOf(string id) => player.Cellar.Find(b => b.Id == id)!;
         BottleLot LotOf(string id) => player.Bottles.Find(l => l.Id == id)!;
@@ -411,7 +435,8 @@ public static class Game
                 var lot = LotOf(a.LotId);
                 player.Money -= Economy.RegisterFee;
                 if (Intrigue.InspectAtRegistration(next, player, lot)) break;
-                var points = Market.RegistrationPoints(lot);
+                var points = RulesV2.RegistrationPoints(next, player, lot);
+                RulesV2.MarkRegistered(next, player, lot);
                 player.Points += points;
                 lot.Registered = true;
                 Util.AddLog(next, player.Id, $"{Rules.WineLabel(lot)} hat die amtliche Prüfung bestanden: +{Util.JsNumber(points)} Punkte.");
@@ -586,7 +611,7 @@ public static class Game
                 Rules.ChangeReputation(player, Economy.VinothekReputation);
                 Util.AddLog(next, null, $"{player.Name} eröffnet eine Vinothek mit Probierstube.");
                 break;
-            case GameAction.SetPriceLevel or GameAction.ChooseGoal or GameAction.ChooseAmbition or GameAction.Construct or GameAction.Donate
+            case GameAction.SetPriceLevel or GameAction.HoldWine or GameAction.ChooseGoal or GameAction.ChooseAmbition or GameAction.Construct or GameAction.Donate
                 or GameAction.OfferPlot or GameAction.WithdrawPlot:
                 RulesV2.Apply(next, player, action);
                 // Eine Spende bringt Punkte und kann das Punkteziel erreichen
@@ -600,7 +625,6 @@ public static class Game
                 EndTurn(next);
                 break;
         }
-        return next;
     }
 
     static void Harvest(GameState state, Player player, Plot plot, bool rose = false)
@@ -781,15 +805,12 @@ public static class Game
     /// <summary>
     /// Hofladen und Online-Shop verkaufen automatisch geprüfte Weine und Deutschen Wein, älteste zuerst.
     /// Ungeprüfte Prädikatsweine und ungeprüfter Sekt warten auf die Prüfung – nur Restposten, die für eine
-    /// Prüfung zu klein sind, gehen als einfacher Wein weg. Reifender Sekt und Prämierungsweine bleiben im Lager.
+    /// Prüfung zu klein sind, gehen als einfacher Wein weg. Reifender Sekt bleibt im Lager,
+    /// ebenso Prämierungsweine (nur Regelversion 1) und was der Spieler zurückhält.
     /// </summary>
     static void SellDirect(GameState state, Player player)
     {
-        bool WaitsForTest(BottleLot lot) =>
-            !lot.Registered && (lot.Sparkling || lot.Level != QualityLevel.DeutscherWein) && lot.Bottles >= Economy.RegisterMinBottles;
-        var forSale = player.Bottles
-            .Where(lot => !player.CompetitionEntries.Contains(lot.Id) && lot.MonthsUntilReady == 0 && !WaitsForTest(lot))
-            .ToList();
+        var forSale = player.Bottles.Where(lot => FarmShop.Sellable(player, lot)).ToList();
         var demand = RulesV2.DirectDemand(state, player);
         var priceFactor = RulesV2.DirectPriceFactor(state, player);
         var sold = 0.0;
@@ -797,7 +818,8 @@ public static class Game
         foreach (var lot in forSale)
         {
             if (demand <= 0) break;
-            var count = Math.Min(demand, lot.Bottles);
+            var count = Math.Min(demand, FarmShop.Available(player, lot));
+            if (count <= 0) continue;
             revenue += priceFactor == 1 ? count * Market.BottlePrice(lot, player, state) : count * Market.BottlePrice(lot, player, state) * priceFactor;
             sold += count;
             player.Stats.BottlesSold += count;
@@ -806,7 +828,7 @@ public static class Game
         }
         if (sold > 0)
         {
-            var net = Js.Round(revenue * (1 - Economy.DirectSalesCostShare));
+            var net = Js.Round(revenue * (1 - RulesV2.SalesCostShare(state, player)));
             player.Money += net;
             Util.AddLog(state, player.Id, $"Ab Hof{(player.HasOnlineShop ? " und online" : "")} {Util.JsNumber(sold)} Flaschen verkauft: +{Util.FormatEuro(net)} (nach Vertriebskosten).");
         }
@@ -848,6 +870,7 @@ public static class Game
                 entry.Points = competition.Points[medal];
                 var grape = Json.Name(lot.Grape);
                 if (medal == Medal.Gold) player.GoldByGrape[grape] = player.GoldByGrape.GetValueOrDefault(grape) + 1;
+                player.ScoredWines.Add(RulesV2.AwardKey(competition.Id, lot));
             }
             Rules.ChangeReputation(player, competition.Reputation[medal]);
             Util.AddLog(
@@ -866,7 +889,7 @@ public static class Game
 
     static void CheckInsolvency(GameState state, Player player)
     {
-        var creditExhausted = player.Loan >= Market.CreditLimit(player);
+        var creditExhausted = RulesV2.CreditExhausted(state, player);
         if (player.Money < 0 && creditExhausted)
         {
             player.MonthsInsolvent++;
@@ -881,7 +904,7 @@ public static class Game
             else
             {
                 var left = Economy.InsolvencyMonths - player.MonthsInsolvent;
-                Util.AddLog(state, player.Id, $"Achtung: Kein Kreditrahmen mehr! Noch {left} Monat{(left == 1 ? "" : "e")} bis zur Insolvenz.");
+                Util.AddLog(state, player.Id, $"Achtung: {(RulesV2.On(state) ? "Das Minus ist größer als dein freier Kreditrahmen" : "Kein Kreditrahmen mehr")}! Noch {left} Monat{(left == 1 ? "" : "e")} bis zur Insolvenz.");
             }
         }
         else

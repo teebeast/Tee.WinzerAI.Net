@@ -91,13 +91,14 @@ public class RulesV2Tests
         var state = NewGame();
         var player = state.Players[0];
         var normal = RulesV2.DirectDemand(state, player);
-        player.PriceLevel = 0.3;
+        player.PriceLevel = 0.2;
         Assert.True(RulesV2.DirectDemand(state, player) < normal);
-        Assert.Equal(1.3, RulesV2.DirectPriceFactor(state, player), 10);
+        Assert.Equal(0.3, RulesV2.SalesCostShare(state, player), 10);
+        Assert.Equal(1.2, RulesV2.DirectPriceFactor(state, player), 10);
         player.PriceLevel = -0.2;
         Assert.True(RulesV2.DirectDemand(state, player) > normal);
         // Bekannte Güter verlieren bei gleichem Aufschlag weniger Kundschaft
-        player.PriceLevel = 0.3;
+        player.PriceLevel = 0.2;
         var unknown = RulesV2.PriceDemandFactor(player);
         player.Reputation = 90;
         Assert.True(RulesV2.PriceDemandFactor(player) > unknown);
@@ -109,7 +110,7 @@ public class RulesV2Tests
         var state = NewGame();
         Assert.Throws<RuleException>(() => Game.ApplyAction(state, new GameAction.SetPriceLevel(0.5)));
         Assert.Throws<RuleException>(() => Game.ApplyAction(state, new GameAction.SetPriceLevel(-0.3)));
-        Assert.Equal(0.25, Game.ApplyAction(state, new GameAction.SetPriceLevel(0.25)).Players[0].PriceLevel);
+        Assert.Equal(0.15, Game.ApplyAction(state, new GameAction.SetPriceLevel(0.15)).Players[0].PriceLevel);
     }
 
     [Fact]
@@ -122,6 +123,7 @@ public class RulesV2Tests
         Assert.Contains(Advisor.MonthHints(state, player), h => h.Text.Contains("Jahresziel"));
         // „Rebfläche vergrößern“ ist immer im Angebot oder wird hier erzwungen
         player.GoalOffers = ["flaeche", "vermoegen", "praedikat"];
+        var reward = GoalRating.Points(player, RulesV2.Goal("flaeche")!);
         state = Game.ApplyAction(state, new GameAction.ChooseGoal("flaeche"));
         Assert.Throws<RuleException>(() => Game.ApplyAction(state, new GameAction.ChooseGoal("vermoegen")));
         while (state.Month != 3) state = EndTurn(state);
@@ -133,8 +135,8 @@ public class RulesV2Tests
         Assert.NotNull(review);
         Assert.Equal(1, review.Year);
         Assert.True(review.GoalReached);
-        Assert.Equal(6, review.GoalPoints);
-        Assert.True(state.Players[0].Points >= pointsBefore + 6);
+        Assert.Equal(reward, review.GoalPoints);
+        Assert.True(state.Players[0].Points >= pointsBefore + reward);
         Assert.InRange(review.VintageStars, 1, 5);
         // Neues Jahr, neue Angebote
         Assert.Equal(3, state.Players[0].GoalOffers.Count);

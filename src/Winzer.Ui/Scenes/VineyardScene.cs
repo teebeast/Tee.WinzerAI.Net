@@ -417,21 +417,23 @@ public static class VineyardScene
         var price = Game.PlotSalePrice(session.Player, plot, session.State.Year);
         Confirm(session, card, y,
             $"Die Lage {plot.Name} für {Util.FormatEuro(price)} verkaufen? Der Weinberg ist danach weg, Trauben am Stock inklusive.",
-            "Ja, verkaufen", new GameAction.SellPlot(plot.Id));
+            "Ja, verkaufen", new GameAction.SellPlot(plot.Id), RuleTexts.ResaleNote(plot, session.State.Year));
     }
 
-    static void Confirm(GameSession session, SkiaLayout card, double y, string question, string yes, GameAction action)
+    static void Confirm(GameSession session, SkiaLayout card, double y, string question, string yes, GameAction action, string? note = null)
     {
         const double x = 32, w = 460;
-        var box = Kit.Box(x, y, w, 250, Theme.C("#1f8e2440"), 16, Theme.Wine, 2.5);
+        var extra = note is null ? 0 : 74;
+        var box = Kit.Box(x, y, w, 250 + extra, Theme.C("#1f8e2440"), 16, Theme.Wine, 2.5);
         box.With(Kit.Text("Bist du sicher?", 20, 14, w - 40, 32, 23, Theme.Wine, bold: true, serif: true));
         box.With(Kit.Text(question, 20, 50, w - 40, 104, 18, Theme.Ink, maxLines: 4));
-        box.With(Kit.Button(yes, 20, 170, 206, 62, () =>
+        if (note is not null) box.With(Kit.Text(note, 20, 154, w - 40, 72, 17, Theme.Wine, bold: true, maxLines: 3));
+        box.With(Kit.Button(yes, 20, 170 + extra, 206, 62, () =>
         {
             session.Nav.Select(ModeKey, null);
             session.Run(action);
         }, ButtonKind.Primary, problem: session.Problem(action), fontSize: 20, align: Align.Center));
-        box.With(Kit.Button("Abbrechen", 234, 170, 206, 62, () => session.Nav.Select(ModeKey, null), ButtonKind.Secondary, fontSize: 20, align: Align.Center));
+        box.With(Kit.Button("Abbrechen", 234, 170 + extra, 206, 62, () => session.Nav.Select(ModeKey, null), ButtonKind.Secondary, fontSize: 20, align: Align.Center));
         card.With(box);
     }
 

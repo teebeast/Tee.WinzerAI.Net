@@ -171,7 +171,7 @@ public static partial class MarketScene
             card.With(Kit.Text("Prämierungen", 32, 28, 460, 46, 32, Theme.Ink, bold: true, serif: true));
             card.With(Kit.Text("Medaillen bringen Punkte und Bekanntheit", 32, 74, 460, 28, 18, Theme.InkSoft));
             card.With(Kit.Text(
-                $"Zweimal im Jahr bewertet eine Jury eingereichte Weine: im {Game.MonthNames[Economy.Competitions[CompetitionId.Regional].Month - 1]} die {Economy.Competitions[CompetitionId.Regional].Name}, im {Game.MonthNames[Economy.Competitions[CompetitionId.Bund].Month - 1]} die {Economy.Competitions[CompetitionId.Bund].Name}. Je Prämierung dürfen höchstens {competition.MaxEntries} geprüfte Weine antreten; angemeldete Flaschen bleiben bis zur Wertung im Lager.",
+                $"Zweimal im Jahr bewertet eine Jury eingereichte Weine: im {Game.MonthNames[Economy.Competitions[CompetitionId.Regional].Month - 1]} die {Economy.Competitions[CompetitionId.Regional].Name}, im {Game.MonthNames[Economy.Competitions[CompetitionId.Bund].Month - 1]} die {Economy.Competitions[CompetitionId.Bund].Name}. Je Prämierung dürfen höchstens {competition.MaxEntries} geprüfte Weine antreten; {(RulesV2.On(state) ? "angemeldeter Wein bleibt im Verkauf, solange du ihn nicht zurückhältst. Medaillen erhöhen seinen Preis." : "angemeldete Flaschen bleiben bis zur Wertung im Lager.")}",
                 32, 124, 460, 190, 19, Theme.Ink, maxLines: 7));
         }
         else

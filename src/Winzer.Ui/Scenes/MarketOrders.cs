@@ -245,22 +245,22 @@ public static partial class MarketScene
 
     /// <summary>
     /// Vorschau auf den Hofverkauf am Monatsende – dieselbe Auswahl wie beim Monatsabschluss: fertige Weine,
-    /// die nicht auf die Prüfung warten und nicht zur Prämierung angemeldet sind, älteste zuerst.
+    /// die freigegeben sind und nicht auf die Prüfung warten, älteste zuerst.
     /// </summary>
     static (double Ready, double Sold, double Net) FarmGate(GameState state, Player player)
     {
-        var demand = Live.Demand(player);
+        var demand = Live.Demand(player) * FarmShop.MonthsThisTurn(state);
         double ready = 0, sold = 0, revenue = 0;
         foreach (var lot in player.Bottles)
         {
-            var waits = !lot.Registered && (lot.Sparkling || lot.Level != QualityLevel.DeutscherWein) && lot.Bottles >= Economy.RegisterMinBottles;
-            if (player.CompetitionEntries.Contains(lot.Id) || lot.MonthsUntilReady > 0 || waits) continue;
-            ready += lot.Bottles;
-            var count = Math.Min(Math.Max(0, demand - sold), lot.Bottles);
+            if (!FarmShop.Sellable(player, lot)) continue;
+            var free = FarmShop.Available(player, lot);
+            ready += free;
+            var count = Math.Min(Math.Max(0, demand - sold), free);
             sold += count;
             revenue += count * Market.BottlePrice(lot, player, state) * RulesV2.DirectPriceFactor(state, player);
         }
-        return (ready, sold, Js.Round(revenue * (1 - Economy.DirectSalesCostShare)));
+        return (ready, sold, Js.Round(revenue * (1 - RulesV2.SalesCostShare(state, player))));
     }
 
     static SkiaControl FarmGatePanel(GameSession session)

@@ -131,6 +131,7 @@ public static class AuctionOverlay
         panel.With(Kit.Text(hasBid ? "Höchstgebot" : "Noch kein Gebot", 0, 26, 576, 32, 23, Theme.CreamSoft, align: Align.Center));
         panel.With(Kit.Text(Util.FormatEuro(hasBid ? lot.Price : lot.StartPrice), 0, 56, 576, 110, 84, Theme.Gold, bold: true, serif: true, align: Align.Center));
         panel.With(Kit.Text(hasBid ? Auction.BidderName(state, lot.Leader!) : "Ausrufpreis", 20, 168, 536, 40, 28, Theme.Cream, bold: hasBid, align: Align.Center));
+        if (VillageVoices.Bid(state, lot) is { } call) panel.With(Kit.Text($"„{call}“", 20, 200, 536, 24, 17, Theme.Gold, align: Align.Center));
         panel.With(Kit.Box(40, 226, 496, 2, Theme.GlassLine));
 
         panel.With(Kit.Text("Gebotsverlauf", 40, 242, 300, 32, 22, Theme.Gold, bold: true, serif: true));
@@ -224,7 +225,9 @@ public static class AuctionOverlay
         var pass = new GameAction.AuctionPass(lot.Id);
         card.With(Kit.Button("Aussteigen", 30, 630, 460, 62, () => session.Run(pass), ButtonKind.Ghost,
             "Für dieses Los bietest du nicht mehr mit", session.Problem(pass)));
-        card.With(Kit.Text("Ein Fehlbetrag wird beim Zuschlag automatisch über den Kredit gedeckt.", 30, 704, 460, 48, 16, Theme.InkSoft, maxLines: 2));
+        card.With(Kit.Text(RulesV2.On(session.State)
+            ? $"Ein Fehlbetrag geht auf den Kredit. {RulesV2.ResaleYears} Jahre lang bringt der Direktverkauf höchstens {Js.Round(Economy.PlotSaleShare * 100)} % des Zuschlagspreises."
+            : "Ein Fehlbetrag wird beim Zuschlag automatisch über den Kredit gedeckt.", 30, 702, 460, 50, 16, Theme.InkSoft, maxLines: 2));
         return card;
     }
 }

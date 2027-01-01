@@ -1,8 +1,13 @@
+using System.Diagnostics;
+using System.Runtime.ExceptionServices;
 using Winzer.Engine;
 
 namespace Winzer.Presentation;
 
 /// <summary>Übersicht nach dem Vorspulen und beim Spielerwechsel</summary>
+/// <summary>Etwas Sichtbares, das ein Nachbar getan hat</summary>
+public sealed record VillageEntry(string PlayerId, string When, string Text, int Turn);
+
 public sealed class Summary
 {
     /// <summary>Wer jetzt am Zug ist</summary>
@@ -19,6 +24,9 @@ public sealed class Summary
     public bool Skipped { get; init; }
 }
 
+/// <summary>Wer gerade überlegt; <paramref name="Skipping"/> nennt beim Vorspulen den laufenden Zug</summary>
+public sealed record Thinking(string PlayerName, string? Skipping);
+
 /// <summary>
 /// Eine laufende Partie: führt Züge aus, lässt Computergegner und Vorspulen laufen, sichert nach jedem Zug
 /// und hält fest, was die Oberfläche zeigen soll. Entspricht der Logik von Game.svelte und App.svelte im Original.
@@ -34,6 +42,10 @@ public sealed class GameSession
     readonly HashSet<string> shownReviews = [];
     /// <summary>Was jeder Mensch zuletzt gesehen hat</summary>
     readonly Dictionary<string, (int From, HashSet<string> Keys)> seen = [];
+    /// <summary>Stand am Ende des letzten eigenen Zugs je Mensch – Grundlage für das Dorfgespräch</summary>
+    readonly Dictionary<string, GameState> lastTurn = [];
+    readonly Dictionary<string, List<VillageEntry>> village = [];
+    readonly Dictionary<string, (int Turn, VillageNews.Item? Line)> voices = [];
 
     public GameSession(GameState state, string saveId, ISaveStore store, IAudio audio)
     {
@@ -49,7 +61,7 @@ public sealed class GameSession
             if (p.Review is { } review) shownReviews.Add($"{p.Id}|{review.Year}");
         }
         var first = Rules.CurrentPlayer(state);
-        if (RulesV2.On(state) && first.Ai is null && (first.Ambitions.Count < RulesV2.AmbitionCount || (first.Goal is null && first.GoalOffers.Count > 0)))
+        if (first.Ai is null && RuleTexts.PlanPending(state, first))
         {
             Nav.Overlay = Overlay.Plan;
         }
@@ -58,16 +70,29 @@ public sealed class GameSession
     public GameState State { get; private set; }
     public string SaveId { get; }
     public Navigator Nav { get; } = new();
+    /// <summary>
+    /// Stellt eine Arbeit an den Thread der Oberfläche zu, in der Reihenfolge der Aufrufe. Ist sie gesetzt, überlegen die
+    /// Computergegner im Hintergrund, und <see cref="Run"/> kehrt sofort zurück; bis zum Ergebnis ist <see cref="Busy"/> wahr.
+    /// Ohne sie läuft alles nacheinander im Aufruf – für Tests, Autopilot und Prüfläufe. Das Ergebnis ist dasselbe.
+    /// </summary>
+    public Action<Action>? Post { get; init; }
+    /// <summary>Die Computergegner ziehen gerade: Weitere Züge werden bis dahin nicht angenommen.</summary>
+    public bool Busy { get; private set; }
+    /// <summary>Anzeige „… überlegt“; null, solange es zu schnell geht, um sie zu lesen</summary>
+    public Thinking? Thinking { get; private set; }
     /// <summary>Meldung zum letzten abgelehnten Zug</summary>
     public string Error { get; private set; } = "";
     public Summary? Summary { get; private set; }
     public string ChallengeMessage { get; private set; } = "";
     public bool SaveFailed { get; private set; }
 
+    /// <summary>Der beendete Zug, solange die Computergegner noch überlegen: Wer jetzt schließt, setzt danach hier fort.</summary>
+    GameState? pending;
+
     /// <summary>Sichert den Stand sofort – etwa vor dem Beenden. Liefert, ob es geklappt hat.</summary>
     public bool Save()
     {
-        SaveFailed = !store.Write(SaveId, State);
+        SaveFailed = !store.Write(SaveId, pending ?? State);
         return !SaveFailed;
     }
     public event Action? Changed;
@@ -75,6 +100,12 @@ public sealed class GameSession
     public Player Player => Rules.CurrentPlayer(State);
     /// <summary>Mehrere Menschen am selben Gerät</summary>
     public bool HotSeat => State.Players.Count(p => p.Ai is null) > 1;
+    /// <summary>Was der Spieler am Zug seit Beginn der Sitzung über die Nachbarn mitbekommen hat, Neues zuletzt</summary>
+    public IReadOnlyList<VillageEntry> VillageTalk => village.TryGetValue(Player.Id, out var talk) ? talk : [];
+    /// <summary>Davon neu seit dem letzten Zug</summary>
+    public IEnumerable<VillageEntry> VillageToday => VillageTalk.Where(e => e.Turn == Bio.GameMonth(State));
+    /// <summary>Was ein Nachbar in diesem Zug zu sagen hat</summary>
+    public VillageNews.Item? VillageVoice => voices.TryGetValue(Player.Id, out var v) && v.Turn == Bio.GameMonth(State) ? v.Line : null;
     public Player? Winner => State.Players.FirstOrDefault(p => p.Id == State.WinnerId);
     public bool Over => IsOver(State);
     /// <summary>Live-Versteigerung, bei der gerade ein Mensch bieten muss</summary>
@@ -104,39 +135,135 @@ public sealed class GameSession
 
     public void Run(GameAction action)
     {
+        // Solange die Computergegner ziehen, gilt ein zweiter Klick nicht
+        if (Busy) return;
         try
         {
             var before = Player;
-            var endsTurn = action is GameAction.EndTurn or GameAction.AutoSkipTurn;
-            if (endsTurn) MarkSeen(State, before.Id);
+            var applied = Game.ApplyAction(State, action);
+            if (action is not (GameAction.EndTurn or GameAction.AutoSkipTurn))
+            {
+                Commit(applied, false, before);
+                return;
+            }
+            MarkSeen(State, before.Id);
+            lastTurn[before.Id] = State;
             if (action is GameAction.AutoSkipTurn) skipping[before.Id] = Bio.GameMonth(State);
-            // Nach einem Zug ziehen die Computergegner und die Züge der Vorspulenden laufen durch, bis ein Mensch dran ist.
-            var next = endsTurn ? Advisor.Advance(Game.ApplyAction(State, action)) : Game.ApplyAction(State, action);
-            Commit(next, endsTurn, before);
-            if (!endsTurn) return;
-            var now = Rules.CurrentPlayer(next);
-            // Wer jetzt dran ist und vorgespult hat, ist fertig damit – oder das Spiel endete während des Vorspulens
-            var skipper = skipping.ContainsKey(now.Id) && now.AutoSkip is null ? now.Id
-                : IsOver(next) && skipping.ContainsKey(before.Id) ? before.Id
-                : null;
-            if (skipper is not null)
-            {
-                var since = skipping[skipper];
-                skipping.Remove(skipper);
-                ShowSummary(next, before.Id, Bio.GameMonth(next) - since, IsOver(next) ? [] : Advisor.ImportantHints(next), true);
-            }
-            else if (HotSeat && now.Id != before.Id && !IsOver(next))
-            {
-                // Mehrere Menschen am Gerät: Die Übersicht verdeckt den Wechsel und zeigt dem Nächsten, was ansteht
-                ShowSummary(next, before.Id, 0, Advisor.ImportantHints(next), false);
-            }
-            Changed?.Invoke();
+            Advance(applied, before);
         }
         catch (RuleException e)
         {
-            Error = e.Message;
-            Changed?.Invoke();
+            Reject(e);
         }
+    }
+
+    /// <summary>
+    /// Bringt eine neue oder geladene Partie zum ersten Menschen: Ist ein Computergegner dran, zieht er zuerst.
+    /// Das gilt auch, wenn das Programm geschlossen wurde, während die Gegner überlegten.
+    /// </summary>
+    public void Resume()
+    {
+        if (Busy || Over || (Player.Ai is null && Player.AutoSkip is null)) return;
+        Advance(State, Player);
+    }
+
+    void Reject(RuleException e)
+    {
+        Error = e.Message;
+        Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Nach einem Zug ziehen die Computergegner und die Züge der Vorspulenden laufen durch, bis ein Mensch dran ist –
+    /// im Hintergrund, wenn die Oberfläche <see cref="Post"/> gesetzt hat und wirklich jemand zu ziehen hat.
+    /// </summary>
+    void Advance(GameState applied, Player before)
+    {
+        var next = Rules.CurrentPlayer(applied);
+        if (Post is not { } post || IsOver(applied) || (next.Ai is null && next.AutoSkip is null))
+        {
+            Finish(Advisor.Advance(applied), before);
+            return;
+        }
+        Busy = true;
+        pending = applied;
+        Save();
+        var clock = Stopwatch.StartNew();
+        Thinking? shown = null;
+        void Progress(GameState state)
+        {
+            var player = Rules.CurrentPlayer(state);
+            // Nur der Meister denkt spürbar lange; bei den anderen flackerte die Anzeige bloß auf
+            if (player.Level != AiLevel.Meister && clock.ElapsedMilliseconds < 150) return;
+            var skips = state.Players.Any(p => p.Ai is null && p.AutoSkip is not null);
+            var text = new Thinking(player.Name, skips ? $"{RulesV2.TurnName(state)}, Jahr {state.Year}" : null);
+            if (text == shown) return;
+            shown = text;
+            post(() =>
+            {
+                if (!Busy) return;
+                Thinking = text;
+                Changed?.Invoke();
+            });
+        }
+        // Die Gegner rechnen auf Kopien; State bleibt bis zum Ergebnis unverändert und darf weiter gezeichnet werden
+        Task.Run(() =>
+        {
+            GameState? result = null;
+            Exception? error = null;
+            try
+            {
+                result = Advisor.Advance(applied, Progress);
+            }
+            catch (Exception e)
+            {
+                error = e;
+            }
+            post(() =>
+            {
+                Busy = false;
+                Thinking = null;
+                pending = null;
+                if (result is null) Save(); // Zug gescheitert: wieder der Stand davor
+                if (result is not null) Finish(result, before);
+                else if (error is RuleException rule) Reject(rule);
+                else
+                {
+                    Changed?.Invoke();
+                    ExceptionDispatchInfo.Throw(error!);
+                }
+            });
+        });
+    }
+
+    /// <summary>Übernimmt den Stand nach den Zügen der anderen und zeigt, was seitdem geschehen ist.</summary>
+    void Finish(GameState next, Player before)
+    {
+        var now = Rules.CurrentPlayer(next);
+        if (lastTurn.Remove(now.Id, out var earlier))
+        {
+            if (!village.TryGetValue(now.Id, out var talk)) village[now.Id] = talk = [];
+            var turn = Bio.GameMonth(next);
+            voices[now.Id] = (turn, VillageVoices.Line(earlier, next, now.Id));
+            talk.AddRange(VillageNews.Between(earlier, next, now.Id).Select(n => new VillageEntry(n.PlayerId, $"{Game.MonthNames[next.Month - 1]}, Jahr {next.Year}", n.Text, turn)));
+        }
+        Commit(next, true, before);
+        // Wer jetzt dran ist und vorgespult hat, ist fertig damit – oder das Spiel endete während des Vorspulens
+        var skipper = skipping.ContainsKey(now.Id) && now.AutoSkip is null ? now.Id
+            : IsOver(next) && skipping.ContainsKey(before.Id) ? before.Id
+            : null;
+        if (skipper is not null)
+        {
+            var since = skipping[skipper];
+            skipping.Remove(skipper);
+            ShowSummary(next, before.Id, Bio.GameMonth(next) - since, IsOver(next) ? [] : Advisor.ImportantHints(next), true);
+        }
+        else if (HotSeat && now.Id != before.Id && !IsOver(next))
+        {
+            // Mehrere Menschen am Gerät: Die Übersicht verdeckt den Wechsel und zeigt dem Nächsten, was ansteht
+            ShowSummary(next, before.Id, 0, Advisor.ImportantHints(next), false);
+        }
+        Changed?.Invoke();
     }
 
     void Commit(GameState next, bool endedTurn, Player before)
@@ -168,7 +295,7 @@ public sealed class GameSession
             {
                 queue.Add(Overlay.Decision);
             }
-            if (RulesV2.On(next) && endedTurn && (now.Ambitions.Count < RulesV2.AmbitionCount || (now.Goal is null && now.GoalOffers.Count > 0)))
+            if (endedTurn && RuleTexts.PlanPending(next, now))
             {
                 queue.Add(Overlay.Plan);
             }
@@ -227,7 +354,7 @@ public static class Sounds
     {
         var fresh = after.Log.Skip(Math.Max(0, after.Log.Count - Math.Max(0, NewEntries(before, after)))).ToList();
         if (fresh.Any(e => e.Text.Contains("Weinskandal"))) return Sound.Scandal;
-        if (fresh.Any(e => e.Text.Contains("Medaille") || e.Text.Contains("🥇") || e.Text.Contains("🥈") || e.Text.Contains("🥉"))) return Sound.Medal;
+        if (HumanMedals(after) > HumanMedals(before)) return Sound.Medal;
         if (fresh.Any(e => e.Text.Contains("Frost"))) return Sound.Frost;
         if (after.Month != before.Month || after.Year != before.Year) return Sound.Month;
         var a = Rules.CurrentPlayer(after);
@@ -237,6 +364,12 @@ public static class Sounds
         if (a.Money > b.Money) return Sound.Sale;
         return null;
     }
+
+    /// <summary>
+    /// Medaillen der Menschen am Gerät. Gezählt statt im Logbuch gesucht: Die Meldung nennt nur „Gold für …“, und
+    /// Medaillen der Computergegner sollen nicht klingen.
+    /// </summary>
+    static double HumanMedals(GameState state) => state.Players.Where(p => p.Ai is null).Sum(p => p.Stats.Medals);
 
     static int NewEntries(GameState before, GameState after)
     {

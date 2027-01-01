@@ -17,10 +17,11 @@ public static class Exports
                 l.Registered &&
                 !l.Sparkling &&
                 l.MonthsUntilReady == 0 &&
-                !player.CompetitionEntries.Contains(l.Id) &&
+                !FarmShop.LockedByShow(player, l) &&
                 Rules.LevelRank(l.Level) >= Rules.LevelRank(offer.MinLevel) &&
                 l.Quality >= offer.MinQuality)
-            .OrderBy(l => l.Quality)
+            // Angemeldetes und Zurückgehaltenes zuletzt
+            .OrderBy(l => l.HoldBack || player.CompetitionEntries.Contains(l.Id) ? 1 : 0).ThenBy(l => l.Quality)
             .ToList();
     }
 
@@ -94,6 +95,7 @@ public static class Exports
             var count = Math.Min(missing, lot.Bottles);
             revenue += count * contract.PricePerBottle;
             missing -= count;
+            if (RulesV2.On(state)) player.Stats.BottlesSold += count;
             Rules.RemoveBottles(player, lot, count);
         }
         player.Money += Js.Round(revenue);

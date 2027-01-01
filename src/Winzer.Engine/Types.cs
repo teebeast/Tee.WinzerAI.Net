@@ -138,6 +138,15 @@ public enum CellarSkill
     [JsonStringEnumMemberName("sparsam")] Sparsam,
 }
 
+/// <summary>Können eines gelernten Computergegners (nur erweiterte Regeln)</summary>
+public enum AiLevel
+{
+    [JsonStringEnumMemberName("anfaenger")] Anfaenger,
+    [JsonStringEnumMemberName("fortgeschritten")] Fortgeschritten,
+    [JsonStringEnumMemberName("koenner")] Koenner,
+    [JsonStringEnumMemberName("meister")] Meister,
+}
+
 public enum AiProfileId
 {
     [JsonStringEnumMemberName("tradition")] Tradition,
@@ -212,6 +221,9 @@ public sealed class Plot
     public bool Irrigation { get; set; }
     /// <summary>Erweiterte Regeln: zur nächsten Versteigerung angemeldet</summary>
     public bool ForAuction { get; set; }
+    /// <summary>Erweiterte Regeln: Zuschlagspreis und Jahr, falls ersteigert – deckelt den Direktverkauf kurz nach dem Kauf</summary>
+    public double? BoughtFor { get; set; }
+    public int? BoughtYear { get; set; }
 
     public Plot Clone() => (Plot)MemberwiseClone();
 }
@@ -228,6 +240,8 @@ public abstract class WineInfo
     public AdulterationMethod? Adulterated { get; set; }
     /// <summary>Aus roten Trauben hell gekeltert</summary>
     public bool Rose { get; set; }
+    /// <summary>Erweiterte Regeln: ID der Charge, aus der dieser Wein stammt – alle Lose daraus gelten als ein Wein</summary>
+    public string? Origin { get; set; }
 
     /// <summary>Entspricht dem Spread <c>{ ...wine }</c> im Original für die gemeinsamen Felder.</summary>
     public void CopyInfoFrom(WineInfo other)
@@ -239,6 +253,7 @@ public abstract class WineInfo
         Quality = other.Quality;
         Adulterated = other.Adulterated;
         Rose = other.Rose;
+        Origin = other.Origin;
     }
 }
 
@@ -270,6 +285,8 @@ public sealed class BottleLot : WineInfo
     public bool Sparkling { get; set; }
     public int MonthsUntilReady { get; set; }
     public bool Registered { get; set; }
+    /// <summary>Vom Spieler aus dem freien Verkauf genommen (Regelversion 2)</summary>
+    public bool HoldBack { get; set; }
     public List<Award> Awards { get; set; } = [];
 
     public BottleLot Clone()
@@ -318,6 +335,8 @@ public sealed class CellarMaster
     public double Salary { get; set; }
     /// <summary>Jahr der Einstellung (null = Bewerber)</summary>
     public int? HiredYear { get; set; }
+    /// <summary>Erweiterte Regeln: Monate Einarbeitung, bis Güte-Zuschlag und Fähigkeiten wirken</summary>
+    public int Settling { get; set; }
 
     public CellarMaster Clone()
     {
@@ -486,6 +505,10 @@ public sealed class Player
     public RegionId RegionId { get; set; }
     /// <summary>null = Mensch</summary>
     public AiProfileId? Ai { get; set; }
+    /// <summary>Können eines gelernten Gegners; null = Gegner nach den festen Regeln des Originals</summary>
+    public AiLevel? Level { get; set; }
+    /// <summary>Was sich ein gelernter Gegner bei seinem letzten Zug gedacht hat</summary>
+    public string? Thought { get; set; }
     public Difficulty? Difficulty { get; set; }
     public double Money { get; set; }
     public double Points { get; set; }
@@ -526,6 +549,10 @@ public sealed class Player
 
     // ---- Regelversion 2 (siehe RulesV2.cs); in Partien nach Originalregeln unbenutzt ----
 
+    /// <summary>Monate seit der letzten Auftragsanfrage</summary>
+    public int OrderPause { get; set; }
+    /// <summary>Die letzte Anfrage passte auf keinen eigenen Wein – die nächste soll es</summary>
+    public bool OrderMissed { get; set; }
     /// <summary>Auf- oder Abschlag auf den Ab-Hof-Preis, −0,2 bis +0,4</summary>
     public double PriceLevel { get; set; }
     /// <summary>Zur Wahl stehende Jahresziele (IDs)</summary>
@@ -547,6 +574,11 @@ public sealed class Player
     public bool Tainted { get; set; }
     /// <summary>Goldmedaillen je Rebsorte (Name der Sorte im Spielstand)</summary>
     public Dictionary<string, int> GoldByGrape { get; set; } = [];
+    /// <summary>Weine, die ihre Prüfpunkte schon gebracht haben oder bei einer Prämierung schon eine Medaille bekamen</summary>
+    public List<string> ScoredWines { get; set; } = [];
+    /// <summary>Jahr des letzten Sektansatzes, der für „Sektbaron“ zählte</summary>
+    public int? SektYear { get; set; }
+    public int SektYears { get; set; }
 
     public Player Clone()
     {
@@ -573,6 +605,7 @@ public sealed class Player
         copy.AmbitionsDone = [.. AmbitionsDone];
         copy.Buildings = [.. Buildings];
         copy.GoldByGrape = new Dictionary<string, int>(GoldByGrape);
+        copy.ScoredWines = [.. ScoredWines];
         return copy;
     }
 }
@@ -674,6 +707,10 @@ public sealed class GameState
     public CompetitionShow? LastShow { get; set; }
     /// <summary>Regelversion 2: Wetter der Reifemonate des laufenden Jahres (für die Jahrgangsnote)</summary>
     public List<WeatherKind> RipeningWeather { get; set; } = [];
+    /// <summary>Letztes Jahr, in dem sich Ambitionen wählen lassen; null = Spielstand von vor dieser Frist</summary>
+    public int? AmbitionsUntil { get; set; }
+    /// <summary>Kein Logbuch führen – für Gedankenspiele der Computergegner und Messläufe</summary>
+    [JsonIgnore] public bool Silent { get; set; }
 
     /// <summary>Tiefe Kopie – entspricht structuredClone im Original.</summary>
     public GameState Clone()
@@ -686,7 +723,7 @@ public sealed class GameState
         copy.CellarMasterCandidates = CellarMasterCandidates.Select(c => c.Clone()).ToList();
         copy.Trends = Trends.ToDictionary(t => t.Key, t => t.Value.Clone());
         // Logeinträge werden nie verändert, nur angehängt und abgeschnitten
-        copy.Log = [.. Log];
+        copy.Log = Silent ? [] : [.. Log];
         copy.RipeningWeather = [.. RipeningWeather];
         return copy;
     }
@@ -697,6 +734,8 @@ public sealed class NewPlayer
     public string Name { get; set; } = "";
     public RegionId RegionId { get; set; }
     public AiProfileId? Ai { get; set; }
+    /// <summary>Können des Computergegners; nur mit den erweiterten Regeln</summary>
+    public AiLevel? Level { get; set; }
 }
 
 public sealed class StartSetup

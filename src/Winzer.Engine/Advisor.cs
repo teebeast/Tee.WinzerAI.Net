@@ -32,7 +32,7 @@ public static class Advisor
         var bearing = player.Plots.Where(p => p.Grape is not null && !p.HarvestedThisYear && Rules.PlotAgeFactor(p, state.Year) > 0).ToList();
 
         if (player.Money < 0) Add(HintArea.Betrieb, "Konto im Minus – Kredit aufnehmen oder Wein verkaufen.");
-        if (player.MonthsInsolvent > 0) Add(HintArea.Betrieb, "Insolvenzgefahr: Es ist kein Kreditrahmen mehr frei!");
+        if (player.MonthsInsolvent > 0) Add(HintArea.Betrieb, RulesV2.On(state) ? "Insolvenzgefahr: Das Minus ist größer als dein freier Kreditrahmen!" : "Insolvenzgefahr: Es ist kein Kreditrahmen mehr frei!");
         if (player.Decision is not null)
         {
             var nextMonth = (player.Decision.Deadline ?? 0) > Bio.GameMonth(state);
@@ -51,13 +51,15 @@ public static class Advisor
         if (player.OrderOffers.Count > 0)
         {
             var fulfillable = player.OrderOffers.Any(o => Orders.EligibleBottles(player, o) >= o.Bottles);
-            Add(HintArea.Auftraege, $"📦 {player.OrderOffers.Count} Auftragsanfrage(n) liegen vor{(fulfillable ? " – eine davon kannst du sofort liefern" : "")}.", fulfillable);
+            Add(HintArea.Auftraege, $"📦 {player.OrderOffers.Count} Auftragsanfrage(n) liegen vor{(fulfillable ? " – eine davon kannst du sofort liefern" : !RulesV2.On(state) ? "" : player.OrderOffers.Any(o => Orders.WineFor(player, o) >= o.Bottles) ? " – der passende Wein reift noch oder muss noch geprüft werden" : " – dafür hast du gerade nicht genug passenden Wein")}.", fulfillable);
         }
         if (player.ExportOffer is not null) Add(HintArea.Auftraege, $"Exportanfrage aus {player.ExportOffer.Country} – nur diesen Monat gültig.");
         var lots = state.Auction?.Lots.Where(l => l.RegionId == player.RegionId && l.Status != LotStatus.Sold && l.Status != LotStatus.Unsold).ToList() ?? new List<AuctionLot>();
         if (state.Auction?.Phase == AuctionPhase.Announced && lots.Count > 0)
         {
-            Add(HintArea.Hof, $"📣 Nächsten Monat werden {lots.Count} Weinberg(e) in deinem Gebiet versteigert – Geld bereithalten.");
+            // Erweiterte Regeln: Auf den Winterzug folgt der März
+            var when = state.Auction.Month == state.Month % 12 + 1 ? "Nächsten Monat" : $"Im {Game.MonthNames[state.Auction.Month - 1]}";
+            Add(HintArea.Hof, $"📣 {when} werden {lots.Count} Weinberg(e) in deinem Gebiet versteigert – Geld bereithalten.");
         }
         if (state.Auction?.Phase == AuctionPhase.Live && lots.Any(l => l.Awaiting is not null))
         {
@@ -152,9 +154,10 @@ public static class Advisor
     /// Wichtiges ansteht (auch eine Sabotage, auf die er reagieren kann), ein Jahr um ist oder das Spiel endet.
     /// Jeder Mensch spult für sich: Wer nicht vorspult, kommt wie gewohnt jeden Monat dran.
     /// </summary>
-    public static GameState Advance(GameState state)
+    /// <param name="thinking">Wird vor jedem Zug eines Computergegners mit dem Stand davor gerufen – für die Anzeige „… überlegt“</param>
+    public static GameState Advance(GameState state, Action<GameState>? thinking = null)
     {
-        var s = Ai.RunAiTurns(state);
+        var s = Opponents(state, thinking);
         for (var guard = 0; guard < 10_000; guard++)
         {
             if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Ai.ActiveHumans(s).Count() == 0) return s;
@@ -166,7 +169,21 @@ public static class Advisor
                 Rules.CurrentPlayer(s).AutoSkip = null;
                 return s;
             }
-            s = Ai.RunAiTurns(Game.ApplyAction(s, new GameAction.EndTurn()));
+            s = Opponents(Game.ApplyAction(s, new GameAction.EndTurn()), thinking);
+        }
+        return s;
+    }
+
+    /// <summary>Wie <see cref="Ai.RunAiTurns"/>, meldet aber vorher, wer zieht.</summary>
+    static GameState Opponents(GameState state, Action<GameState>? thinking)
+    {
+        if (thinking is null) return Ai.RunAiTurns(state);
+        var s = state;
+        for (var guard = 0; guard < 10_000; guard++)
+        {
+            if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Rules.CurrentPlayer(s).Ai is null || Ai.ActiveHumans(s).Count == 0) return s;
+            thinking(s);
+            s = Ai.PlayAiTurn(s);
         }
         return s;
     }

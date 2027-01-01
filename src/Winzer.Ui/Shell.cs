@@ -47,7 +47,8 @@ public static class Shell
         else if (session.Nav.Overlay == Overlay.Lexicon) frame.With(LexiconOverlay.Build(session));
         else if (session.Nav.Overlay == Overlay.Menu) frame.With(Overlays.Menu(session, app));
 
-        if (session.Error.Length > 0) frame.With(Overlays.Toast(session.Error, session.ClearError));
+        if (session.Thinking is { } thinking) frame.With(Overlays.Thinking(thinking));
+        else if (session.Error.Length > 0) frame.With(Overlays.Toast(session.Error, session.ClearError));
         else if (session.SaveFailed) frame.With(Overlays.Toast("Der Spielstand konnte nicht gesichert werden.", () => { }));
         return frame;
     }

@@ -12,7 +12,7 @@ public static class CellarMasters
 {
     public static readonly Dictionary<CellarSkill, SkillInfo> Skills = new()
     {
-        [CellarSkill.Sekt] = new("🍾", "Sekt", "beherrscht die Flaschengärung – Voraussetzung für Sekt"),
+        [CellarSkill.Sekt] = new("🍾", "Sekt", "für Sekt: 10 Punkte ab Güte 80"),
         [CellarSkill.Barrique] = new("🛢️", "Barrique", "kennt den Ausbau im Eichenfass – Voraussetzung für Barriqueweine"),
         [CellarSkill.Rotwein] = new("🍷", "Rotwein", "+3 Güte bei roten Sorten"),
         [CellarSkill.Weisswein] = new("🥂", "Weißwein", "+3 Güte bei weißen Sorten"),
@@ -32,7 +32,7 @@ public static class CellarMasters
         "Ralf Schreiber", "Nora Feldmann", "Georg Maurer", "Ines Kaufmann",
     ];
 
-    public static bool HasSkill(Player player, CellarSkill skill) => player.CellarMaster?.Skills.Contains(skill) ?? false;
+    public static bool HasSkill(Player player, CellarSkill skill) => player.CellarMaster is { Settling: 0 } master && master.Skills.Contains(skill);
 
     /// <summary>Dienstjahre bringen Erfahrung: +1 Güte alle vier Jahre, höchstens +2</summary>
     public static double Experience(CellarMaster master, int year)
@@ -45,7 +45,7 @@ public static class CellarMasters
     public static double CellarMasterBonus(Player player, GrapeId grape, double oechsle, int year)
     {
         var master = player.CellarMaster;
-        if (master is null) return 0;
+        if (master is null || master.Settling > 0) return 0;
         var color = Grapes.All[grape].Color;
         return
             master.Talent +
@@ -96,6 +96,7 @@ public static class CellarMasters
     {
         var master = candidate >= 0 && candidate < state.CellarMasterCandidates.Count ? state.CellarMasterCandidates[candidate] : null;
         if (master is null) return "Diese Bewerbung liegt nicht vor.";
+        if (RulesV2.On(state) && player.CellarMaster?.Name == master.Name) return $"{master.Name} arbeitet bereits bei dir.";
         if (player.Money < master.Salary) return $"Nicht genug Geld für das erste Gehalt ({Util.FormatEuro(master.Salary)}).";
         return null;
     }
@@ -104,10 +105,13 @@ public static class CellarMasters
     public static void Hire(GameState state, Player player, int candidate)
     {
         var master = state.CellarMasterCandidates[candidate];
-        state.CellarMasterCandidates.RemoveAt(candidate);
+        // Erweiterte Regeln: Die Bewerber stellen sich jedem Gut vor. Sonst könnte der Erste am Zug alle einstellen, sofort
+        // wieder entlassen und den Nachbarn so ein Jahr lang den Kellermeister nehmen
+        if (!RulesV2.On(state)) state.CellarMasterCandidates.RemoveAt(candidate);
         var previous = player.CellarMaster;
         var hired = master.Clone();
         hired.HiredYear = state.Year;
+        if (RulesV2.On(state)) hired.Settling = RulesV2.SettlingMonths;
         player.CellarMaster = hired;
         Util.AddLog(
             state,

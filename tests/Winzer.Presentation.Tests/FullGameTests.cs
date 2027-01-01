@@ -73,6 +73,16 @@ public class FullGameTests
             used.UnionWith(pilot.Used.Keys);
             errors.AddRange(pilot.Errors);
         }
+        // Land verkauft der Testspieler erst ab Jahr 9 mit mindestens vier Lagen und einer Brache. Ob es so weit kommt, hängt am
+        // Würfelglück bei Versteigerungen – deshalb wird die Lage hier hergestellt.
+        var late = NewSession(1, 5, target: 2500, yearLimit: 14);
+        late.State.Year = 9;
+        var estate = late.State.Players[0];
+        while (estate.Plots.Count < 4) estate.Plots.Add(new Plot { Id = $"brache{estate.Plots.Count}", Name = "Brache", Hectares = 1 });
+        var seller = new AutoPilot();
+        for (var i = 0; i < 12 && !late.Over; i++) seller.PlayTurn(late);
+        used.UnionWith(seller.Used.Keys);
+        errors.AddRange(seller.Errors);
         Assert.Empty(errors);
         var all = typeof(GameAction).GetNestedTypes().Select(t => t.Name).ToList();
         // AuctionLimit ist Computergegnern vorbehalten
@@ -104,7 +114,10 @@ public class FullGameTests
     public void Partie_mit_Jahreslimit_endet_nach_der_Zeit()
     {
         var session = NewSession(2, 5, target: Rules.NoPointTarget, yearLimit: 3);
-        new AutoPilot().PlayToEnd(session);
+        // Vorsichtige Spielweise: Geht der einzige Mensch pleite, endet die Partie vor der Zeit
+        var pilot = new AutoPilot { Adventurous = false };
+        pilot.PlayToEnd(session);
+        Assert.True(session.State.Finished, $"{RulesV2.TurnName(session.State)} Jahr {session.State.Year}, vorbei {session.Over}, Sieger {session.State.WinnerId}, Züge {pilot.Turns}, " + string.Join("; ", session.State.Players.Select(p => $"{p.Name} {p.Points} Punkte, {p.Money} €, pleite {p.Bankrupt}")) + " " + string.Join("; ", pilot.Errors.TakeLast(3)));
         Assert.True(session.State.Finished);
         Assert.Equal(3, session.State.Year);
         Assert.NotNull(session.Winner);

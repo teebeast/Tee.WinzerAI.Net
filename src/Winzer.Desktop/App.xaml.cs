@@ -30,14 +30,15 @@ public partial class App : Application
         }
         var store = new FileSaveStore();
         var audio = new SynthAudio { Muted = store.GetSetting("muted") == "1" };
-        var window = new MainWindow(new AppHost(store, audio) { Notices = new FileNotices() });
+        // Computergegner überlegen im Hintergrund und liefern ihren Zug an diesen Thread zurück
+        var window = new MainWindow(new AppHost(store, audio) { Notices = new FileNotices(), Post = work => Dispatcher.BeginInvoke(work) });
         window.FillWorkArea();
         MainWindow = window;
         window.Show();
     }
 
     /// <summary>
-    /// Entwicklerhilfe: <c>--selbstspiel ordner [--seed 7] [--rules 1|2] [--region mosel] [--humans 2] [--target 600] [--wild]</c>
+    /// Entwicklerhilfe: <c>--selbstspiel ordner [--seed 7] [--rules 1|2] [--region mosel] [--humans 2] [--target 600] [--level meister] [--wild]</c>
     /// spielt im echten Fenster eine ganze Partie: Der Autopilot zieht für die Menschen, nach jedem Zug werden
     /// reihum alle Szenen, Reiter und Überlagerungen mit dem aktuellen Stand gezeichnet. Im Ordner landen Bildschirmfotos
     /// und ein Bericht (<c>bericht.txt</c>) mit Verlauf, benutzten Zugarten und allen Fehlern beim Zeichnen.
@@ -62,9 +63,11 @@ public partial class App : Application
         var humans = int.Parse(Arg("--humans", "1"));
         var options = new NewGameOptions { Seed = int.Parse(Arg("--seed", "7")), RulesVersion = int.Parse(Arg("--rules", "2")), TargetPoints = double.Parse(Arg("--target", "600")) };
         for (var i = 0; i < humans; i++) options.Players.Add(new NewPlayer { Name = i == 0 ? "Weingut Sonnenhang" : $"Gut Lerchenhöhe {i}", RegionId = region });
+        // Ohne --level spielen die alten Gegner
+        AiLevel? level = Arg("--level", "") is { Length: > 0 } name ? Json.Enum<AiLevel>(name) : null;
         foreach (var profile in new[] { AiProfileId.Tradition, AiProfileId.Bio, AiProfileId.Schlitzohr }.Take(4 - humans))
         {
-            options.Players.Add(new NewPlayer { Name = Ai.AiEstateNames[profile], RegionId = region, Ai = profile });
+            options.Players.Add(new NewPlayer { Name = Ai.AiEstateNames[profile], RegionId = region, Ai = profile, Level = level });
         }
         var app = new AppHost(new MemorySaveStore(), new SilentAudio());
         app.Start(Game.NewGame(options));
@@ -192,7 +195,7 @@ public partial class App : Application
 
     /// <summary>
     /// Entwicklerhilfe: <c>--shot datei.png [--scene Keller] [--tab 1] [--months 9] [--seed 7] [--region mosel] [--menu]
-    /// [--overlay Lexicon|Plan|Review|Show|Auto] [--otab 1] [--rules 1|2] [--click 1750,1015] [--key Space] [--size 1920x1080]</c> spielt eine Partie einige Monate weiter, zeigt die gewünschte Szene,
+    /// [--overlay Lexicon|Plan|Review|Show|Auto] [--otab 1] [--rules 1|2] [--level anfaenger|fortgeschritten|koenner|meister] [--click 1750,1015] [--key Space] [--size 1920x1080]</c> spielt eine Partie einige Monate weiter, zeigt die gewünschte Szene,
     /// speichert ein Bildschirmfoto und beendet sich. Es wird nichts auf die Platte gesichert. <c>--click</c> klickt vorher
     /// mit der echten Maus an Stellen der Entwurfsfläche (bewegt den Zeiger kurz); neben dem Bild entsteht eine Textdatei
     /// mit dem Stand danach.
@@ -211,9 +214,9 @@ public partial class App : Application
                 Players =
                 [
                     new NewPlayer { Name = "Weingut Sonnenhang", RegionId = region },
-                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Tradition], RegionId = region, Ai = AiProfileId.Tradition },
-                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Bio], RegionId = region, Ai = AiProfileId.Bio },
-                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Schlitzohr], RegionId = region, Ai = AiProfileId.Schlitzohr },
+                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Tradition], RegionId = region, Ai = AiProfileId.Tradition, Level = shot.Level },
+                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Bio], RegionId = region, Ai = AiProfileId.Bio, Level = shot.Level },
+                    new NewPlayer { Name = Ai.AiEstateNames[AiProfileId.Schlitzohr], RegionId = region, Ai = AiProfileId.Schlitzohr, Level = shot.Level },
                 ],
             }));
             var session = app.Session!;
@@ -333,6 +336,8 @@ sealed class ShotOptions
     public List<(double X, double Y)> Clicks = [];
     public int OverlayTab;
     public int Rules = 2;
+    /// <summary>Stufe der Gegner; null = Gegner nach alter Art</summary>
+    public AiLevel? Level;
     /// <summary>Füllt das Gut für das Foto auf so viele Parzellen auf</summary>
     public int Plots;
     public WeatherKind? Weather;
@@ -376,6 +381,7 @@ sealed class ShotOptions
                     options.Clicks.Add((double.Parse(point[0], System.Globalization.CultureInfo.InvariantCulture), double.Parse(point[1], System.Globalization.CultureInfo.InvariantCulture)));
                     break;
                 case "--rules": options.Rules = int.Parse(value); break;
+                case "--level": options.Level = Json.Enum<AiLevel>(value); break;
                 case "--hover":
                 {
                     var spot = value.Split(',');
