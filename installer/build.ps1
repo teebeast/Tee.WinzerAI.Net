@@ -53,6 +53,9 @@ foreach ($a in $Arch) {
     Write-Host ("{0}  {1:N0} MB" -f $zip, ((Get-Item $zip).Length / 1MB))
 
     if ($iscc) {
+        # Dateiliste für das nächste Update: Nur was hier steht, darf der Installer später als veraltet löschen
+        $files = Get-ChildItem $publish -Recurse -File | ForEach-Object { [System.IO.Path]::GetRelativePath($publish, $_.FullName) } | Sort-Object
+        Set-Content (Join-Path $publish 'dateien.txt') (@($files) + 'dateien.txt') -Encoding utf8BOM
         & $iscc "/DAppVersion=$version" "/DArch=$a" "/DSourceDir=$publish" "/DOutputDir=$artifacts" (Join-Path $PSScriptRoot 'WinzerAI.iss')
         if ($LASTEXITCODE -ne 0) { throw "Inno Setup für $a fehlgeschlagen." }
     }

@@ -49,7 +49,7 @@ src\Winzer.Desktop\bin\Release\net11.0-windows\WinzerAI.exe --messen bericht.txt
 pwsh installer\build.ps1          # testet, veröffentlicht und packt nach artifacts\
 ```
 
-Es entsteht je Architektur (x64, ARM64) ein ZIP zum Entpacken und Starten; die App bringt .NET mit. Ist Inno Setup 6 installiert (`winget install JRSoftware.InnoSetup`), entsteht zusätzlich ein Installer (`installer/WinzerAI.iss`), der ohne Administratorrechte für den angemeldeten Benutzer installiert. Der Installer wurde noch nie gebaut.
+Es entsteht je Architektur (x64, ARM64) ein ZIP zum Entpacken und Starten; die App bringt .NET mit. Ist Inno Setup 6 installiert (`winget install JRSoftware.InnoSetup`), entsteht zusätzlich ein Installer (`installer/WinzerAI.iss`), der ohne Administratorrechte für den angemeldeten Benutzer installiert. Beim Update löscht der Installer nur Dateien, die eine frühere Fassung selbst angelegt hat (`dateien.txt`).
 
 ## Aufbau
 

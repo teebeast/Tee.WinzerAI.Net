@@ -59,6 +59,64 @@ Name: "{autodesktop}\WinzerAI"; Filename: "{app}\WinzerAI.exe"; Tasks: desktopic
 [Run]
 Filename: "{app}\WinzerAI.exe"; Description: "{cm:LaunchProgram,WinzerAI}"; Flags: nowait postinstall skipifsilent
 
-[InstallDelete]
-; Dateien einer älteren Fassung, die es in der neuen nicht mehr gibt, sollen nicht liegen bleiben
-Type: filesandordirs; Name: "{app}\*"
+[Code]
+// Dateien einer älteren Fassung, die es in der neuen nicht mehr gibt, sollen nicht liegen bleiben. Gelöscht wird nur, was die
+// Dateiliste der alten Fassung nennt und die der neuen nicht. Den Ordner nie pauschal leeren: Der Benutzer darf ihn frei
+// wählen, darin können eigene Dateien oder Spielstände liegen.
+const
+  FileList = 'dateien.txt';
+
+var
+  OldFiles: TArrayOfString;
+
+function IsOwnPath(const Name: String): Boolean;
+begin
+  Result := (Name <> '') and (Name[1] <> '\') and (Pos('..', Name) = 0) and (Pos(':', Name) = 0) and (Pos('/', Name) = 0);
+end;
+
+function Contains(const List: TArrayOfString; const Name: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to GetArrayLength(List) - 1 do
+    if CompareText(List[I], Name) = 0 then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;
+
+procedure RemoveOutdatedFiles;
+var
+  NewFiles: TArrayOfString;
+  I: Integer;
+  Folder: String;
+begin
+  if not LoadStringsFromFile(ExpandConstant('{app}\') + FileList, NewFiles) then Exit;
+  if GetArrayLength(NewFiles) = 0 then Exit;
+  for I := 0 to GetArrayLength(OldFiles) - 1 do
+    if IsOwnPath(OldFiles[I]) and not Contains(NewFiles, OldFiles[I]) then
+    begin
+      Log('Veraltet, wird entfernt: ' + OldFiles[I]);
+      DeleteFile(ExpandConstant('{app}\') + OldFiles[I]);
+      // RemoveDir entfernt nur leere Ordner
+      Folder := ExtractFileDir(OldFiles[I]);
+      while Folder <> '' do
+      begin
+        if not RemoveDir(ExpandConstant('{app}\') + Folder) then Break;
+        Folder := ExtractFileDir(Folder);
+      end;
+    end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  // Die alte Liste lesen, bevor die neue sie überschreibt; aufräumen erst, wenn alles kopiert ist
+  if CurStep = ssInstall then
+  begin
+    if not LoadStringsFromFile(ExpandConstant('{app}\') + FileList, OldFiles) then SetArrayLength(OldFiles, 0);
+  end
+  else if CurStep = ssPostInstall then
+    RemoveOutdatedFiles;
+end;
