@@ -10,6 +10,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Prüfläufe und Bildschirmfotos laufen deutsch, mit --sprache en englisch
+        var language = Array.IndexOf(e.Args, "--sprache");
+        if (language >= 0 && language + 1 < e.Args.Length) Translator.Language = Translator.FromSetting(e.Args[language + 1], System.Globalization.CultureInfo.CurrentUICulture);
         var selfPlay = Array.IndexOf(e.Args, "--selbstspiel");
         if (selfPlay >= 0 && selfPlay + 1 < e.Args.Length)
         {
@@ -29,6 +32,7 @@ public partial class App : Application
             return;
         }
         var store = new FileSaveStore();
+        if (language < 0) Translator.Language = Translator.FromSetting(store.GetSetting("sprache"), System.Globalization.CultureInfo.CurrentUICulture);
         var audio = new SynthAudio { Muted = store.GetSetting("muted") == "1" };
         // Computergegner überlegen im Hintergrund und liefern ihren Zug an diesen Thread zurück
         var window = new MainWindow(new AppHost(store, audio) { Notices = new FileNotices(), Post = work => Dispatcher.BeginInvoke(work) });
@@ -52,6 +56,8 @@ public partial class App : Application
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : fallback;
         }
         System.IO.Directory.CreateDirectory(folder);
+        if (Translator.English) (Translator.Missing, Translator.Trace) = ([], []);
+        Kit.TooWide = [];
         var problems = new List<string>();
         DispatcherUnhandledException += (_, error) =>
         {
@@ -190,6 +196,13 @@ public partial class App : Application
         report.AppendLine($"Fehler beim Zeichnen: {problems.Count}");
         foreach (var problem in problems.Distinct().Take(30)) report.AppendLine("  " + problem);
         System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "bericht.txt"), report.ToString());
+        System.IO.File.WriteAllLines(System.IO.Path.Combine(folder, "zu-breit.txt"), Kit.TooWide);
+        // Englischer Lauf: jeder gezeigte Text mit seiner Übersetzung, dazu die Wörter ohne Übersetzung
+        if (Translator.Missing is { } missing && Translator.Trace is { } trace)
+        {
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(folder, "ohne-uebersetzung.txt"), missing);
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(folder, "uebersetzt.txt"), trace.Select(t => $"{t.Key}\t{t.Value}".ReplaceLineEndings("\\n")));
+        }
         Shutdown(problems.Count == 0 && pilot.Errors.Count == 0 && session.Over ? 0 : 1);
     }
 
@@ -202,6 +215,7 @@ public partial class App : Application
     /// </summary>
     async void RunShot(ShotOptions shot)
     {
+        if (Translator.English) Translator.Missing = [];
         var app = new AppHost(new MemorySaveStore(), new SilentAudio()) { Notices = new FileNotices() };
         if (!shot.Menu)
         {
@@ -307,6 +321,7 @@ public partial class App : Application
             window.Topmost = false;
         }
         window.SaveScreenshot(shot.File);
+        if (Translator.Missing is { Count: > 0 } missing) System.IO.File.WriteAllLines(shot.File + ".ohne-uebersetzung.txt", missing);
         if (app.Session is { } played)
         {
             // Kurzprotokoll neben dem Bild: Was nach den Tipps Sache ist

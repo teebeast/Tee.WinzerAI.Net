@@ -14,5 +14,6 @@
     <Project Path="tools/Winzer.Arena/Winzer.Arena.csproj" />
     <Project Path="tools/Winzer.Luecken/Winzer.Luecken.csproj" />
     <Project Path="tools/Winzer.Sim/Winzer.Sim.csproj" />
+    <Project Path="tools/Winzer.Texte/Winzer.Texte.csproj" />
   </Folder>
 </Solution>

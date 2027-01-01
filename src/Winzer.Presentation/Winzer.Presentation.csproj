@@ -4,6 +4,10 @@
     <ProjectReference Include="..\Winzer.Engine\Winzer.Engine.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Texte\en.txt" LogicalName="Winzer.Presentation.Texte.en.txt" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

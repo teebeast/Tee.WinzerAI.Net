@@ -1,5 +1,7 @@
 # WinzerAI (.NET)
 
+**Deutsch** · [English](README.en.md)
+
 Rundenbasierte Weingut-Simulation – Neuauflage von [Tee.WinzerAI](https://github.com/teebeast/Tee.WinzerAI) auf .NET 11 mit einer gezeichneten Oberfläche (DrawnUi) als Windows-App. Ein Browser-Kopf (Blazor WebAssembly) ist vorbereitet und folgt, sobald DrawnUi und SkiaSharp unter .NET 11 für WebAssembly bauen.
 
 ![Das Gut im Mai des zweiten Jahres](docs/screenshot.png)
@@ -20,6 +22,7 @@ dotnet build Winzer.slnx
 dotnet test Winzer.slnx                                   # Regeltests, Vergleichspartien gegen das Original, ganze Partien
 dotnet run --project src/Winzer.Desktop                   # Spiel starten
 dotnet run --project tools/Winzer.Sim -c Release          # Balancing-Report (Optionen: --seeds N --years N --rules 1|2)
+dotnet run --project tools/Winzer.Texte                   # meldet Texte ohne englische Übersetzung
 ```
 
 Bildschirmfoto ohne Klicken (Entwicklerhilfe, sichert nichts):
@@ -43,6 +46,12 @@ dotnet build src\Winzer.Desktop -c Release
 src\Winzer.Desktop\bin\Release\net11.0-windows\WinzerAI.exe --messen bericht.txt
 ```
 
+## Sprachen
+
+Das Spiel gibt es auf Deutsch und Englisch. Beim ersten Start entscheidet die Sprache von Windows, umschalten lässt sie sich jederzeit im Hauptmenü und im Menü der Partie. Regeln, Spielstände und Logbuch bleiben deutsch; übersetzt wird erst bei der Anzeige (`Translator`), deshalb erscheint auch ein alter Spielstand vollständig auf Englisch.
+
+Neue Texte stehen wie bisher auf Deutsch im Code. Ihre Übersetzung kommt in `src/Winzer.Presentation/Texte/en.txt`; `tools/Winzer.Texte` meldet, was fehlt, auch in der CI. `--sprache en` startet das Spiel und die Entwicklerhilfen auf Englisch; `--selbstspiel` schreibt dann zusätzlich alle gezeigten Texte mit Übersetzung (`uebersetzt.txt`) und die Lücken (`ohne-uebersetzung.txt`) in den Ordner, in jeder Sprache außerdem abgeschnittene Texte (`zu-breit.txt`).
+
 ## Auslieferung
 
 ```powershell
@@ -56,13 +65,14 @@ Es entsteht je Architektur (x64, ARM64) ein ZIP zum Entpacken und Starten; die A
 | Projekt | Inhalt |
 |---|---|
 | `src/Winzer.Engine` | Spielregeln ohne UI-Abhängigkeit. `Game.ApplyAction(state, action)` ist eine reine Funktion, der Zufall ist Seed-basiert. Eine Datei je Modul des Originals; `RulesV2.cs` enthält die erweiterten Regeln. |
-| `src/Winzer.Presentation` | `GameSession` (Züge, Computergegner im Hintergrund, Vorspulen, Sichern), `OpponentInfo` und `RuleTexts` (Stufen, Mengen und Hinweise zu den erweiterten Regeln), `Navigator` (Zustand der Oberfläche), `FileSaveStore`, `AutoPilot` (spielt zum Prüfen für den Menschen), Lexikon, Schnittstellen für Spielstände und Ton |
+| `src/Winzer.Presentation` | `GameSession` (Züge, Computergegner im Hintergrund, Vorspulen, Sichern), `OpponentInfo` und `RuleTexts` (Stufen, Mengen und Hinweise zu den erweiterten Regeln), `Navigator` (Zustand der Oberfläche), `FileSaveStore`, `AutoPilot` (spielt zum Prüfen für den Menschen), Lexikon, `Translator` (englische Anzeige), Schnittstellen für Spielstände und Ton |
 | `src/Winzer.Ui` | Oberfläche aus DrawnUi-Steuerelementen in C#: `Kit` (Bausteine), `Shell` (Rahmen), `Scenes/` (Gut, Weinberg, Keller, Markt, Kontor, Dorf, Hauptmenü, Versteigerung, Lexikon) |
 | `src/Winzer.Desktop` | WPF-Fenster mit einer gezeichneten Fläche, Klänge, Entwicklerhilfen (`--shot`, `--selbstspiel`); Spielstände liegen unter `%LOCALAPPDATA%\WinzerAI\Spielstände` |
 | `tests/Winzer.Engine.Tests` | Übertragene Regeltests, `TraceTests` (70 KI-Partien des Originals Zug für Zug), `SaveCompatTests` (Spielstände des alten Spiels), `RulesV2Tests`, `WinnerTests` |
 | `tests/Winzer.Presentation.Tests` | Ganze Partien über die Spielsitzung mit dem Autopiloten, Hot-Seat, Gegnerzüge im Hintergrund, Regelhinweise, Spielstände auf der Platte |
 | `installer` | Build-Skript für die Auslieferung und Inno-Setup-Skript |
 | `tools/Winzer.Sim` | Balancing-Report |
+| `tools/Winzer.Texte` | Abgleich der Texte im Quellcode mit der englischen Übersetzung |
 
 ## Regelversionen
 

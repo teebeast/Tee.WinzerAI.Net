@@ -56,6 +56,17 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
 
     public void Notify() => Changed?.Invoke();
 
+    /// <summary>Die Sprache, zu der <see cref="SwitchLanguage"/> wechselt, in ihrer eigenen Schreibweise</summary>
+    public static string OtherLanguage => Translator.English ? "Deutsch" : "English";
+
+    /// <summary>Wechselt zwischen Deutsch und Englisch und merkt sich die Wahl.</summary>
+    public void SwitchLanguage()
+    {
+        Translator.Language = Translator.English ? Language.Deutsch : Language.English;
+        Store.SetSetting("sprache", Translator.Setting);
+        Changed?.Invoke();
+    }
+
     public void Quit() => QuitRequested?.Invoke();
 
     public void ShowMenu()

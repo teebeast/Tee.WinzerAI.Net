@@ -98,6 +98,10 @@ public static class MainMenu
         layer.With(Kit.Box(1660, 980, 150, 48, Theme.C("#99140a0e"), 24, Theme.GlassLine, 1.5)
             .With(Kit.Text("Lizenzen", 0, 10, 150, 28, 19, Theme.Cream, align: Align.Center))
             .Tap(() => Go(app, Licenses)));
+        // Steht in der jeweils anderen Sprache da, damit sie auch findet, wer die gerade eingestellte nicht versteht
+        layer.With(Kit.Box(1494, 980, 150, 48, Theme.C("#99140a0e"), 24, Theme.GlassLine, 1.5)
+            .With(Kit.Text(AppHost.OtherLanguage, 0, 10, 150, 28, 19, Theme.Cream, align: Align.Center))
+            .Tap(app.SwitchLanguage));
     }
 }
 
@@ -346,7 +350,7 @@ internal static class MenuUi
         return track;
     }
 
-    public static double ChipWidth(string text, double size) => 34 + text.Length * size * 0.54;
+    public static double ChipWidth(string text, double size) => 34 + Translator.T(text).Length * size * 0.54;
 
     /// <summary>Kleines Schild; liefert die Breite über <paramref name="width"/> fürs Aneinanderreihen.</summary>
     public static SkiaControl Chip(string text, double x, double y, out double width, bool dark = false, double size = 20, Color? fill = null, Color? color = null)

@@ -18,7 +18,7 @@ public static class LexiconOverlay
     public static SkiaControl Build(GameSession session)
     {
         var nav = session.Nav;
-        var entries = Lexicon.Entries;
+        var entries = Entries;
         var pages = (int)Math.Ceiling(entries.Count / (double)PerPage);
         var page = nav.Page(PageKey, pages);
         var selected = IndexOf(nav.Selected(TermKey));
@@ -45,15 +45,17 @@ public static class LexiconOverlay
         // Linke Seite: Register und Begriffsliste
         book.With(Kit.Text("Lexikon", 70, 46, 500, 60, 46, Theme.Ink, bold: true, serif: true));
         book.With(Kit.Text("Kurz erklärt – ersetzt das Handbuch.", 70, 106, 560, 28, 20, Theme.InkSoft));
-        var letters = entries.Select(e => char.ToUpperInvariant(e.Term[0])).Distinct().ToList();
-        var current = char.ToUpperInvariant(entry.Term[0]);
+        var letters = entries.Select(Letter).Distinct().ToList();
+        var current = Letter(entry);
+        // Englisch hat mehr Anfangsbuchstaben; das Register bleibt trotzdem auf der linken Seite
+        var step = Math.Min(39, 663.0 / letters.Count);
         for (var i = 0; i < letters.Count; i++)
         {
             var letter = letters[i];
             var on = letter == current;
             var first = IndexOfLetter(letter);
-            book.With(Kit.Box(70 + i * 39, 150, 34, 42, on ? Theme.Wine : Theme.C("#59d9c7a3"), 9)
-                .With(Kit.Text(letter.ToString(), 0, 8, 34, 28, 20, on ? Theme.Paper : Theme.Ink, bold: true, serif: true, align: Align.Center))
+            book.With(Kit.Box(70 + i * step, 150, step - 5, 42, on ? Theme.Wine : Theme.C("#59d9c7a3"), 9)
+                .With(Kit.Text(letter.ToString(), 0, 8, step - 5, 28, 20, on ? Theme.Paper : Theme.Ink, bold: true, serif: true, align: Align.Center))
                 .Tap(() => Open(first)));
         }
         for (var i = 0; i < PerPage; i++)
@@ -71,7 +73,7 @@ public static class LexiconOverlay
 
         // Rechte Seite: der gewählte Begriff
         book.With(Kit.Text($"Begriff {selected + 1} von {entries.Count}", 810, 56, 500, 28, 19, Theme.InkSoft));
-        var longTitle = entry.Term.Length > 24;
+        var longTitle = Translator.T(entry.Term).Length > 24;
         book.With(Kit.Text(entry.Term, 810, longTitle ? 96 : 90, 610, 60, longTitle ? 37 : 46, Theme.Wine, bold: true, serif: true));
         const double top = 166;
         book.With(Kit.Box(810, top, 120, 4, Theme.GoldDark, 2));
@@ -79,11 +81,11 @@ public static class LexiconOverlay
 
         if (selected > 0)
         {
-            book.With(Kit.Button("‹  " + entries[selected - 1].Term, 810, 784, 322, 56, () => Open(selected - 1), ButtonKind.Ghost, fontSize: 18));
+            book.With(Kit.Button("‹  " + Translator.T(entries[selected - 1].Term), 810, 784, 322, 56, () => Open(selected - 1), ButtonKind.Ghost, fontSize: 18));
         }
         if (selected < entries.Count - 1)
         {
-            book.With(Kit.Button(entries[selected + 1].Term + "  ›", 1148, 784, 322, 56, () => Open(selected + 1), ButtonKind.Ghost, fontSize: 18, align: Align.End));
+            book.With(Kit.Button(Translator.T(entries[selected + 1].Term) + "  ›", 1148, 784, 322, 56, () => Open(selected + 1), ButtonKind.Ghost, fontSize: 18, align: Align.End));
         }
         book.With(Kit.Box(1430, 42, 48, 48, Theme.PaperLine, 12)
             .With(Kit.Text("✕", 0, 10, 48, 30, 21, Theme.Ink, bold: true, align: Align.Center))
@@ -92,20 +94,29 @@ public static class LexiconOverlay
         return Overlays.Backdrop(onTap: Close).With(book);
     }
 
+    static IReadOnlyList<LexiconEntry>? english;
+
+    /// <summary>Die Begriffe in der Reihenfolge der angezeigten Sprache</summary>
+    static IReadOnlyList<LexiconEntry> Entries => Translator.English
+        ? english ??= Lexicon.Entries.OrderBy(e => Translator.T(e.Term), StringComparer.OrdinalIgnoreCase).ToList()
+        : Lexicon.Entries;
+
+    static char Letter(LexiconEntry entry) => char.ToUpperInvariant(Translator.T(entry.Term)[0]);
+
     static int IndexOf(string? term)
     {
-        for (var i = 0; i < Lexicon.Entries.Count; i++)
+        for (var i = 0; i < Entries.Count; i++)
         {
-            if (Lexicon.Entries[i].Term == term) return i;
+            if (Entries[i].Term == term) return i;
         }
         return -1;
     }
 
     static int IndexOfLetter(char letter)
     {
-        for (var i = 0; i < Lexicon.Entries.Count; i++)
+        for (var i = 0; i < Entries.Count; i++)
         {
-            if (char.ToUpperInvariant(Lexicon.Entries[i].Term[0]) == letter) return i;
+            if (Letter(Entries[i]) == letter) return i;
         }
         return 0;
     }

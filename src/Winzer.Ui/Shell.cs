@@ -210,7 +210,7 @@ public static class Shell
         {
             var value = Anim.Tween(key, target, 0.9);
             var running = Math.Abs(value - target) >= 0.5;
-            label.Text = format(running ? Math.Round(value) : target);
+            label.Text = Translator.T(format(running ? Math.Round(value) : target));
             return running;
         });
 

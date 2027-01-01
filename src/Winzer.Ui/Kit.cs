@@ -1,6 +1,7 @@
 using DrawnUi.Draw;
 using DrawnUi.Views;
 using SkiaSharp;
+using Winzer.Presentation;
 
 namespace Winzer.Ui;
 
@@ -152,6 +153,7 @@ public static class Kit
     /// </summary>
     public static T Tip<T>(this T control, string text) where T : SkiaControl
     {
+        text = Translator.T(text);
         control.ReceivesHover = true;
         control.OnHovered((c, on) =>
         {
@@ -276,7 +278,20 @@ public static class Kit
     public static double TextWidth(string text, double size)
     {
         using var font = new SKFont(SansFace, (float)size);
-        return font.MeasureText(text);
+        return font.MeasureText(Translator.T(text));
+    }
+
+    /// <summary>Sammelt für Prüfläufe Texte, die nicht in ihr Feld passen und deshalb mit „…“ enden; null = nicht prüfen</summary>
+    public static SortedSet<string>? TooWide { get; set; }
+
+    static void CheckWidth(string text, double w, double size, bool bold, bool serif, int maxLines)
+    {
+        using var face = SKTypeface.FromFamilyName(serif ? Theme.Serif : Theme.Sans, bold ? SKFontStyle.Bold : SKFontStyle.Normal);
+        using var font = new SKFont(face, (float)size);
+        var width = font.MeasureText(text);
+        // Mehrzeiliger Text bricht an Wortgrenzen um und füllt die Zeilen nicht ganz
+        var room = maxLines == 1 ? w : w * maxLines * 0.93;
+        if (width > room + 1) TooWide!.Add($"{width / room:0.00}× · {w:0} breit, Schrift {size:0.#}, {maxLines} Zeile(n): {text}");
     }
 
     static bool NeedsRich(string text)
@@ -291,6 +306,9 @@ public static class Kit
     public static SkiaLabel Text(string text, double x, double y, double w, double h, double size, Color color,
         bool bold = false, bool serif = false, Align align = Align.Start, int maxLines = 1)
     {
+        // Hier kommt jeder Text der Oberfläche vorbei – die eine Stelle, an der übersetzt wird
+        text = Translator.T(text);
+        if (TooWide is not null) CheckWidth(text, w, size, bold, serif, maxLines);
         var label = NeedsRich(text) ? new SkiaRichLabel(text) : new SkiaLabel(text);
         label.FontSize = size * S;
         label.TextColor = color;
@@ -411,7 +429,7 @@ public static class Kit
         for (var i = 0; i < labels.Length; i++)
         {
             var index = i;
-            var width = 44 + labels[i].Length * 11.5;
+            var width = 44 + Translator.T(labels[i]).Length * 11.5;
             var on = i == active;
             var tab = on
                 ? Box(left, 4, width, 46, radius: 23, gradient: Vertical(Theme.Gold, Theme.GoldDark))

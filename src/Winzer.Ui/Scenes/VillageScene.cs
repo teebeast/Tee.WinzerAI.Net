@@ -386,7 +386,7 @@ public static class VillageScene
         {
             var label = Rivals.RelationLabel(value);
             var hex = VillagePaint.RelationHex(level!.Value);
-            var chipWidth = 60 + (label.Text.Length + Signed(value).Length) * 11.5;
+            var chipWidth = 60 + (Translator.T(label.Text).Length + Signed(value).Length) * 11.5;
             card.With(Kit.Box(132, 82, chipWidth, 34, Theme.C(hex), 17)
                 .With(Kit.Text($"{label.Text} ({Signed(value)})", 0, 5, chipWidth, 26, 18, Theme.Ink, bold: true, align: Align.Center)));
             if (rival.Level is { } skill)
@@ -579,7 +579,7 @@ public static class VillageScene
             var y = 66.0;
             foreach (var (label, text) in VillageNews.Portrait(session.State, rival))
             {
-                var tall = text.Length > 46;
+                var tall = Translator.T(text).Length > 46;
                 card.With(Kit.Text(label, 24, y, 130, 24, 16, Theme.InkSoft));
                 card.With(Kit.Text(text, 156, y, w - 180, tall ? 46 : 24, 16, Theme.Ink, bold: true, maxLines: tall ? 2 : 1));
                 y += tall ? 48 : 27;

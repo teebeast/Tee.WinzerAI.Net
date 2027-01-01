@@ -31,6 +31,7 @@ OutputBaseFilename=WinzerAI-{#AppVersion}-{#Arch}-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+ShowLanguageDialog=auto
 LicenseFile=..\LICENSE
 UninstallDisplayIcon={app}\WinzerAI.exe
 UninstallDisplayName=WinzerAI
@@ -44,6 +45,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 
 [Languages]
+; Die Sprache richtet sich nach Windows; weder Deutsch noch Englisch: Der Assistent fragt nach
+Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [Tasks]

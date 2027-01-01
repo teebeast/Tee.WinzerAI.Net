@@ -18,3 +18,5 @@ jobs:
         run: dotnet build Winzer.slnx -c Release
       - name: Tests (Regeln, Vergleichspartien gegen das Original)
         run: dotnet test Winzer.slnx -c Release --no-build
+      - name: Englische Übersetzung vollständig
+        run: dotnet run --project tools/Winzer.Texte -c Release --no-build -- .

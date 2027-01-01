@@ -1,0 +1,2419 @@
+# Deutsch<Tab>Englisch. Platzhalter {0}, {1}, … wie im Quelltext; {0:month|months} wählt Einzahl (bei 1) oder Mehrzahl.
+# Fehlende Vorlagen meldet: dotnet run --project tools/Winzer.Texte
+Konto im Minus – Kredit aufnehmen oder Wein verkaufen.	Account overdrawn – take out a loan or sell wine.
+Insolvenzgefahr: Das Minus ist größer als dein freier Kreditrahmen!	Risk of insolvency: your overdraft exceeds your remaining credit line!
+Insolvenzgefahr: Es ist kein Kreditrahmen mehr frei!	Risk of insolvency: you have no credit left!
+Entscheidung gefragt: {0} – bis {1}.	Decision needed: {0} – by {1}.
+Ende nächsten Monats	the end of next month
+Monatsende	the end of the month
+📦 {0} Auftrag/Aufträge können jetzt geliefert werden.	📦 {0} {0:order|orders} can be delivered now.
+⏰ {0} Auftrag/Aufträge laufen bald ab – es fehlen passende Flaschen. Sonst droht Vertragsstrafe.	⏰ {0} {0:order expires|orders expire} soon – you lack suitable bottles. Otherwise a penalty is due.
+📦 {0} Auftragsanfrage(n) liegen vor{1}.	📦 {0} order {0:request is|requests are} waiting{1}.
+ – eine davon kannst du sofort liefern	 – one of them you can deliver right away
+ – der passende Wein reift noch oder muss noch geprüft werden	 – the right wine is still maturing or awaiting inspection
+ – dafür hast du gerade nicht genug passenden Wein	 – you don't have enough suitable wine at the moment
+Exportanfrage aus {0} – nur diesen Monat gültig.	Export request from {0} – valid this month only.
+Nächsten Monat	Next month
+Im {0}	In {0}
+📣 {0} werden {1} Weinberg(e) in deinem Gebiet versteigert – Geld bereithalten.	📣 {0}, {1} {1:vineyard|vineyards} in your region will be auctioned – keep money ready.
+🔨 Live-Versteigerung läuft – jetzt mitbieten!	🔨 Live auction in progress – bid now!
+🥂 Federweißer-Zeit: Bis zu {0} hl frischen Most kannst du diesen Monat direkt verkaufen.	🥂 Federweißer season: you can sell up to {0} hl of fresh must directly this month.
+🌳 Ein guter Zeitpunkt für die Straußwirtschaft: vier Monate mehr Gäste ab Hof.	🌳 A good time for the seasonal tavern: four months of extra cellar-door guests.
+{0} Das {1}-Siegel kann jetzt beantragt werden ({2}).	{0} You can now apply for the {1} label ({2}).
+🥶 Spätfrostgefahr diesen Monat: {0} % – Frostkerzen für {1} bereitstellen?	🥶 Risk of late frost this month: {0}% – set up frost candles for {1}?
+🛡️ Die Ernte ist für dieses Jahr noch nicht versichert (Prämie {0}).	🛡️ This year's harvest is not insured yet (premium {0}).
+Pflanzzeit: Brachflächen können bestockt werden.	Planting season: fallow plots can be planted.
+Letzte Chance: {0} Parzelle(n) noch nicht gelesen – ungelesene Trauben verderben zum Jahresende.	Last chance: {0} {0:plot|plots} not harvested yet – unpicked grapes spoil at the end of the year.
+Lesezeit: bis zu {0} möglich. Jetzt lesen oder auf mehr Reife pokern?	Harvest time: up to {0} possible. Pick now or gamble on more ripeness?
+Eiswein möglich: Trauben bis zum Frost hängen lassen?	Ice wine possible: leave grapes hanging until the frost?
+{0} Wein(e) im Keller ausgebaut – abfüllen, Sekt machen oder als Fasswein verkaufen.	{0} {0:wine|wines} in the cellar finished – bottle, make Sekt or sell in bulk.
+{0} Posten warten auf die amtliche Prüfung.	{0} {0:lot is|lots are} awaiting official inspection.
+{0} am Monatsende – Weine anmelden?	{0} at the end of the month – enter wines?
+Ruhiger {0} – Zeit für Marketing oder Investitionen.	Quiet {0} – time for marketing or investments.
+Weingut Rebenhain	Weingut Rebenhain
+Genossenschaft Talblick	Genossenschaft Talblick
+Biohof Morgentau	Biohof Morgentau
+Weinhaus Gaukler	Weinhaus Gaukler
+Traditionswinzer	Traditional winemaker
+Riesling und Spätburgunder, späte Lese, Kellermeister und Prämierungen.	Riesling and Pinot Noir, late harvest, cellar master and awards.
+Masse statt Klasse: Müller-Thurgau und Dornfelder, viel Fasswein und Großhandel.	Quantity over quality: Müller-Thurgau and Dornfelder, lots of bulk wine and wholesale.
+Biopionier	Organic pioneer
+Bio-Weinbau mit Silvaner und Spätburgunder, alles in die Flasche, Hoffeste und Online-Shop.	Organic winegrowing with Silvaner and Pinot Noir, everything bottled, estate parties and online shop.
+Schlitzohr	Trickster
+Riskant: kauft auf Pump, bietet hoch, panscht gelegentlich und streut Gerüchte.	Risky: buys on credit, bids high, adulterates now and then and spreads rumours.
+Januar	January
+Februar	February
+März	March
+April	April
+Mai	May
+Juni	June
+Juli	July
+August	August
+September	September
+Oktober	October
+November	November
+Dezember	December
+Sonnenberg	Sonnenberg
+Kirchberg	Kirchberg
+Schlossberg	Schlossberg
+Herrenberg	Herrenberg
+Rosengarten	Rosengarten
+Mühlberg	Mühlberg
+Steinacker	Steinacker
+Goldtröpfchen	Goldtröpfchen
+Himmelreich	Himmelreich
+Fuchsloch	Fuchsloch
+Altenberg	Altenberg
+Kapellenberg	Kapellenberg
+Paradies	Paradies
+Hasensprung	Hasensprung
+Bienengarten	Bienengarten
+Felsenkopf	Felsenkopf
+Abtsberg	Abtsberg
+Klosterpfad	Klosterpfad
+einfache Lage	simple site
+gute Lage	good site
+sehr gute Lage	very good site
+Spitzenlage	top site
+📣 Weinbergversteigerung im {0}: {1} Lagen kommen unter den Hammer. Live bieten – wer am meisten zahlt, bekommt den Zuschlag.	📣 Vineyard auction in {0}: {1} {1:site comes|sites come} under the hammer. Bid live – the highest bidder wins.
+auswärtige Investoren	outside investors
+Auswärtige Investoren	Outside investors
+Dieser Weinberg wird nicht (mehr) versteigert.	This vineyard is not (or no longer) up for auction.
+Menschen bieten live bei der Versteigerung mit.	Humans bid live at the auction.
+Der Weinberg liegt nicht in deinem Anbaugebiet.	The vineyard is not in your region.
+Auf den eigenen Weinberg bietet man nicht.	You don't bid on your own vineyard.
+Ungültiger Betrag.	Invalid amount.
+Der Ausrufpreis liegt bei {0}.	The starting price is {0}.
+Das Gebot ist nicht finanzierbar.	You can't finance that bid.
+Bei diesem Weinberg kann gerade niemand bieten.	Nobody can bid on this vineyard right now.
+Das Gebot muss mindestens {0} betragen.	The bid must be at least {0}.
+Das Gebot ist nicht finanzierbar (höchstens {0}).	You can't finance that bid (at most {0}).
+Bei diesem Weinberg kann gerade niemand aussteigen.	Nobody can drop out of this vineyard right now.
+{0} ({1} ha {2}, {3})	{0} ({1} ha {2}, {3})
+Brache	fallow
+🔨 {0}: kein Gebot – der Weinberg bleibt unverkauft.	🔨 {0}: no bid – the vineyard remains unsold.
+Für {0} fand sich kein Bieter – die Parzelle bleibt bei dir.	No bidder was found for {0} – the plot stays with you.
+🔨 Zuschlag: {0} geht für {1} ({2} % des Schätzwerts) an {3}.	🔨 Sold: {0} goes for {1} ({2}% of the estimate) to {3}.
+{0} versteigert: +{1} ({2} % des Schätzwerts).	{0} auctioned: +{1} ({2}% of the estimate).
+Für den Kauf wurden {0} Kredit aufgenommen.	A loan of {0} was taken out for the purchase.
+Du trägst bereits das strengste Siegel.	You already hold the strictest label.
+Ein Bio-Siegel gibt es nur mit Bio-Pflanzenschutz.	An organic label requires organic crop protection.
+Umstellung	of conversion
+Noch {0} Monat{1} {2}, bevor {3} beantragt werden kann.	{0} more {0:month|months} {2} before you can apply for {3}.
+Nicht genug Geld für die Zertifizierung ({0}).	Not enough money for certification ({0}).
+{0} {1} ist jetzt {2}-zertifiziert (+{3} % auf die Flaschenpreise).	{0} {1} is now {2} certified (+{3}% on bottle prices).
+{0} verliert das {1}-Siegel: {2}.	{0} loses the {1} label: {2}.
+Jahresgebühr für Kontrolle und Verband ({0}): −{1}.	Annual fee for inspection and association ({0}): −{1}.
+Unbekannte Charge.	Unknown batch.
+Der Wein ist noch nicht ausgebaut.	The wine is not finished yet.
+Ungültige Menge.	Invalid quantity.
+Nicht genug Geld für Flaschen (benötigt {0}).	Not enough money for bottles ({0} needed).
+{0} Flaschen {1} abgefüllt: −{2}.	{0} bottles of {1} filled: −{2}.
+Für Sekt braucht es einen Kellermeister, der die Flaschengärung beherrscht.	Sekt requires a cellar master skilled in bottle fermentation.
+Nicht genug Geld für die Sektherstellung (benötigt {0}).	Not enough money for Sekt production ({0} needed).
+{0} Flaschen Sekt aus {1} angesetzt – fertig in {2} Monaten (−{3}).	{0} bottles of Sekt started from {1} – ready in {2} months (−{3}).
+Nicht genug Geld (benötigt {0}).	Not enough money ({0} needed).
+{0} hl Barriquefässer gekauft.	{0} hl of barriques bought.
+Der Wein liegt bereits im Barrique.	The wine is already in barriques.
+Rosé lebt von Frische – ins Barrique gehört er nicht.	Rosé thrives on freshness – it doesn't belong in a barrique.
+Für den Barrique-Ausbau braucht es einen Kellermeister mit Erfahrung im Eichenfass.	Barrique ageing requires a cellar master experienced with oak.
+Edelsüße Weine gehören nicht ins Barrique.	Nobly sweet wines don't belong in barriques.
+Im Barrique ist nur Platz für {0} hl.	The barriques only have room for {0} hl.
+{0} reift jetzt {1} Monate im Barrique (+{2} Güte).	{0} now ages {1} months in barriques (+{2} quality).
+{0} ist ausgebaut.	{0} is finished.
+{0} hat ausgereift und kann geprüft werden.	{0} has matured and can be inspected.
+Sekt	Sekt
+für Sekt: 10 Punkte ab Güte 80	for Sekt: 10 points from quality 80
+Barrique	Barrique
+kennt den Ausbau im Eichenfass – Voraussetzung für Barriqueweine	knows oak ageing – required for barrique wines
+Rotwein	Red wine
++3 Güte bei roten Sorten	+3 quality for red varieties
+Weißwein	White wine
++3 Güte bei weißen Sorten	+3 quality for white varieties
+Edelsüß	Nobly sweet
++4 Güte ab Auslese-Mostgewicht (95 °Oe)	+4 quality from Auslese must weight (95 °Oe)
+Sparsam	Thrifty
+25 % weniger Kosten fürs Abfüllen und die Sektherstellung	25% lower costs for bottling and Sekt production
+Karl Brenner	Karl Brenner
+Marie Lehmann	Marie Lehmann
+Jonas Weidinger	Jonas Weidinger
+Lena Hofmann	Lena Hofmann
+Paul Kessler	Paul Kessler
+Sophie Rieger	Sophie Rieger
+Anton Bauer	Anton Bauer
+Clara Winkler	Clara Winkler
+Felix Gruber	Felix Gruber
+Hannah Scholz	Hannah Scholz
+Matthias Engel	Matthias Engel
+Julia Kranz	Julia Kranz
+Tobias Hahn	Tobias Hahn
+Eva Lindner	Eva Lindner
+Ralf Schreiber	Ralf Schreiber
+Nora Feldmann	Nora Feldmann
+Georg Maurer	Georg Maurer
+Ines Kaufmann	Ines Kaufmann
+Diese Bewerbung liegt nicht vor.	This application doesn't exist.
+{0} arbeitet bereits bei dir.	{0} already works for you.
+Nicht genug Geld für das erste Gehalt ({0}).	Not enough money for the first salary ({0}).
+{0} ist dein neuer Kellermeister ({1}/Monat){2}.	{0} is your new cellar master ({1}/month){2}.
+ und löst {0} ab	 and replaces {0}
+Kellermeister {0} ist entlassen.	Cellar master {0} has been dismissed.
++{0} Güte{1}	+{0} quality{1}
+{0}, Jahr {1}	{0}, year {1}
+unter 5 hl keine Prüfung	under 5 hl no inspection
+Prüfpunkte schon geholt	inspection points already earned
+Prüfung +{0} Punkte	inspection +{0} points
+fertig {0} · {1} · ab Hof etwa {2} je Flasche	ready {0} · {1} · cellar door about {2} per bottle
+fertig {0} · +{1} Güte	ready {0} · +{1} quality
+Klassisches Duell	Classic duel
+Ganz normaler Start gegen zwei Computer-Winzer. Wer holt in zehn Jahren die meisten Punkte?	A perfectly normal start against two computer winemakers. Who scores the most points in ten years?
+Schuldenberg	Mountain of debt
+Der Hof ist mit 60.000 € Kredit belastet, auf dem Konto liegen nur 30.000 €. Erst konsolidieren, dann glänzen.	The estate carries a €60,000 loan with only €30,000 in the account. Consolidate first, then shine.
+Das große Erbe	The great inheritance
+Alle zehn Hektar tragen alte Reben – aber das Erbe hat die Kasse geleert: nur 40.000 € Startkapital.	All ten hectares carry old vines – but the inheritance emptied the till: only €40,000 starting capital.
+Neuanfang auf der Brache	Fresh start on fallow land
+Kein einziger Rebstock, dafür 160.000 € Kapital. Was pflanzt du – und wie überbrückst du die Jahre ohne Ernte?	Not a single vine, but €160,000 in capital. What will you plant – and how will you bridge the years without a harvest?
+Fünf-Jahres-Sprint	Five-year sprint
+Nur fünf Jahre Zeit gegen drei Gegner. Jede Lese zählt.	Only five years against three opponents. Every harvest counts.
+Bekannter Name	Well-known name
+Dein Weingut ist schon bekannt (Bekanntheit 35), aber der Keller fasst nur 150 hl.	Your estate is already known (renown 35), but the cellar holds only 150 hl.
+Wie in alten Zeiten	Like in the old days
+Ohne Klimawandel: kühlere Jahrgänge, später reif – aber gute Chancen auf Eiswein.	No climate change: cooler vintages, later ripening – but good chances of ice wine.
+Marathon	Marathon
+Fünfzehn Jahre gegen drei Gegner. Hier gewinnt, wer langfristig investiert.	Fifteen years against three opponents. Long-term investment wins here.
+Du	You
+Grünblatt	Grünblatt
+Das gesetzliche Mindestmaß: kein chemisch-synthetischer Pflanzenschutz, regelmäßige Kontrollen.	The legal minimum: no synthetic crop protection, regular inspections.
+Terravita	Terravita
+Anbauverband mit strengeren Regeln als das Grünblatt-Siegel – bei Kunden bekannter und geschätzt.	Growers' association with stricter rules than the Grünblatt label – better known and valued by customers.
+Lunaris	Lunaris
+Biodynamisch: Präparate, Mondkalender, viel Handarbeit. Etwas weniger Ertrag, dafür charaktervolle Weine.	Biodynamic: preparations, lunar calendar, lots of manual work. Slightly lower yield, but wines full of character.
+Leicht	Easy
+100.000 € Startkapital, 5 % höhere Erlöse, 5 % weniger Kosten	€100,000 starting capital, 5% higher revenue, 5% lower costs
+Normal	Normal
+80.000 € Startkapital, 5 % niedrigere Erlöse	€80,000 starting capital, 5% lower revenue
+Schwierig	Hard
+70.000 € Startkapital, 10 % niedrigere Erlöse, 5 % höhere Kosten	€70,000 starting capital, 10% lower revenue, 5% higher costs
+Social Media	Social media
+Weinprobe/Hoffest	Tasting/estate party
+Weinmesse	Wine fair
+Regionale Weinprämierung	Regional wine awards
+Große Rebenkrone	Große Rebenkrone
+Gold	Gold
+Silber	Silver
+Bronze	Bronze
+Kein Pflanzenschutz	No crop protection
+Konventionell	Conventional
+Bio	Organic
+Strecken mit Wasser	Stretching with water
+Unerlaubte Aufzuckerung	Illegal sugaring
+„Frostschutz-Süße“	“Antifreeze sweetness”
+Gerüchte streuen	Spread rumours
+Weinberg beschädigen	Damage vineyard
+Müller-Thurgau	Müller-Thurgau
+Silvaner	Silvaner
+Riesling	Riesling
+Weißburgunder	Pinot Blanc
+Grauburgunder	Pinot Gris
+Spätburgunder	Pinot Noir
+Dornfelder	Dornfelder
+Trollinger	Trollinger
+Lemberger	Lemberger
+Regent (PIWI)	Regent (PIWI)
+Solaris (PIWI)	Solaris (PIWI)
+Deutscher Wein	German wine
+Qualitätswein	Qualitätswein
+Kabinett	Kabinett
+Spätlese	Spätlese
+Auslese	Auslese
+Beerenauslese	Beerenauslese
+Trockenbeerenauslese	Trockenbeerenauslese
+Eiswein	Ice wine
+Ahr	Ahr
+Baden	Baden
+Franken	Franken
+Hessische Bergstraße	Hessische Bergstraße
+Mittelrhein	Mittelrhein
+Mosel	Mosel
+Nahe	Nahe
+Pfalz	Pfalz
+Rheingau	Rheingau
+Rheinhessen	Rheinhessen
+Sachsen	Sachsen
+Württemberg	Württemberg
+Es passiert nichts.	Nothing happens.
+Ablehnen	Decline
+{0}, davon {1} per Kredit	{0}, of which {1} on credit
+🎪 Stand auf dem Stadtweinfest	🎪 Stand at the town wine festival
+Das große Weinfest in der Kreisstadt sucht noch Winzer. Die Standmiete beträgt {0}.	The big wine festival in the county town is still looking for winemakers. The stand costs {0}.
+Stand mieten	Rent a stand
++3 Bekanntheit, nächsten Monat 40 % mehr Nachfrage	+3 renown, 40% more demand next month
+Du verzichtest auf einen Stand beim Stadtweinfest.	You pass on a stand at the town wine festival.
+Nach dem Stadtweinfest	After the town wine festival
+Dein Stand auf dem Stadtweinfest ist gut besucht ({0}, {1}).	Your stand at the town wine festival is well attended ({0}, {1}).
+⚽ Spende fürs Vereinsfest	⚽ Donation for the club party
+Der Sportverein im Ort bittet um 60 Flaschen Wein für sein Sommerfest – als Spende.	The local sports club asks for 60 bottles of wine for its summer party – as a donation.
+Spenden	Donate
+60 Flaschen weniger, +1,5 Bekanntheit	60 bottles fewer, +1.5 renown
+Im Ort wird getuschelt: −0,5 Bekanntheit	People in the village gossip: −0.5 renown
+Keine Spende für den Sportverein ({0}).	No donation for the sports club ({0}).
+Der Sportverein bedankt sich für 60 Flaschen ({0}).	The sports club thanks you for 60 bottles ({0}).
+📱 Bezahlte Werbung	📱 Paid advertising
+Eine Wein-Influencerin bietet dir einen gesponserten Beitrag für {0} an.	A wine influencer offers you a sponsored post for {0}.
+Buchen	Book
+Meist: +3 Bekanntheit und 2 Monate 25 % mehr Nachfrage – manchmal verpufft es	Usually: +3 renown and 25% more demand for 2 months – sometimes it fizzles out
+Du lehnst die bezahlte Werbung ab.	You decline the paid advertising.
+Gesponserter Beitrag	Sponsored post
+Der gesponserte Beitrag kommt gut an ({0}, {1}).	The sponsored post goes down well ({0}, {1}).
+Der gesponserte Beitrag verpufft – kaum jemand reagiert ({0}).	The sponsored post fizzles out – hardly anyone reacts ({0}).
+🛒 Großauftrag vom Discounter	🛒 Bulk order from a discounter
+Eine Discounter-Kette will {0} Flaschen auf einen Schlag – zum halben Ab-Hof-Preis.	A discount chain wants {0} bottles in one go – at half the cellar-door price.
+Verkaufen	Sell
+rund +{0} sofort, aber −3 Bekanntheit (Ramsch-Image)	about +{0} at once, but −3 renown (bargain-bin image)
+Du lehnst den Großauftrag des Discounters ab.	You decline the discounter's bulk order.
+{0} Flaschen gehen an den Discounter: +{1} ({2}).	{0} bottles go to the discounter: +{1} ({2}).
+📰 Reportage im Weinmagazin	📰 Feature in the wine magazine
+Ein Journalist eines großen Weinmagazins möchte über dein Gut schreiben. Bewirtung und Zeitaufwand kosten rund {0}.	A journalist from a major wine magazine wants to write about your estate. Hospitality and time cost about {0}.
+Einladen	Invite
+Meist ein begeisterter Artikel (+6 Bekanntheit, mehr Nachfrage) – manchmal ein Verriss (−3)	Usually a glowing article (+6 renown, more demand) – sometimes a scathing one (−3)
+Absagen	Cancel
+Du sagst dem Journalisten ab.	You turn the journalist down.
+Reportage im Weinmagazin	Feature in the wine magazine
+Die Reportage ist eine Hymne auf dein Gut ({0}, {1}).	The feature is a hymn to your estate ({0}, {1}).
+Der Journalist verreißt deinen Wein ({0}, {1}).	The journalist pans your wine ({0}, {1}).
+✊ Erntehelfer wollen mehr Lohn	✊ Harvest workers want higher pay
+Kurz vor der Lese fordern die Erntehelfer einen Zuschlag von {0}.	Just before the harvest, the workers demand a bonus of {0}.
+Zahlen	Pay
+Die Lese läuft wie geplant.	The harvest goes as planned.
+Einige reisen ab – rund 15 % weniger Ertrag auf allen tragenden Lagen	Some leave – about 15% less yield on all bearing plots
+Du zahlst den Erntehelfern einen Zuschlag ({0}).	You pay the harvest workers a bonus ({0}).
+Ein Teil der Erntehelfer reist ab – rund 15 % der Trauben bleiben hängen.	Some of the harvest workers leave – about 15% of the grapes stay on the vine.
+🛢️ Gebrauchte Tanks günstig	🛢️ Cheap used tanks
+Ein Weingut gibt auf und verkauft {0} hl Edelstahltanks für {1} – halb so viel wie neu.	An estate is closing down and sells {0} hl of stainless steel tanks for {1} – half the price of new ones.
+Kaufen	Buy
++{0} hl Tankkapazität	+{0} hl tank capacity
+Du lässt die gebrauchten Tanks stehen.	You leave the used tanks where they are.
+Schnäppchen: {0} hl gebrauchte Tanks gekauft ({1}).	Bargain: {0} hl of used tanks bought ({1}).
+🤝 Gemeinsamer Messestand mit {0}	🤝 Joint fair stand with {0}
+{0} schlägt vor, auf der Regionalmesse gemeinsam auszustellen. Dein Anteil: {1}.	{0} suggests exhibiting together at the regional fair. Your share: {1}.
+Mitmachen	Join in
+Beide +5 Bekanntheit, das Verhältnis zum Nachbarn wird besser	Both +5 renown, relations with your neighbour improve
+Der Nachbar ist ein wenig verstimmt	Your neighbour is a little miffed
+Du lehnst den gemeinsamen Messestand mit {0} ab.	You decline the joint fair stand with {0}.
+Der gemeinsame Messestand mit {0} ist ein Erfolg ({1}, {2}).	The joint fair stand with {0} is a success ({1}, {2}).
+🍷 {0} braucht Wein	🍷 {0} needs wine
+{0} hat zu wenig Wein für seine Kunden und möchte dir {1} hl {2} abkaufen – für {3}, 30 % über dem Fassweinpreis.	{0} doesn't have enough wine for its customers and would like to buy {1} hl of {2} from you – for {3}, 30% above the bulk price.
++{0}, das Verhältnis zum Nachbarn wird besser	+{0}, relations with your neighbour improve
+Der Wein bleibt in deinem Tank	The wine stays in your tank
+Du behältst deinen Wein – {0} sucht anderswo.	You keep your wine – {0} looks elsewhere.
+{0} hl {1} an {2} verkauft: +{3}.	{0} hl of {1} sold to {2}: +{3}.
+🧺 Erntehilfe von {0}	🧺 Harvest help from {0}
+{0} ist mit der Lese fertig und bietet dir seine erfahrenen Erntehelfer an – unentgeltlich, unter Nachbarn.	{0} has finished harvesting and offers you its experienced workers – free of charge, as a good neighbour.
+Gern annehmen	Gladly accept
+Sorgfältige Handlese: +3 Güte für diesen Jahrgang	Careful hand-picking: +3 quality for this vintage
+Danke, nein	No, thank you
+Es passiert nichts	Nothing happens
+Du dankst {0} für das Angebot.	You thank {0} for the offer.
+Erntehilfe von {0}	Harvest help from {0}
+Die Erntehelfer von {0} lesen sorgfältig mit (+3 Güte für den Jahrgang).	The workers from {0} help pick with care (+3 quality for the vintage).
+🤝 Der Nachbar will verkaufen	🤝 Your neighbour wants to sell
+Dein Nachbar setzt sich zur Ruhe und bietet dir privat seine Lage an: {0} ha, {1}, {2}. Schätzwert {3}.	Your neighbour is retiring and offers you a site privately: {0} ha, {1}, {2}. Estimate {3}.
+{0}, {1} Jahre alt	{0}, {1} years old
+Für {0} – ohne Versteigerung, Fehlbetrag per Kredit	For {0} – no auction, shortfall on credit
+Er verkauft an jemand anderen.	The neighbour sells to someone else.
+Du lehnst das Angebot deines Nachbarn ab.	You decline your neighbour's offer.
+Nachbarlage	Neighbour site
+Nachbarlage {0}	Neighbour's site {0}
+Handschlag: Die Lage des Nachbarn ({0} ha) gehört jetzt dir ({1}).	Handshake: your neighbour's site ({0} ha) is now yours ({1}).
+🧑‍🔬 Dein Kellermeister wird abgeworben	🧑‍🔬 Your cellar master is being poached
+Ein Großweingut will {0} abwerben. Mit einer Prämie von {1} würde {2} bleiben.	A large winery wants to poach {0}. A bonus of {1} would make {2} stay.
+Prämie zahlen	Pay the bonus
+Bleibt – mit allen Fähigkeiten und der Erfahrung.	Stays – with all skills and experience.
+Ziehen lassen	Let go
+Geht: kein Gehalt mehr, aber auch kein Güte-Zuschlag und keine Spezialweine mehr	Leaves: no more salary, but also no quality bonus and no special wines
+Dein Kellermeister	Your cellar master
+{0} bleibt (Prämie {1}).	{0} stays (bonus {1}).
+{0} wechselt zur Konkurrenz.	{0} moves to the competition.
+👨‍🍳 Auftritt in einer Kochsendung	👨‍🍳 Appearance on a cooking show
+Ein bekannter Fernsehkoch will deinen Wein in seiner Sendung vorstellen – wenn du 600 Flaschen zu 40 % des Preises lieferst.	A well-known TV chef wants to feature your wine – if you supply 600 bottles at 40% of the price.
+Liefern	Supply
+600 Fl. für rund {0}, +8 Bekanntheit, drei Monate 40 % mehr Nachfrage	600 btl. for about {0}, +8 renown, three months of 40% more demand
+Du lehnst den Auftritt in der Kochsendung ab.	You decline the cooking show appearance.
+Auftritt in der Kochsendung	Appearance on the cooking show
+Dein Wein glänzt in der Kochsendung (+{0}, {1}).	Your wine shines on the cooking show (+{0}, {1}).
+🌐 Einladung zur internationalen Weinmesse	🌐 Invitation to the international wine fair
+Du kannst auf dem Gemeinschaftsstand deines Gebiets ausstellen. Standanteil und Reise kosten {0}.	You can exhibit at your region's shared stand. Your share and travel cost {0}.
+Teilnehmen	Take part
++6 Bekanntheit, ein Jahr lang 5 % höhere Preise	+6 renown, 5% higher prices for a year
+Du verzichtest auf die internationale Weinmesse.	You pass on the international wine fair.
+Kontakte von der Weinmesse	Contacts from the wine fair
+Auf der Weinmesse knüpfst du wertvolle Kontakte ({0}, {1}).	You make valuable contacts at the wine fair ({0}, {1}).
+Nachtwache im Weinberg	Night watch in the vineyard
+Eine Nachtwache bewacht ab sofort {0} Monate lang dein Gut ({1}).	A night watch now guards your estate for {0} months ({1}).
+Du nimmst die Sabotage hin und blickst nach vorn.	You accept the sabotage and look ahead.
+Du verzichtest großmütig auf eine Klage gegen {0} ({1}).	You magnanimously refrain from suing {0} ({1}).
+Die Klage gegen {0} wird abgewiesen ({1} Anwaltskosten).	The suit against {0} is dismissed ({1} legal fees).
+{0} hat dich wegen der Sabotage verklagt: {1} Entschädigung.	{0} sued you over the sabotage: {1} in damages.
+Das Gericht gibt dir recht: {0} zahlt {1} Entschädigung ({2} Anwaltskosten).	The court finds in your favour: {0} pays {1} in damages ({2} legal fees).
+Die Detektei findet keine verwertbare Spur ({0}).	The detective agency finds no usable lead ({0}).
+Eine Detektei überführt {0} der Sabotage gegen {1}: {2} Strafe und {3} Schadensersatz.	A detective agency proves {0} sabotaged {1}: {2} fine and {3} in damages.
+Die Detektei hat {0} überführt – du erhältst {1} Schadensersatz ({2}).	The detective agency exposed {0} – you receive {1} in damages ({2}).
+Üble Gerüchte über dein Weingut	Nasty rumours about your estate
+Beschädigte Rebstöcke	Damaged vines
+Auf Entschädigung klagen	Sue for damages
+{0} % Aussicht auf {1} von {2}	{0}% chance of {1} from {2}
+Nachtwache anheuern	Hire a night watch
+{0} Monate Schutz: Saboteure werden fast sicher erwischt	{0} months of protection: saboteurs are almost certain to be caught
+Großmütig verzeihen	Forgive magnanimously
++2 Bekanntheit	+2 renown
+Detektei beauftragen	Hire a detective agency
+{0} % Aussicht, den Täter zu überführen: Strafe für ihn, {1} Schadensersatz für dich	{0}% chance of exposing the culprit: a fine for them, {1} in damages for you
+Hinnehmen	Let it go
+🕵️ Sabotage!	🕵️ Sabotage!
+{0} wollte dir schaden ({1}), wurde aber erwischt und muss Strafe zahlen. Willst du nachlegen?	{0} tried to harm you ({1}) but was caught and must pay a fine. Do you want to follow up?
+Gerüchte	Rumours
+Rebstöcke beschädigen	Damage vines
+{0} – jemand will dir schaden. Wer, ist unklar. Wie reagierst du?	{0} – someone wants to harm you. Who it is remains unclear. How do you respond?
+Entscheidung gefragt: Reaktion auf die Sabotage.	Decision needed: response to the sabotage.
+Entscheidung gefragt: {0}.	Decision needed: {0}.
+Es steht keine Entscheidung an.	There is no decision pending.
+Ungültige Wahl.	Invalid choice.
+Nicht finanzierbar (benötigt {0}).	Can't be financed ({0} needed).
+Keine Antwort auf „{0}“ – es gilt: {1}.	No answer to “{0}” – default applies: {1}.
+🛡️ Die Ernteversicherung zahlt {0} für den Schaden durch {1}.	🛡️ The harvest insurance pays {0} for the damage from {1}.
+Spätfrost droht nur im April und Mai.	Late frost only threatens in April and May.
+Die Frostkerzen stehen bereits.	The frost candles are already in place.
+Es gibt keine tragenden Reben zu schützen.	There are no bearing vines to protect.
+Frostkerzen für alle tragenden Lagen stehen bereit ({0}).	Frost candles for all bearing plots are ready ({0}).
+Versicherungen werden nur von Januar bis April abgeschlossen.	Insurance is only available from January to April.
+Die Ernte ist in diesem Jahr bereits versichert.	The harvest is already insured this year.
+Es gibt noch keine tragenden Reben zu versichern.	There are no bearing vines to insure yet.
+Nicht genug Geld (Prämie {0}).	Not enough money (premium {0}).
+Ernteversicherung für Jahr {0} abgeschlossen ({1}).	Harvest insurance for year {0} taken out ({1}).
+Hagelnetz	Hail net
+Tröpfchenbewässerung	Drip irrigation
+Unbekannte Parzelle.	Unknown plot.
+{0} ist bereits installiert.	{0} is already installed.
+{0}: {1} installiert ({2}).	{0}: {1} installed ({2}).
+Bekanntheit {0}{1}	renown {0}{1}
+Eine Wandergruppe kehrt spontan zur Weinprobe ein: {0}.	A group of hikers drops in for a tasting: {0}.
+Die Weinpumpe streikt – Reparatur {0}.	The wine pump is on strike – repair {0}.
+Das Lokalblatt bringt ein kleines Porträt über dein Weingut ({0}).	The local paper runs a small portrait of your estate ({0}).
+Eine verärgerte Online-Bewertung macht die Runde ({0}).	An angry online review makes the rounds ({0}).
+Ein Starenschwarm fällt über die reifen Trauben her – ein paar Prozent der Ernte sind weg.	A flock of starlings descends on the ripe grapes – a few percent of the harvest is gone.
+Wildschweine haben in der Lage {0} gewütet – rund 6 % weniger Trauben.	Wild boar ran riot in {0} – about 6% fewer grapes.
+Ein Stammkunde bestellt {0} Flaschen für eine Hochzeit: +{1}.	A regular orders {0} bottles for a wedding: +{1}.
+Das Finanzamt erstattet zu viel gezahlte Steuern: {0}.	The tax office refunds overpaid taxes: {0}.
+Der Schmalspurtraktor braucht neue Reifen: {0}.	The narrow-track tractor needs new tyres: {0}.
+Ein Sommelier empfiehlt deinen Wein im Restaurant der Kreisstadt ({0}).	A sommelier recommends your wine at the restaurant in the county town ({0}).
+Weinfest im Ort	Village wine festival
+Weinfest im Ort: Nächsten Monat kommen 20 % mehr Kunden in den Hofladen.	Village wine festival: 20% more customers will visit the cellar door next month.
+Rehe knabbern an der Junganlage – ein Wildschutzzaun muss her: {0}.	Deer nibble at the young vines – a fence is needed: {0}.
+Starkregen spült Erde aus den Rebzeilen – Aufräumarbeiten: {0}.	Heavy rain washes soil out of the rows – clean-up: {0}.
+Eine Praktikantin packt kräftig mit an – gesparte Aushilfslöhne: {0}.	An intern lends a strong hand – wages saved: {0}.
+Korkfehler: {0} Flaschen {1} müssen weggekippt werden.	Cork taint: {0} bottles of {1} have to be poured away.
+Empfehlung im Weinführer	Recommendation in the wine guide
+Ein Weinführer nennt dein Gut einen Geheimtipp ({0}, drei Monate 20 % mehr Nachfrage).	A wine guide calls your estate a hidden gem ({0}, 20% more demand for three months).
+Teures Verpackungsmaterial	Expensive packaging
+Glasflaschen und Kartons werden knapp: Drei Monate lang 8 % höhere Betriebskosten.	Glass bottles and boxes are scarce: 8% higher operating costs for three months.
+Die Erntehelfer bleiben aus – teure Ersatzkräfte müssen her: {0}.	The harvest workers don't show up – expensive replacements are needed: {0}.
+Eine Restaurantkette nimmt {0} Flaschen auf einen Schlag ab: +{1}.	A restaurant chain buys {0} bottles in one go: +{1}.
+Wasserrohrbruch im Keller: {0} hl {1} sind verdorben.	Burst pipe in the cellar: {0} hl of {1} spoiled.
+Ein Förderprogramm für Steillagen und Kulturlandschaft zahlt aus: {0}.	A subsidy programme for steep slopes and cultural landscape pays out: {0}.
+Ein Unternehmen bucht dein Weingut für seine Sommerfeier mit Weinprobe: {0}.	A company books your estate for its summer party with a tasting: {0}.
+Das Regionalfernsehen dreht einen Beitrag auf deinem Hof ({0}).	Regional TV films a report at your estate ({0}).
+Einbruch im Flaschenlager: {0} Flaschen der besten Weine sind gestohlen.	Break-in at the bottle store: {0} bottles of your best wines stolen.
+Höhere Energiepreise	Higher energy prices
+Der Stromversorger erhöht die Preise: Ein halbes Jahr lang 5 % höhere Betriebskosten.	The power company raises its prices: 5% higher operating costs for half a year.
+Video einer Influencerin	Influencer video
+Eine Influencerin filmt beim Weinwandern auf deinem Hof – zwei Monate lang 30 % mehr Nachfrage.	An influencer films a vineyard hike at your estate – 30% more demand for two months.
+Rebschnitt vom Profi	Professional pruning
+Ein erfahrener Rebschnitt-Profi hilft im Weinberg – der Jahrgang wird besser (+3 Güte).	An experienced pruning expert helps in the vineyard – the vintage improves (+3 quality).
+Sturmböen	gales
+Ein Gewitter mit Sturmböen reißt in der Lage {0} Triebe ab – 15 % weniger Ertrag.	A thunderstorm with gales tears off shoots in {0} – 15% less yield.
+Ein Großkunde ist pleite und zahlt seine Rechnung nicht: {0}.	A major customer is bankrupt and doesn't pay the bill: {0}.
+Ein Orkan deckt das Dach der Kelterhalle ab: {0}.	A hurricane rips the roof off the press house: {0}.
+Erbstück	Heirloom
+Erbstück {0}	Heirloom {0}
+Eine Großtante vererbt dir einen Weinberg: {0} ha {1}.	A great-aunt leaves you a vineyard: {0} ha of {1}.
+Der Weinbauverband kürt dich zum Winzer des Jahres im Gebiet: +15 Punkte, {0}.	The growers' association names you the region's winemaker of the year: +15 points, {0}.
+Reblaus-Befall in der Lage {0}! Bekämpfung {1}, 30 % weniger Ertrag in diesem Jahr.	Phylloxera in {0}! Control costs {1}, 30% less yield this year.
+Listung bei einer Handelskette	Listing with a retail chain
+Eine Feinkostkette listet deine Weine: Ein halbes Jahr lang 50 % mehr Absatz ab Hof und online.	A delicatessen chain lists your wines: 50% more cellar-door and online sales for half a year.
+Ein Schwelbrand im Flaschenlager: {0} Flaschen sind hinüber.	A smouldering fire in the bottle store: {0} bottles are ruined.
+Ein Nachbar verklagt dich wegen eines Grenzsteins – Anwalt und Vergleich: {0}.	A neighbour sues you over a boundary stone – lawyer and settlement: {0}.
+Ein Filmteam dreht eine Fernsehserie auf deinem Hof und zahlt Drehgebühr: {0}.	A film crew shoots a TV series at your estate and pays a location fee: {0}.
+Ein Mäzen aus der Stadt schenkt dir neue Barriquefässer: +20 hl Barrique-Kapazität.	A patron from the city gives you new barriques: +20 hl barrique capacity.
+Preiskampf der Discounter	Discounter price war
+Discounter verramschen Wein aus deinem Gebiet: Vier Monate lang 8 % niedrigere Preise.	Discounters dump wine from your region: 8% lower prices for four months.
+Ein Tankventil bricht über Nacht: {0} hl {1} laufen in den Gully.	A tank valve breaks overnight: {0} hl of {1} run down the drain.
+das Jahrhundertunwetter	the storm of the century
+Jahrhundertunwetter! Hagel und Sturzfluten vernichten 70 % der Trauben, Schäden an Mauern und Wegen: {0}.	Storm of the century! Hail and flash floods destroy 70% of the grapes, damage to walls and paths: {0}.
+Großbrand im Weinkeller! {0} hl Wein und {1} Flaschen verloren, Sanierung {2}.	Major fire in the wine cellar! {0} hl of wine and {1} bottles lost, restoration {2}.
+100 Punkte vom Weinpapst	100 points from the wine pope
+Sensation: Ein weltberühmter Weinkritiker vergibt 100 Punkte! +40 Punkte, {0}, ein halbes Jahr doppelte Nachfrage.	Sensation: a world-famous critic awards 100 points! +40 points, {0}, double demand for half a year.
+Ein ausgewanderter Onkel hinterlässt dir sein Vermögen: {0}!	An emigrant uncle leaves you his fortune: {0}!
+Hangrutsch! Die Lage {0} ({1} ha) ist abgerutscht und für immer verloren.	Landslide! {0} ({1} ha) has slipped away and is lost forever.
+Weinskandal im Anbaugebiet	Wine scandal in the region
+Weinskandal im Anbaugebiet {0}: Eine Großkellerei hat gepanscht. Alle Winzer der Region verlieren Ansehen, ein Jahr lang 20 % niedrigere Preise.	Wine scandal in {0}: a large winery adulterated its wine. All winemakers in the region lose standing, 20% lower prices for a year.
+Exportboom	Export boom
+Deutscher Wein ist in Asien plötzlich Kult: Ein Jahr lang 20 % höhere Preise.	German wine is suddenly cult in Asia: 20% higher prices for a year.
+Die Großkellereien zahlen wieder normale Fassweinpreise.	The large wineries pay normal bulk prices again.
+Eine Großkellerei ist pleite: {0} Monate lang gibt es nur den halben Fassweinpreis.	A large winery is bankrupt: bulk wine fetches only half price for {0} months.
+Vorbei: {0}.	Over: {0}.
+Japan	Japan
+die USA	the USA
+Norwegen	Norway
+Kanada	Canada
+China	China
+Großbritannien	Great Britain
+Schweden	Sweden
+die Niederlande	the Netherlands
+Exportanfrage aus {0}: {1} Flaschen pro Monat für {2}.	Export request from {0}: {1} bottles per month for {2}.
+Es liegt keine Exportanfrage vor.	There is no export request.
+Exportanfrage aus {0} abgelehnt.	Export request from {0} declined.
+Exportvertrag mit {0} über {1} Monate unterschrieben.	Export contract with {0} signed for {1} months.
+Export nach {0}: {1} Flaschen fehlen – {2} Vertragsstrafe.	Export to {0}: {1} bottles short – {2} penalty.
+Export nach {0}: {1} Flaschen geliefert (+{2}).	Export to {0}: {1} bottles delivered (+{2}).
+{0} hat den Exportvertrag mit {1} vollständig erfüllt: +{2} Punkte.	{0} has completely fulfilled the export contract with {1}: +{2} points.
+Der Exportvertrag mit {0} ist ausgelaufen ({1} Monate mit Fehlmengen).	The export contract with {0} has expired ({1} {1:month|months} with shortfalls).
+Nicht im Verkauf: reift noch {0}	Not on sale: still maturing for {0}
+einen Monat	one month
+{0} Monate	{0} months
+Nicht im Verkauf: Prämierung im {0}	Not on sale: awards in {0}
+Nicht im Verkauf: amtliche Prüfung fehlt	Not on sale: official inspection missing
+Nicht im Verkauf: von dir zurückgehalten	Not on sale: held back by you
+Im Verkauf: Hofladen und Internet	On sale: cellar door and internet
+Im Verkauf: Hofladen	On sale: cellar door
+{0} Flaschen liegen für die Prämierung bereit	{0} bottles are set aside for the awards
+{0} Flaschen hältst du zurück	You are holding back {0} bottles
+{0} Flaschen warten auf die amtliche Prüfung	{0} bottles are awaiting official inspection
+Hauslage	House site
+Südhang	South slope
+Talweg	Valley path
+Jahr 1 beginnt. Wer nach {0} Jahren die meisten Punkte hat, gewinnt.	Year 1 begins. Whoever has the most points after {0} years wins.
+Jahr 1 beginnt. Endlosspiel: kein Punkteziel, kein Zeitlimit – baue dein Weingut in Ruhe aus.	Year 1 begins. Endless game: no target score, no time limit – build up your estate in peace.
+Jahr 1 beginnt. Ziel: {0} Punkte.	Year 1 begins. Goal: {0} points.
+Das Spiel ist beendet.	The game is over.
+Gepflanzt wird nur im März und April.	Planting is only possible in March and April.
+Die Parzelle ist bereits bestockt.	The plot is already planted.
+Gelesen wird von August bis Dezember.	Harvest runs from August to December.
+Die Parzelle ist nicht bestockt.	The plot is not planted.
+Die Parzelle ist in diesem Jahr schon gelesen.	The plot has already been harvested this year.
+Die Reben sind noch zu jung.	The vines are still too young.
+Rosé gibt es nur aus roten Trauben.	Rosé can only be made from red grapes.
+Unbekannter Flaschenposten.	Unknown bottle lot.
+Der Wein ist bereits geprüft.	The wine has already been inspected.
+Der Sekt reift noch.	The Sekt is still maturing.
+Deutscher Wein braucht keine Prüfung.	German wine needs no inspection.
+Mindestens {0} Flaschen (5 hl) für eine Prüfung.	At least {0} bottles (5 hl) for an inspection.
+Nicht genug Geld für die Prüfgebühr.	Not enough money for the inspection fee.
+Der Großhandel nimmt nur amtlich geprüfte Weine.	Wholesale only accepts officially inspected wines.
+Der Großhandel nimmt mindestens {0} Flaschen oder den ganzen Rest.	Wholesale takes at least {0} bottles or the entire remainder.
+{0} ist in diesem Monat nicht möglich.	{0} is not possible this month.
+{0} ist für diesen Monat schon gebucht.	{0} is already booked for this month.
+Der Online-Shop läuft bereits.	The online shop is already running.
+Es ist kein Kellermeister angestellt.	No cellar master is employed.
+Kreditrahmen reicht nur für {0}.	Your credit line only covers {0}.
+Nicht genug Geld auf dem Konto.	Not enough money in the account.
+Die letzte Parzelle kann nicht verkauft werden.	The last plot can't be sold.
+Die Parzelle liegt bereits brach.	The plot is already fallow.
+Die Vinothek steht bereits.	The wine shop already exists.
+Computergegner spulen nicht vor.	Computer opponents don't fast-forward.
+{0}: {1} ha {2} gepflanzt.	{0}: {1} ha of {2} planted.
+{0} hl {1} als Fasswein verkauft: +{2}.	{0} hl of {1} sold in bulk: +{2}.
+{0} hat die amtliche Prüfung bestanden: +{1} Punkte.	{0} passed the official inspection: +{1} points.
+{0} Fl. {1} an den Großhandel: +{2}.	{0} btl. of {1} to wholesale: +{2}.
+{0} zur {1} angemeldet.	{0} entered for {1}.
+{0}: Bekanntheit +{1}.	{0}: renown +{1}.
+Tanklager um {0} hl erweitert.	Tank storage expanded by {0} hl.
+Der Online-Shop ist eröffnet.	The online shop is open.
+Kredit über {0} aufgenommen.	Loan of {0} taken out.
+{0} Kredit getilgt.	{0} of the loan repaid.
+{0} ({1} ha) für {2} verkauft.	{0} ({1} ha) sold for {2}.
+{0} rodet {1} in der Lage {2} und pflanzt im Frühjahr neu.	{0} uproots {1} in {2} and replants in spring.
+{0}: {1} gerodet ({2}). Neu gepflanzt wird im März oder April.	{0}: {1} uprooted ({2}). Replanting is possible in March or April.
+{0}: Die Trauben bleiben für Eiswein hängen. Jetzt braucht es Frost.	{0}: the grapes stay on the vine for ice wine. Now frost is needed.
+{0}: Doch kein Eiswein – die Trauben können normal gelesen werden.	{0}: no ice wine after all – the grapes can be harvested normally.
+{0} eröffnet eine Vinothek mit Probierstube.	{0} opens a wine shop with a tasting room.
+{0}: {1} hl {2}{3} gelesen, {4} °Oe, {5}, Güte {6}.	{0}: {1} hl of {2}{3} harvested, {4} °Oe, {5}, quality {6}.
+ für Rosé	 for rosé
+Alle Weingüter sind insolvent. Das Spiel ist vorbei.	All estates are insolvent. The game is over.
+Wetter im {0}: {1}.	Weather in {0}: {1}.
+Jahr {0} beginnt.	Year {0} begins.
+Ab Hof{0} {1} Flaschen verkauft: +{2} (nach Vertriebskosten).	Cellar door{0}: {1} bottles sold, +{2} (after sales costs).
+ und online	 and online
+{0}: {1} geht leer aus.	{0}: {1} comes away empty-handed.
+{0}: {1} für {2} – {3}! +{4} Punkte.	{0}: {1} for {2} – {3}! +{4} points.
+Konto im Minus: {0}!	Account overdrawn: {0}!
+{0} ist insolvent und scheidet aus.	{0} is insolvent and drops out.
+Achtung: {0}! Noch {1} Monat{2} bis zur Insolvenz.	Warning: {0}! {1} more {1:month|months} until insolvency.
+Das Minus ist größer als dein freier Kreditrahmen	Your overdraft exceeds your remaining credit line
+Kein Kreditrahmen mehr	No credit left
+Nach {0} Jahren ist Schluss{1}.	The game ends after {0} years{1}.
+: {0} liegt mit {1} Punkten vorn	: {0} leads with {1} points
+{0}: Trauben nicht gelesen – der Jahrgang ist verloren.	{0}: grapes not harvested – the vintage is lost.
+{0} erreicht {1} Punkte und gewinnt!	{0} reaches {1} points and wins!
+leicht	easy
+machbar	doable
+schwer	hard
+sehr schwer	very hard
+Für diesen Monat hast du schon genug riskiert.	You have risked enough for this month.
+An diesem Wein wurde schon gedreht.	This wine has already been tampered with.
+Höher geht es mit dieser Stufe nicht.	It can't go any higher with this level.
+Eiswein lässt sich nicht weiter aufwerten.	Ice wine can't be enhanced any further.
+Heimlich im Keller: {0} bei {1}. Hoffentlich merkt es niemand …	Secretly in the cellar: {0} with {1}. Hopefully nobody notices …
+bei der amtlichen Prüfung	during the official inspection
+bei einer Kontrolle der Weinaufsicht	during a check by the wine authority
+Weinskandal	Wine scandal
+Weinskandal! {0} wurde {1} beim Panschen erwischt: {2} hl beschlagnahmt, {3} Strafe, −{4} Punkte.	Wine scandal! {0} was caught adulterating wine {1}: {2} hl seized, {3} fine, −{4} points.
+Ungültiges Ziel.	Invalid target.
+Dieses Weingut gibt es nicht mehr.	This estate no longer exists.
+Dort hängen gerade keine Trauben.	There are no grapes hanging there right now.
+{0} wurde {1}bei einer Sabotage gegen {2} erwischt: {3} Strafe.	{0} was caught {1}sabotaging {2}: {3} fine.
+von der Nachtwache 	by the night watch 
+Üble Gerüchte über dein Weingut machen die Runde (−{0} Bekanntheit).	Nasty rumours about your estate are doing the rounds (−{0} renown).
+Unbekannte haben Rebstöcke in {0} beschädigt (−{1} % Ertrag).	Unknown persons damaged vines in {0} (−{1}% yield).
+{0} gegen {1} ist unbemerkt geglückt.	{0} against {1} succeeded unnoticed.
+Nur amtlich geprüfte Weine dürfen teilnehmen.	Only officially inspected wines may take part.
+Der Wein ist bereits angemeldet.	The wine is already entered.
+Der Wein wurde hier schon prämiert.	The wine has already won an award here.
+Ein anderes Los desselben Weins ist schon angemeldet.	Another lot of the same wine is already entered.
+Höchstens {0} Weine pro Prämierung.	At most {0} wines per competition.
+Nicht genug Geld für die Teilnahmegebühr.	Not enough money for the entry fee.
+Erste Lese	First harvest
+Den ersten eigenen Jahrgang gelesen.	Harvested your first vintage.
+Eine Lese mit mindestens Auslese-Mostgewicht eingebracht.	Brought in a harvest with at least Auslese must weight.
+Beerenauslese, Trockenbeerenauslese oder Eiswein gelesen.	Harvested Beerenauslese, Trockenbeerenauslese or ice wine.
+sekt	sekt
+Prickelnd	Sparkling
+Den ersten Sekt angesetzt.	Started your first Sekt.
+barrique	barrique
+Im Eichenfass	In oak
+Den ersten Wein ins Barrique gelegt.	Put your first wine into barriques.
+Erfahrene Hand	Experienced hand
+25 Lesen eingebracht.	Brought in 25 harvests.
+Stattliches Gut	Stately estate
+20 Hektar Rebfläche.	20 hectares of vineyards.
+Großweingut	Large winery
+50 Hektar Rebfläche.	50 hectares of vineyards.
+Zuschlag!	Sold!
+Einen Weinberg ersteigert.	Won a vineyard at auction.
+Millionär	Millionaire
+Reinvermögen von 1 Mio. €.	Net worth of €1 million.
+Weinbaron	Wine baron
+Reinvermögen von 5 Mio. €.	Net worth of €5 million.
+Schuldenfrei	Debt-free
+Ab Jahr 3 ohne Kredit und mit mindestens 100.000 € auf dem Konto.	From year 3, no loan and at least €100,000 in the account.
+Gut im Geschäft	Good business
+10.000 Flaschen verkauft.	Sold 10,000 bottles.
+Marktgröße	Market leader
+200.000 Flaschen verkauft.	Sold 200,000 bottles.
+Prämiert	Award-winning
+Die erste Medaille gewonnen.	Won your first medal.
+Goldrichtig	Good as gold
+Die erste Goldmedaille gewonnen.	Won your first gold medal.
+Medaillensammler	Medal collector
+10 Medaillen gewonnen.	Won 10 medals.
+Verlässlicher Lieferant	Reliable supplier
+5 Kundenaufträge geliefert.	Delivered 5 customer orders.
+Weltweit	Worldwide
+Einen Exportvertrag vollständig erfüllt.	Completely fulfilled an export contract.
+Gefragt	In demand
+Bekanntheit 50.	Renown 50.
+Kultweingut	Cult estate
+Bekanntheit 80.	Renown 80.
+Probierstube	Tasting room
+Eine Vinothek eröffnet.	Opened a wine shop.
+Online	Online
+Einen Online-Shop gestartet.	Started an online shop.
+Das erste Bio-Siegel erhalten.	Received your first organic label.
+Biodynamisch	Biodynamic
+Das Lunaris-Siegel erhalten.	Received the Lunaris label.
+Zehn Jahre	Ten years
+Zehn Jahre lang ein Weingut geführt.	Ran an estate for ten years.
+🏆 Meilenstein {0} „{1}“{2}: {3} +{4} Punkte.	🏆 Milestone {0} “{1}”{2}: {3} +{4} {4:point|points}.
+ für {0}	 for {0}
+{0}/wein:{1}	{0}/wein:{1}
+Anfänger	Beginner
+Fortgeschritten	Advanced
+Könner	Expert
+Meister	Master
+Liest früh, scheut Kredit und verkauft, was gerade da ist.	Harvests early, shuns credit and sells whatever is at hand.
+Kennt Prämierungen und Kellermeister, plant aber nur bis zur nächsten Lese.	Knows awards and cellar masters, but only plans up to the next harvest.
+Beherrscht sein Handwerk von der späten Lese bis zum Sekt.	Masters the craft from late harvest to Sekt.
+Spielt vor jedem Zug mehrere Pläne im Kopf durch.	Plays through several plans before every turn.
+Übliche Preise, jedes Jahr auf der Weinmesse, kein Internet und keine Feste.	Customary prices, at the wine fair every year, no internet and no parties.
+Kleine Preise, kauft Land dazu und verkauft viel an Großhandel und Export.	Low prices, buys up land and sells a lot to wholesale and export.
+Bio vom ersten Jahr an, viele Hoffeste, Straußwirtschaft, Preise steigen mit dem Ruf.	Organic from year one, many estate parties, seasonal tavern, prices rise with reputation.
+Hohe Preise, kauft auf Pump, bietet hoch und streut Gerüchte. Feste gibt es dort nicht.	High prices, buys on credit, bids high and spreads rumours. No parties there.
+Noch {0} Punkte – jetzt nichts mehr riskieren.	Only {0} points to go – no more risks now.
+Erst muss das Konto wieder ins Plus.	First the account has to get back into the black.
+Die Lese läuft nach Plan.	The harvest is going to plan.
+Der Winter ist zum Rechnen da.	Winter is for doing the sums.
+Abfüllen, prüfen lassen, Weinberge richten.	Bottling, inspections, preparing the vineyards.
+Die besten Flaschen bleiben für die Weinprämierung.	The best bottles are kept for the wine awards.
+Der Hofladen läuft, die Trauben reifen.	The cellar door is busy, the grapes are ripening.
+Nach und nach den Kredit tilgen.	Paying off the loan bit by bit.
+Alles läuft, wie es soll.	Everything is going as it should.
+Jetzt lesen – besser wird es nicht.	Pick now – it won't get any better.
+Noch hängen lassen.	Leave them hanging a while.
+Bis Ende November hängen lassen.	Leave them hanging until the end of November.
+Die reifsten Lagen zuerst, der Rest wartet.	The ripest sites first, the rest can wait.
+Ein Teil bleibt für Eiswein hängen.	Some stay on the vine for ice wine.
+Brachen bepflanzen, auch auf Kredit.	Plant fallow land, even on credit.
+Bei dieser Versteigerung nicht mitbieten.	Sit this auction out.
+Zum Schätzwert mitbieten.	Bid up to the estimate.
+Diese Lage muss es sein.	It has to be this site.
+Einen Kellermeister einstellen.	Hire a cellar master.
+Mit dem Kellermeister noch warten.	Wait a little longer with the cellar master.
+Das Lager räumen – Geld ist wichtiger.	Clear the store – money matters more.
+Flaschen für den Hofladen zurückhalten.	Hold bottles back for the cellar door.
+teurer	more expensive
+Höhere Preise ab Hof.	Higher cellar-door prices.
+billiger	cheaper
+Niedrigere Preise, mehr Kundschaft.	Lower prices, more customers.
+Bekannter werden: Messe, Hoffest, Straußwirtschaft.	Become better known: fair, estate party, seasonal tavern.
+Kein Geld für Werbung.	No money for advertising.
+Das Gut ausbauen.	Expand the estate.
+Jahresziel: {0}.	Annual goal: {0}.
+Grandhotel Sonnenkamm	Grandhotel Sonnenkamm
+Sternerestaurant Lindgrün	Sternerestaurant Lindgrün
+Fluglinie Aerovita	Fluglinie Aerovita
+Reederei Wellenblick	Reederei Wellenblick
+Feinkostkette Gaumenfreund	Feinkostkette Gaumenfreund
+Hochzeitsagentur Glücksglas	Hochzeitsagentur Glücksglas
+Weinclub Korkenzieher	Weinclub Korkenzieher
+{0}, mindestens {1}	{0}, at least {1}
+Wein	wine
+{0}, Güte ab {1}	{0}, quality from {1}
+{0} Auftragsanfrage von {1}: {2} Flaschen {3} – siehe Aufträge.	{0} Order request from {1}: {2} bottles of {3} – see Orders.
+Diese Anfrage liegt nicht (mehr) vor.	This request doesn't exist (any more).
+Höchstens {0} Aufträge gleichzeitig.	At most {0} orders at a time.
+Auftrag von {0} angenommen: {1} Flaschen bis {2}.	Order from {0} accepted: {1} bottles by {2}.
+Anfrage von {0} abgelehnt.	Request from {0} declined.
+Dieser Auftrag liegt nicht vor.	This order doesn't exist.
+Der Kunde verlangt ein Bio-Siegel.	The customer requires an organic label.
+Nur {0} von {1} passenden, geprüften Flaschen im Lager.	Only {0} of {1} suitable, inspected bottles in stock.
+{0} {1} Flaschen an {2} geliefert: +{3}, +{4} Punkte, Bekanntheit +{5}.	{0} {1} bottles delivered to {2}: +{3}, +{4} points, renown +{5}.
+{0} wartet vergeblich auf {1} Flaschen: Vertragsstrafe {2}, Bekanntheit −{3}.	{0} waits in vain for {1} bottles: penalty {2}, renown −{3}.
+Ende {0}	end of {0}
+Straußwirtschaft geöffnet	Seasonal tavern open
+Roter Rauscher	Roter Rauscher
+Federweißer	Federweißer
+Federweißer gibt es nur im September und Oktober.	Federweißer is only available in September and October.
+Federweißer wird nur aus frischem Most des neuen Jahrgangs gemacht.	Federweißer is only made from fresh must of the new vintage.
+Diesen Monat trinkt niemand mehr Federweißer.	Nobody wants any more Federweißer this month.
+Diesen Monat nimmt die Kundschaft nur noch {0} hl ab.	Customers will only take another {0} hl this month.
+{0} hl {1} aus {2} verkauft: +{3}.	{0} hl of {1} from {2} sold: +{3}.
+Die Straußwirtschaft öffnet zwischen März und Oktober.	The seasonal tavern opens between March and October.
+Die Straußwirtschaft hatte dieses Jahr schon geöffnet.	The seasonal tavern has already been open this year.
+🌳 Die Straußwirtschaft hat geöffnet ({0}): vier Monate mehr Gäste, Bekanntheit +{1}.	🌳 The seasonal tavern is open ({0}): four months of extra guests, renown +{1}.
+befreundet	allied
+freundlich	friendly
+neutral	neutral
+verstimmt	miffed
+verfeindet	hostile
+{0} startet eine Rabattaktion gegen {1}: drei Monate 15 % weniger Kundschaft ab Hof.	{0} launches a discount campaign against {1}: 15% fewer cellar-door customers for three months.
+{0} beschwert sich öffentlich über {1} (Bekanntheit −{2}).	{0} publicly complains about {1} (renown −{2}).
+Rabattaktion von {0}	Discount campaign by {0}
+{0} {1}{2} (Jg. {3})	{0} {1}{2} (vtg. {3})
+Rosé 	Rosé 
+Tanks voll! {0} hl Most billig abgegeben: +{1}.	Tanks full! {0} hl of must sold off cheaply: +{1}.
+mittel	medium
+Winter (Januar/Februar)	Winter (January/February)
+{0}, {1}. Hälfte	{0}, half {1}
+die 2. {0}hälfte	the second half of {0}
+Winter	Winter
+{0} (1. Hälfte)	{0} (1st half)
+Wetter in der ersten {0}hälfte: {1}.	Weather in the first half of {0}: {1}.
+Mindestens 1 hl oder der ganze Rest.	At least 1 hl or the entire remainder.
+Zwei Medaillen	Two medals
+Gewinne in diesem Jahr zwei Medaillen.	Win two medals this year.
+Flaschen verkaufen	Sell bottles
+Verkaufe in diesem Jahr {0} Flaschen.	Sell {0} bottles this year.
+Schulden halbieren	Halve your debt
+Senke den Kredit abzüglich Guthaben bis Jahresende auf höchstens {0}.	Reduce the loan minus cash to at most {0} by the end of the year.
+Bekannter werden	Become better known
+Erreiche zum Jahresende eine Bekanntheit von {0}.	Reach a renown of {0} by the end of the year.
+Rebfläche vergrößern	Expand your vineyards
+Pflanze eine Brache oder ersteigere einen bestockten Weinberg.	Plant a fallow plot or win a planted vineyard at auction.
+Eine Auslese lesen	Harvest an Auslese
+Lies in diesem Jahr eine Auslese oder höher.	Harvest an Auslese or higher this year.
+Vermögen aufbauen	Build wealth
+Steigere das Reinvermögen in diesem Jahr um 40.000 €.	Increase your net worth by €40,000 this year.
+Zwei Aufträge liefern	Deliver two orders
+Liefere in diesem Jahr zwei Kundenaufträge.	Deliver two customer orders this year.
+Die Schatzkammer mehrt den Ruf des Hauses: +5 Punkte.	The treasure cellar adds to the house's reputation: +5 points.
+Jahresziel erreicht: {0}. +{1} Punkte.	Annual goal reached: {0}. +{1} points.
+Jahresziel verfehlt: {0}.	Annual goal missed: {0}.
+kein Ziel gewählt	no goal chosen
+Sortenkönig	Grape king
+Gewinne drei Goldmedaillen mit derselben Rebsorte.	Win three gold medals with the same grape variety.
+Großgrundbesitzer	Major landowner
+Bewirtschafte {0} Hektar.	Farm {0} hectares.
+Erreiche das Lunaris-Siegel.	Earn the Lunaris label.
+Exportmeister	Export champion
+Erfülle zwei Exportverträge vollständig.	Completely fulfil two export contracts.
+Sektbaron	Sekt baron
+Setze in vier Jahren Sekt an, je mindestens 5 hl.	Start Sekt in four years, at least 5 hl each time.
+Saubermann	Clean hands
+Wirtschafte {0} Jahre, ohne je zu panschen oder zu sabotieren.	Run the estate for {0} years without ever adulterating or sabotaging.
+{0} Ambition erfüllt: {1}! +{2} Punkte.	{0} Ambition fulfilled: {1}! +{2} points.
+Gutsschänke	Estate tavern
+Ganzjähriger Ausschank: +25 % Ab-Hof-Nachfrage.	Open all year: +25% cellar-door demand.
+Gästehaus	Guest house
+Zimmer für Weinreisende: Einnahmen von Mai bis Oktober, einmalig +3 Bekanntheit.	Rooms for wine travellers: income from May to October, one-off +3 renown.
+Brennerei	Distillery
+Tresterbrand aus jeder Lese: +250 € je gelesenem Hektar.	Pomace brandy from every harvest: +€250 per hectare harvested.
+Schatzkammer	Treasure cellar
+Raritätenkeller: +10 % auf Ab-Hof-Preise und jedes Jahr +5 Punkte.	Rarities cellar: +10% on cellar-door prices and +5 points every year.
+Das gibt es nur mit den erweiterten Regeln.	This is only available with the extended rules.
+Der Preisaufschlag muss zwischen −20 % und +20 % liegen.	The markup must be between −20% and +20%.
+Der Wein wird schon zurückgehalten.	The wine is already being held back.
+Der Wein ist schon freigegeben.	The wine has already been released.
+Das Jahresziel steht schon fest.	The annual goal is already set.
+Dieses Ziel steht nicht zur Wahl.	This goal is not on offer.
+Die letzte Parzelle kann nicht versteigert werden.	The last plot can't be auctioned.
+Die Parzelle ist nicht zur Versteigerung angemeldet.	The plot is not registered for auction.
+Das Los ist schon angekündigt – jetzt entscheidet die Versteigerung.	The lot has already been announced – now the auction decides.
+Diese Ambition gibt es nicht.	This ambition doesn't exist.
+Diese Ambition ist schon gewählt.	This ambition has already been chosen.
+Mehr als {0} Ambitionen gibt es nicht.	There are no more than {0} ambitions.
+Ambitionen wählt man bis zum Ende des {0}. Jahres.	Ambitions must be chosen by the end of year {0}.
+Das hast du schon erreicht – eine Ambition ist ein Ziel für die Zukunft.	You have already achieved that – an ambition is a goal for the future.
+Diesen Ausbau gibt es nicht.	This expansion doesn't exist.
+{0} steht bereits.	{0} is already built.
+Die Parzelle ist zur Versteigerung angemeldet.	The plot is registered for auction.
+{0} ({1} ha) ist zur nächsten Versteigerung angemeldet – Ausruf bei {2}.	{0} ({1} ha) is registered for the next auction – starting at {2}.
+{0} wird doch nicht versteigert.	{0} will not be auctioned after all.
+{0} baut: {1}.	{0} builds: {1}.
+{0} stiftet {1} für die Weinkultur: +{2} Punkte.	{0} donates {1} to wine culture: +{2} points.
+Die Brennerei macht aus dem Trester Brand: +{0}.	The distillery turns the pomace into brandy: +{0}.
+Gästehaus: +{0}.	Guest house: +{0}.
+Wähle deine zwei Ambitionen – geheime Fernziele. Leichte bringen wenige Punkte, schwere viele.	Choose your two ambitions – secret long-term goals. Easy ones earn few points, hard ones many.
+Wähle dein Jahresziel aus drei Angeboten.	Choose your annual goal from three offers.
+Der Hofladen hat {0} zu verkaufen: {1}.	The cellar door has {0} to sell: {1}.
+zu wenig	too little
+nichts	nothing
+KI {0}	AI {0}
+Rosé	Rosé
+📈 Markttrend: {0} ist zunehmend gefragt – die Preise ziehen in den nächsten Monaten an.	📈 Market trend: {0} is increasingly in demand – prices will rise over the coming months.
+📉 Markttrend: {0} kommt aus der Mode – die Preise geben in den nächsten Monaten nach.	📉 Market trend: {0} is going out of fashion – prices will ease over the coming months.
+pflanzt {0} {1}.	plants {0} {1}.
+rodet {0} {1}.	uproots {0} {1}.
+hat einen Weinberg abgegeben.	has given up a vineyard.
+spritzt nicht mehr chemisch und stellt auf Bio um.	stops chemical spraying and converts to organic.
+wirtschaftet wieder herkömmlich.	has gone back to conventional farming.
+trägt jetzt das Bio-Siegel {0}.	now carries the {0} organic label.
+verkauft jetzt auch im Internet.	now sells on the internet too.
+eröffnet eine Vinothek.	opens a wine shop.
+stellt einen neuen Kellermeister ein.	hires a new cellar master.
+verlangt am Hof jetzt {0}.	now charges {0} at the cellar door.
+öffnet eine Straußwirtschaft.	opens a seasonal tavern.
+holt {0}.	wins {0}.
+eine Goldmedaille	a gold medal
+{0} Goldmedaillen	{0} gold medals
+holt {0}{1}.	wins {0}{1}.
+eine Medaille	a medal
+{0} Medaillen	{0} medals
+, {0} in Gold	, {0} of them gold
+lädt zu Weinprobe und Hoffest.	invites guests to a tasting and estate party.
+stellt auf der Weinmesse aus.	exhibits at the wine fair.
+brach {0}	fallow {0}
+Vinothek	Wine shop
+Kellermeister	Cellar master
+Reben	Vines
+keine	none
+Anbau	Farming
+Bio-Siegel {0}	{0} organic label
+stellt auf Bio um	converting to organic
+herkömmlich	conventional
+Preise am Hof	Cellar-door prices
+wie üblich	as usual
+Hof	Estate
+Medaillen	Medals
+{0}, davon {1} in Gold	{0}, {1} of them gold
+Ersteigert	Won at auction
+1 Weinberg	1 vineyard
+{0} Weinberge	{0} vineyards
+kleine Preise	low prices
+hohe Preise	high prices
+etwas mehr als üblich	slightly more than usual
+hat {0} dazugekauft.	has bought {0} more.
+zahlt {0} für {1}{2}.	pays {0} for {1}{2}.
+, weit über Schätzwert	, far above the estimate
+, unter Schätzwert	, below the estimate
+Hoffest	Estate party
+zahlt	pays
+dazugekauft	bought more
+verlangt am Hof	charges at the cellar door
+Medaille	Medal
+Goldmedaille	Gold medal
+Auf der Weinmesse kennt man unser Haus seit Generationen.	At the wine fair, they have known our house for generations.
+Wieder Weinmesse. Ein Handschlag zählt mehr als jede Anzeige.	The wine fair again. A handshake counts for more than any advert.
+Diese Lage wollte schon mein Großvater haben.	My grandfather already wanted this site.
+Gute Arbeit braucht keine laute Werbung.	Good work doesn't need loud advertising.
+So hat man es hier schon immer gemacht.	That's how we've always done it here.
+Wieder ein Feld mehr. Zusammen sind wir größer.	One more field. Together we are bigger.
+Fläche kann man nie genug haben.	You can never have enough land.
+Guter Wein für alle, zum kleinen Preis.	Good wine for everyone, at a small price.
+Eine Medaille, und trotzdem bleibt der Preis klein.	A medal, and the price still stays small.
+Hoffest! Bring die ganze Familie mit.	Estate party! Bring the whole family.
+Bei uns wird wieder gefeiert. Kommst du auch?	We're celebrating again. Are you coming too?
+Volles Haus, offene Kellertür. So gefällt mir das.	Full house, open cellar door. That's how I like it.
+Straußwirtschaft	Seasonal tavern
+Die Straußwirtschaft ist offen, setz dich dazu!	The tavern is open, come and sit down!
+Keine Chemie mehr. Hör mal, wie es in den Reben summt.	No more chemicals. Just listen to the vines humming.
+Das neue Siegel hängt schon am Tor.	The new label is already hanging on the gate.
+Zu teuer? Mir doch egal, jetzt gehört es mir.	Too expensive? I don't care, it's mine now.
+Wer zögert, geht leer aus.	If you hesitate, you go home empty-handed.
+Guter Wein darf wehtun. Im Geldbeutel.	Good wine is allowed to hurt. In the wallet.
+Eine Medaille? Dann kostet die Flasche ab morgen mehr.	A medal? Then the bottle costs more from tomorrow.
+Internet? Wein muss man riechen, nicht anklicken.	Internet? You have to smell wine, not click on it.
+Feste feiern die anderen. Ich stehe lieber im Keller.	Let others throw parties. I'd rather be in the cellar.
+Ein ehrlicher Preis, nicht mehr und nicht weniger.	An honest price, no more and no less.
+Was sich bewährt hat, bleibt.	What has proved itself stays.
+Kleine Preise, volle Regale.	Low prices, full shelves.
+Bei uns zählt die Menge.	With us, quantity counts.
+Teuer kann jeder. Günstig ist die Kunst.	Anyone can do expensive. Affordable is the art.
+Hast du noch ein Feld übrig? Wir nehmen es.	Got a field to spare? We'll take it.
+Unter meinen Reben summt und brummt es.	My vines are humming and buzzing.
+Das nächste Hoffest kommt bestimmt.	There's always another estate party.
+Gespritzt wird hier nicht.	No spraying here.
+Land auf Pump? Ungern. Der Boden läuft nicht weg.	Land on credit? I'd rather not. The soil isn't going anywhere.
+Wer billig verkauft, hat nichts zu sagen.	Those who sell cheap have nothing to say.
+Ein Kellermeister? Das Geld spare ich mir.	A cellar master? I'll save myself the money.
+Man hört ja so einiges über die Nachbarn.	One does hear things about the neighbours.
+Hoffest? Ich verschenke doch keinen Wein.	An estate party? I'm not giving wine away.
+Diese Lage ist mir das wert.	This site is worth it to me.
+Ich kenne den Boden. Ich biete mit.	I know the soil. I'm bidding.
+Wir brauchen Fläche.	We need land.
+Für diesen Boden mache ich eine Ausnahme.	For this soil I'll make an exception.
+Mehr als den Schätzwert zahle ich ungern.	I don't like paying more than the estimate.
+Mehr hast du nicht?	Is that all you've got?
+Das war erst der Anfang.	That was just the beginning.
+übliche Preise	usual prices
+etwas teurer	slightly dearer
+Bio, {0}	Organic, {0}
+{0}: Peronospora (Falscher Mehltau) – rund 30 % weniger Ertrag.	{0}: Peronospora (downy mildew) – about 30% less yield.
+{0}: Oidium (Echter Mehltau) – die Trauben leiden.	{0}: Oidium (powdery mildew) – the grapes are suffering.
+{0}: Die Kirschessigfliege ist da – Verluste bei den roten Trauben.	{0}: The spotted-wing drosophila is here – losses among the red grapes.
+{0}: Die Beeren schrumpfen zu Rosinen – {1} °Oe!	{0}: The berries are shrivelling into raisins – {1} °Oe!
+{0}: Edelfäule (Botrytis)! Weniger Menge, aber {1} °Oe.	{0}: Noble rot (botrytis)! Less volume, but {1} °Oe.
+🕯️ Spätfrost in der Nacht – deine Frostkerzen haben die jungen Triebe gerettet.	🕯️ Late frost in the night – your frost candles saved the young shoots.
+Spätfrost! Die jungen Triebe sind erfroren – rund 40 % weniger Ertrag in diesem Jahr.	Late frost! The young shoots have frozen – about 40% less yield this year.
+Spätfrost	late frost
+Hagelschlag über {0} – das Hagelnetz hält das Meiste ab.	Hailstorm over {0} – the hail net keeps most of it off.
+Hagel	hail
+Hagelschlag über {0} – die Hälfte der Trauben ist zerstört.	Hailstorm over {0} – half the grapes are destroyed.
+Hitzewelle: Die Bewässerung hält die Reben frisch – nur die Süße legt zu.	Heatwave: irrigation keeps the vines fresh – only the sweetness increases.
+Hitzewelle: Sonnenbrand an den Trauben, etwas weniger Menge, dafür süßer{0}.	Heatwave: sunburn on the grapes, slightly less volume but sweeter{0}.
+ (bewässerte Lagen ohne Schaden)	 (irrigated sites unharmed)
+💧 Dürre im Hochsommer – deine Bewässerung bringt alle Lagen gut durch.	💧 Drought in midsummer – your irrigation brings all plots through well.
+Dürre! Unbewässerte Reben leiden unter Trockenstress – rund {0} % weniger Ertrag dort.	Drought! Unirrigated vines suffer from water stress – about {0}% less yield there.
+Dürre	drought
+Die Parzelle ist nicht für Eiswein vorgesehen.	The plot is not set aside for ice wine.
+Für Eiswein entscheidet man im November oder Dezember.	The decision for ice wine is made in November or December.
+Hier hängen keine Trauben mehr.	There are no grapes hanging here any more.
+Die Trauben hängen bereits für Eiswein.	The grapes are already being kept for ice wine.
+Für Eiswein braucht es mindestens {0} °Oe.	Ice wine needs at least {0} °Oe.
+{0}: Kein Frost – die Trauben für den Eiswein sind verloren.	{0}: No frost – the grapes for the ice wine are lost.
+Klirrender Frost! {0}: {1} hl Eiswein mit {2} °Oe gelesen ({3}).	Bitter frost! {0}: {1} hl of ice wine harvested at {2} °Oe ({3}).
+Diese Strategie ist bereits gewählt.	This strategy is already in use.
+kein Bio-Pflanzenschutz mehr	no more organic crop protection
+Umstellung auf Bio-Weinbau begonnen – nach zwei Jahren kann das Grünblatt-Siegel beantragt werden.	Conversion to organic farming has begun – in two years you can apply for the Grünblatt label.
+Pflanzenschutz: {0}.	Crop protection: {0}.
+Sonnig	Sunny
+Wechselhaft	Changeable
+Nass	Wet
+WinzerAI	WinzerAI
+Spielstände	Saved games
+{0}.json	{0}.json
+{"format":1,"savedAt":{0},"state":{1}}	{"format":1,"savedAt":{0},"state":{1}}
+{0}.tmp	{0}.tmp
+*.json	*.json
+Neuer Tagesbestwert: {0} Punkte!	New best score of the day: {0} points!
+{0} Punkte – dein Bestwert heute: {1} Punkte.	{0} points – your best today: {1} points.
+Ambition	Ambition
+Geheimes Fernziel der erweiterten Regeln: Zwei von sechs wählst du, spätestens bis zum Ende des zweiten Jahres. Leichte bringen wenige Punkte, schwere viele – einmalig, sobald das Ziel erreicht ist. Was du schon geschafft hast, steht nicht mehr zur Wahl. Der Sektbaron zum Beispiel setzt in vier verschiedenen Jahren Sekt an, je mindestens 5 hl.	A secret long-term goal of the extended rules: you choose two of six, by the end of the second year at the latest. Easy ones earn few points, hard ones many – once, as soon as the goal is reached. What you have already achieved is no longer on offer. The Sekt baron, for example, starts Sekt in four different years, at least 5 hl each time.
+Amtliche Prüfung (AP-Nummer)	Official inspection (AP number)
+Jeder Qualitätswein muss vor dem Verkauf eine amtliche Prüfung bestehen. Erst dann darf er seine Stufe (Kabinett, Spätlese …) tragen. Im Spiel bringt die Prüfung Siegpunkte und ist Voraussetzung für Großhandel, Export und Prämierungen. Ab 5 hl (665 Flaschen). Mit den erweiterten Regeln zählt jeder Wein nur einmal: Weitere Posten aus derselben Charge bringen keine Punkte mehr. Sekt zählt je Sorte und Jahrgang.	Every Qualitätswein must pass an official inspection before it is sold. Only then may it carry its level (Kabinett, Spätlese …). In the game the inspection earns victory points and is required for wholesale, export and awards. From 5 hl (665 bottles). With the extended rules each wine counts only once: further lots from the same batch earn no more points. Sekt counts per variety and vintage.
+Prädikatswein aus vollreifen Trauben ab 90 °Oechsle. Oft von Hand selektiert, edel und gesucht.	Prädikat wine made from fully ripe grapes from 90 °Oechsle. Often selected by hand, noble and sought after.
+Kleines Eichenfass mit 225 Litern. Wein reift darin zwölf Monate, nimmt Röstaromen auf und wird runder – besonders Rotwein profitiert (+6 Güte, Weißwein +2). Der Platz im Barrique ist teuer.	Small oak barrel holding 225 litres. Wine ages in it for twelve months, takes on toasty aromas and becomes rounder – red wine benefits most (+6 quality, white wine +2). Barrique space is expensive.
+Beerenauslese (BA)	Beerenauslese (BA)
+Edelsüßer Wein ab 110 °Oechsle, meist nur möglich, wenn Edelfäule die Beeren konzentriert hat.	Nobly sweet wine from 110 °Oechsle, usually only possible when noble rot has concentrated the berries.
+Nach zwei Jahren Umstellung lässt sich das Grünblatt-Siegel beantragen, danach die strengeren Verbandssiegel Terravita und Lunaris (biodynamisch). Höhere Stufen bringen bessere Preise und treue Kundschaft, kosten aber Antrags- und Jahresgebühren.	After two years of conversion you can apply for the Grünblatt label, then for the stricter association labels Terravita and Lunaris (biodynamic). Higher levels bring better prices and loyal customers, but cost application and annual fees.
+Verzicht auf synthetische Pflanzenschutzmittel. Der Schutz ist etwas schwächer und teurer. Mit dem Wechsel beginnt die zweijährige Umstellung – danach kann das erste Bio-Siegel beantragt werden.	Doing without synthetic crop protection. The protection is somewhat weaker and more expensive. Switching starts the two-year conversion – after that you can apply for the first organic label.
+Edelfäule (Botrytis)	Noble rot (botrytis)
+Ein Pilz, der bei wechselhaftem Herbstwetter reife Beeren befällt. Die Beeren schrumpfen, verlieren Wasser – die Menge sinkt stark, aber Zucker und Aroma konzentrieren sich. Grundlage für Beeren- und Trockenbeerenauslesen. Bei Dauerregen wird daraus dagegen schädliche Graufäule.	A fungus that attacks ripe berries in changeable autumn weather. The berries shrivel and lose water – the volume drops sharply, but sugar and aroma are concentrated. The basis for Beerenauslese and Trockenbeerenauslese. In constant rain it turns into harmful grey rot instead.
+Die Trauben bleiben bis zum ersten strengen Frost (−7 °C) hängen und werden gefroren gelesen. Das Wasser bleibt als Eis in der Presse zurück, übrig bleibt ein hochkonzentrierter Most. Winzige Menge, riesiger Wert – aber ohne Frost ist alles verloren.	The grapes stay on the vine until the first hard frost (−7 °C) and are harvested frozen. The water stays behind in the press as ice, leaving a highly concentrated must. A tiny amount, enormous value – but without frost everything is lost.
+Ernteversicherung	Harvest insurance
+Wird von Januar bis April für das laufende Jahr abgeschlossen und ersetzt 80 % des Ernteschadens durch Frost, Hagel, Dürre und Unwetter. In frostgefährdeten Gebieten ist die Prämie höher.	Taken out from January to April for the current year; it covers 80% of harvest losses from frost, hail, drought and storms. The premium is higher in frost-prone regions.
+Export	Export
+Importeure aus dem Ausland fragen gelegentlich feste Mengen über ein Jahr an. Sie zahlen gut, verlangen aber Liefertreue: Fehlmengen kosten Vertragsstrafe.	Importers from abroad occasionally request fixed quantities over a year. They pay well but demand reliability: shortfalls cost a penalty.
+Fasswein	Bulk wine
+Unabgefüllter Wein, der direkt an Großkellereien verkauft wird. Bringt sofort Geld, aber wenig. Der klassische Rettungsanker, wenn die Kasse leer ist.	Unbottled wine sold directly to large wineries. Brings money at once, but not much. The classic lifeline when the till is empty.
+Frischer, noch gärender Most – süß, prickelnd und nur im Herbst zu haben. Aus roten Trauben heißt er Roter Rauscher. Bringt in der Lesezeit schnelles Geld, aber nur so viel, wie die Kundschaft trinkt.	Fresh, still fermenting must – sweet, sparkling and only available in autumn. Made from red grapes it is called Roter Rauscher. Brings quick money at harvest time, but only as much as customers will drink.
+Frostkerzen	Frost candles
+Paraffinkerzen zwischen den Rebzeilen heben in klaren Frostnächten die Temperatur um die entscheidenden Grade. Im April und Mai schützen sie die jungen Triebe vor dem Spätfrost.	Paraffin candles between the rows raise the temperature by the crucial few degrees on clear frosty nights. In April and May they protect the young shoots from late frost.
+Engmaschige Netze über den Rebzeilen fangen Hagelkörner ab. Teuer in der Anschaffung, hält aber den Großteil des Schadens ab – mit dem Klimawandel hagelt es häufiger.	Fine-meshed nets over the rows catch hailstones. Expensive to buy, but they prevent most of the damage – with climate change, hail is becoming more frequent.
+Leichtester Prädikatswein, ab 73 °Oechsle. Frisch, oft mit feiner Restsüße.	The lightest Prädikat wine, from 73 °Oechsle. Fresh, often with delicate residual sweetness.
+Verantwortlich für Gärung, Ausbau und Abfüllung. Je nach Talent holt er +1 bis +5 Güte aus jedem Jahrgang, mit den Dienstjahren bis zu +2 mehr. Fähigkeiten entscheiden, was im Keller möglich ist: Sekt und Barrique nur mit dem passenden Können, Spezialisten für Rot-, Weiß- oder edelsüße Weine holen zusätzlich Güte heraus. Mit den erweiterten Regeln arbeitet sich ein neuer Kellermeister erst drei Monate ein; so lange wirken weder Zuschlag noch Fähigkeiten.	Responsible for fermentation, ageing and bottling. Depending on talent, a cellar master adds +1 to +5 quality to every vintage, and up to +2 more with years of service. Skills decide what is possible in the cellar: Sekt and barrique only with the right expertise, while specialists for red, white or nobly sweet wines add extra quality. With the extended rules a new cellar master needs three months to settle in; until then neither bonus nor skills take effect.
+Kirschessigfliege	Spotted-wing drosophila
+Eingeschleppter Schädling, der im Spätsommer vor allem dünnhäutige rote Trauben ansticht. Folgen: Essigfäule und Ernteverlust.	An invasive pest that pierces mainly thin-skinned red grapes in late summer. The result: sour rot and harvest losses.
+Kleinmengen	Small quantities
+Mit den erweiterten Regeln lohnt sich für Winzigkeiten niemand: Abfüllen, Sekt ansetzen und Fassverkauf gehen ab 1 hl, der Großhandel nimmt ab 60 Flaschen. Kleinere Reste gehen nur als Ganzes.	With the extended rules nobody bothers with tiny amounts: bottling, starting Sekt and bulk sales begin at 1 hl, wholesale accepts from 60 bottles. Smaller remainders can only go as a whole.
+Klimawandel	Climate change
+Es wird wärmer: Trauben reifen früher und zuckerreicher, Hitzewellen nehmen zu, strenge Dezemberfröste – und damit Eiswein – werden seltener. Rotwein gedeiht zunehmend auch in kühlen Gebieten.	It is getting warmer: grapes ripen earlier and with more sugar, heatwaves increase, hard December frosts – and with them ice wine – become rarer. Red wine increasingly thrives in cool regions too.
+Kundenauftrag	Customer order
+Hotels, Restaurants, Fluglinien oder Clubs bestellen einmalig eine größere Menge eines bestimmten Weins bis zu einem Termin. Sie zahlen gut und bringen Siegpunkte – wer nicht rechtzeitig liefert, zahlt Vertragsstrafe.	Hotels, restaurants, airlines or clubs place a one-off order for a larger quantity of a particular wine by a deadline. They pay well and bring victory points – if you don't deliver in time, you pay a penalty.
+Lage	Site
+Die genaue Fläche eines Weinbergs mit ihrem Kleinklima, Boden und Hangneigung. Spitzenlagen bringen bessere Weine und kosten bei Versteigerungen entsprechend mehr.	The exact area of a vineyard with its microclimate, soil and slope. Top sites produce better wines and cost correspondingly more at auction.
+Markttrend	Market trend
+Wie gefragt eine Rebsorte oder Sekt gerade ist – als Preisfaktor zwischen 80 % und 130 % auf alle Verkaufspreise. Trends wandern über viele Monate; weil neue Reben erst im dritten Jahr tragen, ist jede Pflanzung eine Wette auf den Markt von übermorgen.	How much a grape variety or Sekt is currently in demand – a price factor between 80% and 130% on all sales prices. Trends drift over many months; because new vines only bear from the third year, every planting is a bet on the market of the day after tomorrow.
+Meilenstein	Milestone
+Zwischenziel wie die erste Goldmedaille, 50 Hektar oder das Lunaris-Siegel. Bronze, Silber und Gold bringen ein paar Punkte und etwas Bekanntheit; erreichte Meilensteine stehen mit Datum in der Chronik unter „Erfolge“.	An intermediate goal such as the first gold medal, 50 hectares or the Lunaris label. Bronze, silver and gold bring a few points and some renown; achieved milestones are listed with their date in the chronicle under “Achievements”.
+Nachbarschaft	Neighbourhood
+Die Computergegner merken sich, wie du mit ihnen umgehst. Freundliche Nachbarn bieten gemeinsame Messestände, Weinkäufe oder Erntehilfe an; wer sie sabotiert oder ihnen Weinberge wegschnappt, muss mit Rabattaktionen, öffentlicher Kritik oder – beim Schlitzohr – mit Rache rechnen.	The computer opponents remember how you treat them. Friendly neighbours offer joint fair stands, wine purchases or harvest help; if you sabotage them or snatch vineyards from them, expect discount campaigns, public criticism or – from the trickster – revenge.
+Oechsle (°Oe)	Oechsle (°Oe)
+Maß für das Mostgewicht, also den Zuckergehalt der Trauben. Je mehr Sonne und Reifezeit, desto höher. Entscheidet über die Qualitätsstufe – von Deutschem Wein bis zur Trockenbeerenauslese.	A measure of must weight, that is, the sugar content of the grapes. The more sun and ripening time, the higher it is. Determines the quality level – from German wine to Trockenbeerenauslese.
+Oidium (Echter Mehltau)	Oidium (powdery mildew)
+Pilzkrankheit, die bei warm-trockenem Wetter auftritt. Ein grauer Belag überzieht Blätter und Beeren, die Qualität leidet.	A fungal disease that occurs in warm, dry weather. A grey coating covers leaves and berries, and quality suffers.
+Panschen	Adulteration
+Verbotenes Strecken oder Aufbessern von Wein – etwa mit Wasser, Zucker oder (wie beim Glykolskandal 1985) mit Frostschutzmittel. Fliegt es auf, droht ein Skandal mit Strafe, Beschlagnahme und Imageschaden.	Illegally stretching or improving wine – with water, sugar or (as in the 1985 glycol scandal) antifreeze. If it comes to light, you face a scandal with a fine, seizure and damage to your image.
+Peronospora (Falscher Mehltau)	Peronospora (downy mildew)
+Die gefürchtetste Pilzkrankheit im Weinbau. Breitet sich bei feucht-warmem Wetter aus und kann ganze Ernten vernichten. Pflanzenschutz senkt das Risiko deutlich.	The most feared fungal disease in viticulture. It spreads in warm, humid weather and can destroy entire harvests. Crop protection reduces the risk considerably.
+PIWI	PIWI
+Pilzwiderstandsfähige Rebsorten wie Regent oder Solaris. Sie brauchen kaum Pflanzenschutz, gelten bei Kunden aber noch als weniger edel (−10 % im Preis).	Fungus-resistant grape varieties such as Regent or Solaris. They need hardly any crop protection, but customers still consider them less noble (−10% on the price).
+Prämierung	Awards
+Weinwettbewerbe, bei denen Fachjurys Medaillen vergeben – regional im Juni, bundesweit bei der Großen Rebenkrone im November. Medaillen bringen Siegpunkte und Bekanntheit. Jeder Wein kann je Wettbewerb nur einmal gewinnen; mit den erweiterten Regeln gilt das auch, wenn er auf mehrere Posten verteilt ist.	Wine competitions where expert juries award medals – regionally in June, nationwide at the Große Rebenkrone in November. Medals bring victory points and renown. Each wine can win only once per competition; with the extended rules this also applies if it is spread over several lots.
+Wein aus einem bestimmten Anbaugebiet, ab 60 °Oechsle und mit amtlicher Prüfung. Die Basis des deutschen Weinrechts.	Wine from a specific growing region, from 60 °Oechsle and officially inspected. The foundation of German wine law.
+Aus roten Trauben, aber hell gekeltert: Der Most liegt nur kurz auf den Schalen. Schnell trinkfertig, im Sommer besonders gefragt – und mal mehr, mal weniger in Mode.	Made from red grapes but pressed pale: the must spends only a short time on the skins. Ready to drink quickly, especially popular in summer – and sometimes more, sometimes less in fashion.
+Sabotage	Sabotage
+Gerüchte streuen oder Rebstöcke beschädigen – riskant, denn in 30 % der Fälle fliegt der Täter auf. Wer sabotiert wird, kann reagieren: eine Detektei auf den unbekannten Täter ansetzen, einen erwischten Täter auf Entschädigung verklagen oder eine Nachtwache anheuern, die Saboteure ein Jahr lang fast immer erwischt.	Spreading rumours or damaging vines – risky, because the culprit is caught in 30% of cases. Victims of sabotage can respond: set a detective agency on the unknown culprit, sue a caught culprit for damages or hire a night watch, which catches saboteurs almost every time for a year.
+Schaumwein aus zweiter Gärung in der Flasche (traditionelle Flaschengärung). Reift neun Monate auf der Hefe, ist aufwändig – aber ein guter Winzersekt ist gefragt und bringt Punkte.	Sparkling wine from a second fermentation in the bottle (traditional method). Matures on the lees for nine months and is laborious – but a good estate Sekt is in demand and brings points.
+Frost im April oder Mai, wenn die jungen Triebe schon ausgetrieben haben. Erfrorene Triebe tragen kaum Trauben – ein Albtraum für jeden Winzer.	Frost in April or May, when the young shoots have already emerged. Frozen shoots bear hardly any grapes – a nightmare for every winemaker.
+Prädikatswein aus später gelesenen, reiferen Trauben ab 80 °Oechsle. Der Klassiker unter den deutschen Prädikaten.	Prädikat wine from riper grapes picked later, from 80 °Oechsle. The classic among the German Prädikat levels.
+Steillage	Steep slope
+Weinberg mit mehr als 30 % Gefälle, oft nur von Hand zu bewirtschaften. Pflege und Lese sind teurer, doch Sonne und karge Böden bringen besonders gute Weine – die Mosel und der Mittelrhein sind berühmt dafür.	A vineyard with a gradient of more than 30%, often only workable by hand. Care and harvest are more expensive, but sun and poor soils produce especially good wines – the Mosel and Mittelrhein are famous for it.
+Ausschank auf dem eigenen Hof, höchstens vier Monate im Jahr – erkennbar am Strauß über der Tür. Lockt Gäste an und bringt mehr Absatz ab Hof.	A Straußwirtschaft: serving wine on your own estate for at most four months a year – recognisable by the bouquet above the door. Attracts guests and increases cellar-door sales.
+Stufen der Gegner	Opponent levels
+Mit den erweiterten Regeln hat jeder Computergegner einen Charakter und eine von vier Stufen: Anfänger, Fortgeschritten, Könner und Meister. Sie unterscheiden sich im Können, nicht im Startgeld, und spielen nach denselben Regeln wie du. Der Meister spielt vor jedem Zug mehrere Pläne durch und braucht dafür einen Augenblick.	With the extended rules every computer opponent has a character and one of four levels: beginner, advanced, expert and master. They differ in skill, not in starting money, and play by the same rules as you. The master plays through several plans before every turn and needs a moment to do so.
+Trockenbeerenauslese (TBA)	Trockenbeerenauslese (TBA)
+Die Krönung: aus edelfaulen, rosinenartig eingeschrumpften Beeren ab 150 °Oechsle. Winzige Mengen, höchste Preise.	The crowning glory: made from berries with noble rot, shrivelled like raisins, from 150 °Oechsle. Tiny quantities, highest prices.
+Schläuche geben jeder Rebe gezielt Wasser. Schützt vor Hitzeschäden und Dürre, die mit dem Klimawandel zunehmen.	Hoses deliver water directly to each vine. Protects against heat damage and drought, which are increasing with climate change.
+Verkaufs- und Probierraum direkt am Weingut. Lockt Gäste an und steigert den Ab-Hof-Verkauf.	Sales and tasting room right at the estate. Attracts guests and increases cellar-door sales.
+Weinbergversteigerung	Vineyard auction
+Alle 8–16 Monate kommen Weinberge unter den Hammer, angekündigt einen Monat vorher. Geboten wird live gegen Nachbarn und auswärtige Investoren: Wer bereit ist, am meisten zu zahlen, bekommt den Zuschlag. Mit den erweiterten Regeln bringt eine ersteigerte Lage in den ersten drei Jahren beim Direktverkauf höchstens 90 % des Zuschlagspreises.	Every 8–16 months vineyards come under the hammer, announced a month in advance. Bidding is live against neighbours and outside investors: whoever is willing to pay the most wins. With the extended rules a site won at auction fetches at most 90% of the hammer price in a direct sale during the first three years.
+Gut	Estate
+Weinberg	Vineyard
+Keller	Cellar
+Markt	Market
+Kontor	Office
+Dorf	Village
+0 Punkte, dieser Wein zählte schon	0 points, this wine has already counted
++{0} Punkte	+{0} points
+1 Monat	1 month
+{0} arbeitet sich noch {1} ein. Bis dahin wirken weder Güte-Zuschlag noch Fähigkeiten.	{0} is still settling in for {1}. Until then neither quality bonus nor skills take effect.
+Ohne Kellermeister gibt es weder Sekt noch Barriqueweine.	Without a cellar master there is neither Sekt nor barrique wine.
+den Barrique-Ausbau	barrique ageing
+{0} beherrscht {1} nicht.	{0} has not mastered {1}.
+ und 	 and 
+{0} arbeitet sich noch {1} ein.	{0} is still settling in for {1}.
+zählt für Sektbaron	counts towards Sekt baron
+für Sektbaron ab {0} hl	towards Sekt baron from {0} hl
+Für {0} ersteigert: Bis Ende von Jahr {1} bringt der Direktverkauf höchstens {2} % davon.	Won at auction for {0}: until the end of year {1} a direct sale fetches at most {2}% of it.
+menü	menü
+Escape	Escape
+Georgia	Georgia
+Segoe UI	Segoe UI
+Seite	Page
+{0} {1} von {2}	{0} {1} of {2}
+Zurückblättern	Previous page
+Weiterblättern	Next page
+alles	all
+{0} überlegt …	{0} is thinking …
+Vorspulen: {0}	Fast-forward: {0}
+Gilt bis {0}. Ohne Antwort: „{1}“.	Valid until {0}. Without an answer: “{1}”.
+Spielerwechsel	Change of player
+{0} ist am Zug	It's {0}'s turn
+Jetzt: {0}, Jahr {1}	Now: {0}, year {1}
+Seit deinem letzten Zug	Since your last turn
+Unterwegs	Along the way
+{0} keine besonderen Vorkommnisse.	{0} no notable events.
+{0}: {1} gute und {2} schlechte Nachrichten	{0}: {1} good and {2} bad news items
+Die Arbeit ruft	Work calls
+Das Spiel ist zu Ende.	The game is over.
+Höchstens {0} Monate am Stück – es stand keine wichtige Entscheidung an.	At most {0} months in a row – there was no important decision to make.
+Nichts Dringendes – Zeit für Marketing oder Investitionen.	Nothing urgent – time for marketing or investments.
+Was geschehen ist	What happened
+{0} J. {1}: {2}	{0} Y{1}: {2}
+Los geht's	Let's go
+Weiter	Continue
+Menü	Menu
+Der Spielstand wird nach jedem Zug gesichert.	The game is saved after every turn.
+Weiterspielen	Continue
+Ton einschalten	Turn sound on
+Ton ausschalten	Turn sound off
+Zum Hauptmenü	Main menu
+Speichern und beenden	Save and quit
+Schließen	Close
+Gutsplanung	Estate planning
+Wohin soll das Weingut? Ziele für dieses Jahr, Fernziele, Ausbau und Preise.	Where should the estate be heading? Goals for this year, long-term goals, expansion and prices.
+Ziele & Ambitionen	Goals & ambitions
+Ausbau & Stiftung	Expansion & foundation
+Preise	Prices
+{0}+{1} Punkte	{0}+{1} points
+Jahresziel {0}	Annual goal {0}
+Wähle eines. Je schwerer es für dein Gut ist, desto mehr Punkte bringt es.	Choose one. The harder it is for your estate, the more points it brings.
+Dieses Ziel wählen	Choose this goal
+Erreicht – die Punkte gibt es im Dezember, wenn es so bleibt.	Reached – the points are awarded in December if it stays that way.
+Stand: {0} von {1}	Progress: {0} of {1}
+Rückblick auf Jahr {0} ansehen	View review of year {0}
+Im Januar stehen wieder drei Ziele zur Wahl.	In January there will be three goals to choose from again.
+Ambitionen	Ambitions
+Wähle {0} geheime Fernziele ({1} gewählt), spätestens bis Ende von Jahr {2}. Je schwerer, desto mehr Punkte.	Choose {0} secret long-term goals ({1} chosen) by the end of year {2}. Harder ones bring more points.
+Keine gewählt. Ambitionen legt man bis zum Ende des {0}. Jahres fest.	None chosen. Ambitions are set by the end of year {0}.
+Deine geheimen Fernziele – die Mitspieler kennen sie nicht. Die Punkte gibt es einmalig beim Erreichen.	Your secret long-term goals, unknown to the other players. Points are awarded once.
+{0} Punkte · {1}	{0} points · {1}
+gewählt	chosen
+schon erreicht	already achieved
+Wählen	Choose
+Erfüllt!	Fulfilled!
+Ausbau des Guts	Estate expansion
+Große Vorhaben für volle Kassen. Jeder Ausbau wirkt dauerhaft.	Big projects for full coffers. Every expansion is permanent.
+ · {0} im Monat	 · {0} per month
+steht	built
+Bauen	Build
+Stiftung Weinkultur	Wine Culture Foundation
+Wer hat, der gibt: Eine Spende für Lehrpfad, Museum und Nachwuchs bringt Ansehen, das bleibt.	Those who have, give: a donation for the wine trail, museum and young talent brings lasting prestige.
+Nächste Spende	Next donation
+Bringt	Brings
+Bisher gespendet	Donated so far
+Jede weitere Spende kostet ein Viertel mehr.	Each further donation costs a quarter more.
+Preise ab Hof	Cellar-door prices
+Dein Aufschlag auf den Richtpreis für Hofladen und Online-Shop. Teurer heißt: mehr je Flasche, aber weniger Kundschaft und mehr Vertriebskosten.	Your markup on the guide price for cellar door and online shop. Dearer means more per bottle, but fewer customers and higher sales costs.
+Richtpreis	Guide price
+Was das gerade bedeutet	What this means right now
+Kundschaft beim Richtpreis	Customers at guide price
+{0} Fl. im Monat	{0} btl. per month
+Kundschaft bei deinem Preis	Customers at your price
+Erlös je Flasche	Revenue per bottle
+{0} % · {1} % gehen an den Vertrieb	{0}% · {1}% goes to sales
+Einnahmen gegenüber Richtpreis	Income compared to guide price
+Verkaufsfertiger Vorrat	Stock ready for sale
+{0} Fl.	{0} btl.
+Kein verkaufsfertiger Wein im Lager.	No wine ready for sale in stock.
+Der Vorrat reicht für {0} Monate – ein niedrigerer Preis räumt das Lager.	The stock lasts for {0} months – a lower price clears the store.
+Der Vorrat ist knapp – ein höherer Preis holt mehr aus jeder Flasche.	Stock is short – a higher price gets more out of every bottle.
+Der Vorrat reicht für etwa {0} Monate.	The stock lasts for about {0} months.
+Gut zu wissen	Good to know
+Bekannte Weingüter verlieren bei gleichem Aufschlag weniger Kundschaft – Medaillen machen Preise möglich.	Well-known estates lose fewer customers at the same markup – medals make higher prices possible.
+Der Aufschlag gilt nur ab Hof und online. Großhandel, Export und Aufträge zahlen ihre eigenen Preise.	The markup applies only to cellar door and online. Wholesale, export and orders pay their own prices.
+Günstiger Wein verkauft sich fast von selbst, teurer braucht Werbung und Beratung: Je 10 % Aufschlag gehen 5 % mehr vom Erlös an den Vertrieb.	Cheaper wine almost sells itself, dearer wine needs advertising and advice: for every 10% markup, 5% more of the revenue goes to sales.
+Deine Gutsschänke bringt ein Viertel mehr Kundschaft.	Your estate tavern brings a quarter more customers.
+Eine Gutsschänke (Ausbau) bringt ein Viertel mehr Kundschaft.	An estate tavern (expansion) brings a quarter more customers.
+Rückblick auf Jahr {0}	Review of year {0}
+Der Jahrgang	The vintage
+ein schwieriges Jahr	a difficult year
+ein mäßiges Jahr	a mediocre year
+ein ordentliches Jahr	a decent year
+ein sehr gutes Jahr	a very good year
+ein Jahrhundertjahrgang	a vintage of the century
+Jahresziel	Annual goal
+erreicht · +{0} Punkte	reached · +{0} points
+verfehlt	missed
+Punkte in diesem Jahr	Points this year
+Reinvermögen	Net worth
+Verkaufte Flaschen	Bottles sold
+Platz in der Rangliste	Place in the ranking
+{0} von {1}	{0} of {1}
+Auf ins neue Jahr	On to the new year
+Jahr {0} · Drei Juroren verkosten blind. Es zählt das Mittel ihrer Noten.	Year {0} · Three judges taste blind. The average of their scores counts.
+Weingut	Estate
+Juror 1	Judge 1
+Juror 2	Judge 2
+Juror 3	Judge 3
+Wertung	Score
+Ergebnis	Result
+ohne Medaille	no medal
+Gold ab {0} · Silber ab {1} · Bronze ab {2}	Gold from {0} · Silver from {1} · Bronze from {2}
+Live-Versteigerung · {0}	Live auction · {0}
+Los {0} von {1}	Lot {0} of {1}
+Am Zug	To act
+Erstes Los – noch kein Zuschlag in dieser Versteigerung	First lot – nothing sold in this auction yet
+Zuschlag {0}: {1} an {2}	Sold, {0}: {1} to {2}
+dich	you
+{0}: kein Gebot, bleibt unverkauft	{0}: no bid, remains unsold
+{0}, {1} Jahre alt – trägt sofort	{0}, {1} years old – bears immediately
+Brache – muss erst bepflanzt werden	Fallow – needs planting first
+{0} ha · {1}	{0} ha · {1}
+Schätzwert	Estimate
+Ausrufpreis	Starting price
+Gebotsschritt	Bid increment
+{0}: {1} % des Schätzwerts	{0}: {1}% of the estimate
+Ausruf	Start
+Höchstgebot	Highest bid
+Marke = Schätzwert	Marker = estimate
+Noch kein Gebot	No bid yet
+Gebotsverlauf	Bid history
+Gebot	bid
+Gebote	bids
+Noch keine Gebote – eröffne mit dem Ausrufpreis oder steig aus.	No bids yet – open with the starting price or drop out.
+Finanzkraft: {0}	Financial strength: {0}
+Deine Finanzkraft	Your financial strength
+Konto	Account
+Freier Kreditrahmen	Free credit
+Finanzierbar bis	Affordable up to
+Bieten: {0}	Bid: {0}
+Eröffnen zum Ausrufpreis	Open at the starting price
+Mindestgebot – ein Schritt über dem Höchstgebot	Minimum bid – one increment above the highest bid
++2 Schritte: {0}	+2 increments: {0}
++5 Schritte: {0}	+5 increments: {0}
+Eigenes Gebot	Custom bid
+Gebot um einen Schritt senken	Lower the bid by one increment
+Gebot um einen Schritt erhöhen	Raise the bid by one increment
++10 Schritte	+10 increments
+Maximum	Maximum
+Eigenes Gebot abgeben: {0}	Place custom bid: {0}
+Aussteigen	Drop out
+Für dieses Los bietest du nicht mehr mit	You will not bid on this lot any more
+Ein Fehlbetrag geht auf den Kredit. {0} Jahre lang bringt der Direktverkauf höchstens {1} % des Zuschlagspreises.	Any shortfall goes on the loan. For {0} years a direct sale fetches at most {1}% of the hammer price.
+Ein Fehlbetrag wird beim Zuschlag automatisch über den Kredit gedeckt.	Any shortfall is automatically covered by the loan if you win.
+DW	DW
+QbA	QbA
+KAB	KAB
+SPL	SPL
+ASL	ASL
+BA	BA
+TBA	TBA
+EIS	ICE
+Flaschenlager: {0} Fl. in {1} Posten	Bottle store: {0} btl. in {1} {1:lot|lots}
+{0}: {1} ({2}/{3} angemeldet)	{0}: {1} ({2}/{3} entered)
+Noch nichts abgefüllt	Nothing bottled yet
+Ausgebauten Wein aus dem Tank abfüllen.	Bottle finished wine from the tank.
+Zu den Tanks ›	To the tanks ›
+Großhandel gesättigt: In diesem Jahr gibt es nur noch {0} % des üblichen Preises.	Wholesale saturated: this year it only pays {0}% of the usual price.
+reift noch {0} auf der Hefe	on the lees, {0} left
+amtlich geprüft	officially inspected
+Deutscher Wein – ohne Prüfung	German wine – no inspection
+wartet auf die Prüfung	awaiting inspection
+Restposten – ohne Prüfung	Remnant – no inspection
+reift {0} Mon.	{0} mo. left
+gesperrt	blocked
+hältst du	held
+ungeprüft	uninspected
+im Verkauf	on sale
+SEKT	SEKT
+{0}{1} · Jg. {2}	{0}{1} · vtg. {2}
+Jg. {0} · gepanscht: {1}	Vtg. {0} · adulterated: {1}
+Jg. {0} · {1}	Vtg. {0} · {1}
+Flaschen	Bottles
+Preis ab Hof	Cellar-door price
+{0}/Fl.	{0}/btl.
+Großhandel	Wholesale
+Mostgewicht	Must weight
+{0} °Oe	{0} °Oe
+Wert ab Hof	Cellar-door value
+Amtliche Prüfung	Official inspection
+angemeldet: {0}	entered: {0}
+nicht angemeldet	not entered
+Auszeichnungen	Awards
+Noch keine Medaille – geprüfte Weine dürfen zur Prämierung.	No medal yet – inspected wines may enter the awards.
+{0} · {1} · Jahr {2}	{0} · {1} · year {2}
+und {0} weitere	and {0} more
+Für den Verkauf freigeben	Release for sale
+Zurückhalten	Hold back
+Der Hofladen verkauft ihn dann wieder	The cellar door will sell it again
+Der Hofladen verkauft ihn nicht, bis du ihn freigibst	The cellar door won't sell it until you release it
+Prüfen lassen	Have inspected
+amtliche Prüfung · kostet {0} · {1}	official inspection · costs {0} · {1}
+Großhandel ›	Wholesale ›
+Verkauf im Markt · alle Flaschen ≈ +{0}	Sell at the market · all bottles ≈ +{0}
+Verkauf im Markt · nimmt nur geprüften Wein	Sell at the market · only takes inspected wine
+Prämierung ›	Awards ›
+angemeldet · {0} im {1}	entered · {0} in {1}
+{0} im {1} · Gebühr {2}	{0} in {1} · fee {2}
+Anmeldung im Markt · {0}	Enter at the market · {0}
+Großhandel gesättigt: In diesem Jahr gibt es nur noch {0} % des üblichen Preises. {1}	Wholesale saturated: this year it only pays {0}% of the usual price. {1}
+{0} Ungeprüfter Wein geht nur als „Deutscher Wein“ über den Tresen.	{0} Uninspected wine can only be sold as “German wine”.
+Flaschenlager	Bottle store
+Abgefüllter Wein wartet hier auf Kundschaft. Geprüfte Weine bringen Punkte und den vollen Preis, die besten gewinnen Medaillen.	Bottled wine waits here for customers. Inspected wines bring points and the full price, the best win medals.
+Prüfgebühr	Inspection fee
+Mindestmenge	Minimum quantity
+{0} Fl. (5 hl)	{0} btl. (5 hl)
+Absatz ab Hof	Cellar-door sales
+≈ {0} Fl./Monat	≈ {0} btl./month
+Prämierung im {0}	Awards in {0}
+Jeder Wein bringt seine Prüfpunkte nur einmal, egal auf wie viele Posten er verteilt ist. Sekt zählt je Sorte und Jahrgang.	Each wine earns its inspection points only once, no matter how many lots it is spread over. Sekt counts per variety and vintage.
+ausgebauten Wein abfüllen	bottle finished wine
+Verkauf im Markt	Sell at the market
+{0} im {1}	{0} in {1}
+Markttrends	Market trends
+Preisfaktor je Sorte, Sekt und Rosé – gold: deine Sorten	Price factor per variety, Sekt and rosé – gold: your varieties
+Faktor	Factor
+Richtung	Direction
+steigend	rising
+fallend	falling
+stabil	stable
+Über 100 % zahlt der Markt einen Aufschlag, darunter gibt es Abschläge. Die Richtung zeigt, wohin der Trend in den nächsten Monaten wandert.	Above 100% the market pays a premium, below it there are discounts. The direction shows where the trend will drift in the coming months.
+Weinmarkt	Wine market
+{0} · Jahr {1}	{0} · year {1}
+Der Preisfaktor wirkt auf Ab-Hof-, Großhandels- und Fassweinpreise. Trends wandern langsam; neue Reben tragen erst im dritten Jahr – wer pflanzt, wettet auf den Markt von übermorgen.	The price factor affects cellar-door, wholesale and bulk prices. Trends drift slowly; new vines only bear from the third year – planting is a bet on the market of the day after tomorrow.
+Krise der Großkellereien	Crisis at the large wineries
+Fassweinmarkt stabil	Bulk market stable
+Fasswein bringt noch {0} nur den halben Preis.	Bulk wine fetches only half price for another {0}.
+Die Großkellereien zahlen für Fasswein den üblichen Preis.	The large wineries pay the usual price for bulk wine.
+Deine Sorten	Your varieties
+Noch keine eigenen Sorten – im Weinberg pflanzen.	No varieties of your own yet – plant some in the vineyard.
+Am gefragtesten	Most in demand
+Am schwächsten	Weakest
+Großhandel zahlt	Wholesale pays
+{0} % vom Üblichen	{0}% of the usual
+Rosé ab Hof	Rosé, cellar door
+Sommer: +{0} %	Summer: +{0}%
+ohne Sommerbonus	no summer bonus
+Neue Reben pflanzen ›	Plant new vines ›
+Marie	Marie
+Lena	Lena
+Sophie	Sophie
+Clara	Clara
+Hannah	Hannah
+Julia	Julia
+Eva	Eva
+Nora	Nora
+Ines	Ines
+Bewerbungen Jahr {0}	Applications, year {0}
+Jeden Januar bewerben sich neue Kandidaten. Erfahrung: alle {0} Dienstjahre +1 Güte (höchstens +{1}).	New candidates apply every January. Experience: +1 quality every {0} years of service (at most +{1}).
+Wer neu anfängt, arbeitet sich {0} Monate ein und wirkt erst danach.	New hires settle in for {0} months and only take effect after that.
+{0} arbeitet bei dir	{0} works for you
+Alle Bewerber sind vergeben	All applicants are taken
+Stelle vergeben	Position filled
+Im Januar kommen neue Bewerbungen.	New applications arrive in January.
+Keine besonderen Fähigkeiten.	No special skills.
+Talent {0} von 5	Talent {0} of 5
+Güte je Lese	Quality per harvest
+Gehalt	Salary
+{0}/Monat	{0}/month
+Güte ggü. heute	Quality vs. today
+Gehalt ggü. heute	Salary vs. today
+Erstes Gehalt	First salary
+sofort fällig	due immediately
+Erfahrung	Experience
+wächst mit den Jahren	grows over the years
+Fähigkeiten	Skills
+ · wirkt nach {0} Monaten	 · takes effect after {0} months
+Wirklich einstellen?	Really hire?
+{0} muss dafür gehen	{0} has to go for this
+Abbrechen	Cancel
+Einstellen	Hire
+erstes Gehalt {0}{1}	first salary {0}{1}
+löst {0} ab{1}	replaces {0}{1}
+Dein Kellermeister{0}	Your cellar master{0}
+ seit Jahr {0}	 since year {0}
+Talent	Talent
++{0} Güte	+{0} quality
+noch keine	none yet
+Güte für jede Lese	Quality for every harvest
+{0} – erst in {1}	{0} – only in {1}
+{0} Monaten	{0} months
+erreicht	reached
+nächstes Jahr	next year
+in {0} Jahren	in {0} years
+Nächste Erfahrungsstufe	Next experience level
+{0} wirklich entlassen? Erfahrung und Fähigkeiten gehen verloren.	Really dismiss {0}? Experience and skills will be lost.
+Ja, entlassen	Yes, dismiss
+Entlassen	Dismiss
+Erfahrung und Fähigkeiten gehen verloren	Experience and skills will be lost
+Kein Kellermeister	No cellar master
+Die Stelle ist frei	The position is vacant
+Ohne Kellermeister gibt es keinen Güte-Zuschlag – und weder Sekt noch Barriqueweine. Wähle links aus den Bewerbungen dieses Jahres.	Without a cellar master there is no quality bonus – and neither Sekt nor barrique wine. Choose from this year's applications on the left.
+kein Zuschlag	no bonus
+nicht möglich	not possible
+0 €/Monat	€0/month
+Was Kellermeister können	What cellar masters can do
+Alle Bewerber sind vergeben – im Januar kommen neue.	All applicants are taken – new ones arrive in January.
+Erfahrung: mit den Dienstjahren wächst der Zuschlag.	Experience: the bonus grows with years of service.
+Tanks & Fässer	Tanks & barrels
+ (Jg.	 (Jg.
+Jahrgang Jahr {0}	Vintage year {0}
+Güte	Quality
+Ab Hof{0}{1} gehen etwa {2} Flaschen im Monat weg.	Cellar door{0}{1}: about {2} bottles sell per month.
+ & online	 & online
+ & Vinothek	 & wine shop
++tank	+tank
++barrique	+barrique
+Tank	Tank
+{0} / {1} hl	{0} / {1} hl
+keins	none
+noch {0} Mon.	{0} mo. left
+reif	ready
+leer	empty
+Tanks voll	Tanks full
+{0} frei	{0} free
+Tank kaufen	Buy tank
+{0} je hl	{0} per hl
+Tanks · Seite	Tanks · page
+{0} belegt · {1} frei – {2} Monate im Eichenfass, vor allem Rotwein gewinnt an Güte	{0} in use · {1} free – {2} months in oak, red wine gains the most quality
+Noch keine Fässer – Eichenfässer heben die Güte, vor allem bei Rotwein	No barrels yet – oak raises quality, especially for red wine
+Fässer kaufen	Buy barrels
+Fässer · Seite	Barrels · page
+{0} Bewerber findest du unter „Kellermeister“ ›	{0} Applicants: see “Cellar master” ›
+Krise der Großkellereien: Fasswein bringt noch {0} nur den halben Preis.	Crisis at the large wineries: bulk wine fetches only half price for another {0}.
+Barriquefass	Barrique
+Edelstahltank	Stainless steel tank
+Jg. {0} · {1} · gepanscht: {2}	Vtg. {0} · {1} · adulterated: {2}
+Stufe	Level
+Menge	Quantity
+{0} · {1} Fl.	{0} · {1} btl.
+Reife	Maturity
+noch {0}	{0} left
+ausgebaut	finished
+Menge für die Aktion (ab {0} hl)	Quantity for the action (from {0} hl)
+Menge für die Aktion	Quantity for the action
+Abfüllen	Bottle
+{0} Flaschen · kostet {1}{2}	{0} bottles · costs {1}{2}
+ · Prüfpunkte schon geholt	 · inspection points already earned
+Als Fasswein verkaufen	Sell in bulk
+sofort +{0} · keine Punkte{1}	+{0} at once · no points{1}
+ · Krise: halber Preis	 · crisis: half price
+Sekt ansetzen	Start Sekt
+Ins Barrique umlagern	Move to barrique
+ganze Charge · {0}	whole batch · {0}
+Jetzt möglich: {0} – unter „…“	Now possible: {0} – under “…”
+Mehr unter „…“: Federweißer, Panschen	More under “…”: Federweißer, adulteration
+{0} verkaufen	Sell {0}
+{0} · +{1} · diesen Monat noch {2}	{0} · +{1} · {2} more this month
+Kellertricks	Cellar tricks
+Fliegt es auf, wird aller gepanschte Wein beschlagnahmt – dazu Strafe, Punktabzug und ein Skandal.	If it comes to light, all adulterated wine is seized – plus a fine, lost points and a scandal.
+{0}{1} % Menge	{0}{1}% volume
+{0}{1} Güte	{0}{1} quality
+eine Stufe höher	one level higher
+zwei Stufen höher	two levels higher
+{0} Stufen höher	{0} levels higher
+Panschen: {0}	Adulterate: {0}
+{0} · {1} % Risiko bei der Prüfung	{0} · {1}% risk at inspection
+‹ Zurück zu Abfüllen & Verkauf	‹ Back to bottling & sales
+Barriquefässer	Barriques
+Edelstahltanks	Stainless steel tanks
+Eichenfässer für den Ausbau	Oak barrels for ageing
+Mehr Platz für die Ernte	More room for the harvest
+Vorhanden	Owned
+Belegt	In use
+Frei	Free
+Preis je hl	Price per hl
+Wie viel?	How much?
++{0} hl · kostet {1} · danach {2}	+{0} hl · costs {1} · then {2}
+Eichenfässer – vor allem Rotwein gewinnt an Güte (+{0}, Weißwein +{1}). Der Wein reift {2} Monate im Fass und macht so lange Platz im Tank. Nutzbar nur mit einem Kellermeister, der Barrique beherrscht.	Oak barrels – red wine gains the most quality (+{0}, white wine +{1}). The wine ages in the barrel for {2} months and frees up tank space meanwhile. Only usable with a cellar master skilled in barrique.
+Was bei der Lese nicht mehr in die Tanks passt, geht sofort billig an die Kellerei. Wein im Barrique belegt keinen Tank.	Anything that no longer fits into the tanks at harvest is sold off cheaply at once. Wine in barriques takes up no tank space.
+Edelstahltanks ›	Stainless steel tanks ›
+Barriquefässer ›	Barriques ›
+‹ Zurück zu den Chargen	‹ Back to the batches
+Dein Keller	Your cellar
+Kein Wein im Tank	No wine in the tank
+Gelesen wird ab August im Weinberg. Der Most kommt in die Tanks, reift dort einige Monate und wird dann abgefüllt, als Fasswein verkauft oder zu Sekt.	Harvest begins in August in the vineyard. The must goes into the tanks, matures there for a few months and is then bottled, sold in bulk or made into Sekt.
+ · noch {0} Mon.	 · {0} mo. left
+keiner	none
+Zum Weinberg ›	To the vineyard ›
+Reben pflegen und im Herbst lesen	Tend the vines and harvest in autumn
+Tank kaufen ›	Buy tank ›
+mehr Platz für die Ernte · {0} je hl	more room for the harvest · {0} per hl
+Barriquefässer kaufen ›	Buy barriques ›
+mehr Güte, vor allem für Rotwein · {0} je hl	more quality, especially for red wine · {0} per hl
+Zum Flaschenlager ›	To the bottle store ›
++ {0} weitere Lagen	+ {0} more plots
+Hofladen	Cellar door
+Spätfrostgefahr diesen Monat: {0} %{1}	Risk of late frost this month: {0}%{1}
+ · Kerzen stehen	 · candles in place
+Eiswein-Frost im Dezember: {0} %	Ice wine frost in December: {0}%
+Klima: +{0} Wärmestufen seit Beginn	Climate: +{0} warmth levels since the start
+Vorspulen	Fast-forward
+Zug beenden	End turn
+Monat beenden	End month
+weiter in {0}{1}{2}	on to {0}{1}{2}
+den 	den 
+ · Leertaste	 · space bar
+Auktion	Auction
+Junganlage	Young vines
+gelesen	harvested
+wird versteigert · {0}	up for auction · {0}
+Brache · {0}	Fallow · {0}
+{0} · Junganlage	{0} · young vines
+{0} · gelesen	{0} · harvested
+{0} · hängt für Eiswein	{0} · hanging for ice wine
+{0} · {1} °Oe	{0} · {1} °Oe
+{0}: {1} · noch {2} Mon.	{0}: {1} · {2} mo. left
+Neuigkeiten	News
+Keine besonderen Vorkommnisse im letzten Monat.	No notable events last month.
+Schutz vor Sabotage	Protection from sabotage
+Nachfrage	Demand
+Kosten	Costs
+Diesen Monat · {0} {1}	This month · {0} {1}
+Aufgabe	task
+Aufgaben	tasks
+Zur Gutsplanung ›	To estate planning ›
+Entscheiden ›	Decide ›
+Zum {0} ›	Go to {0} ›
+Lexikon	Lexicon
+Kurz erklärt – ersetzt das Handbuch.	Briefly explained – replaces the manual.
+Begriff {0} von {1}	Term {0} of {1}
+Übernimm ein Weingut mit 10 ha, keltere die besten Weine und miss dich mit klugen Computer-Winzern.	Take over an estate with 10 ha, press the finest wines and compete with clever computer winemakers.
+Noch kein Spielstand vorhanden	No saved game yet
+Neues Spiel	New game
+Freies Spiel: Gebiet, Gegner und Spiellänge frei wählbar	Free play: choose region, opponents and game length
+noch nicht gespielt	not played yet
+Bestwert heute: {0} Punkte	Best today: {0} points
+Laden und löschen	Load and delete
+1 Spielstand · laden und löschen	1 saved game · load and delete
+{0} Spielstände · laden und löschen	{0} saved games · load and delete
+Beenden	Quit
+Jede Partie wird nach jedem Zug automatisch gespeichert	Every game is saved automatically after each turn
+Alle Weingüter, Personen, Siegel und Prämierungen sind frei erfunden.	All estates, people, labels and awards are fictitious.
+Lizenzen	Licences
+Weingut Sonnenhang	Weingut Sonnenhang
+Weingut Silberlay	Weingut Silberlay
+Gut Lerchenhöhe	Gut Lerchenhöhe
+Weingut Goldkuppe	Weingut Goldkuppe
+Rebhof Abendrot	Rebhof Abendrot
+Weingut Kranichgrund	Weingut Kranichgrund
+Hofgut Schieferturm	Hofgut Schieferturm
+Weingut Mondterrasse	Weingut Mondterrasse
+Gut Wildrosenberg	Gut Wildrosenberg
+Weingut Nebeltal	Weingut Nebeltal
+Winzerhof Dreilinden	Winzerhof Dreilinden
+Weingut Kupferlay	Weingut Kupferlay
+Spieler {0}	Player {0}
+Spielart und Ziel	Mode and goal
+Gebiet wählen	Choose region
+Mitspieler und Optionen	Players and options
+Vorherige Auswahl	Previous choice
+Nächste Auswahl	Next choice
+Winzer	Winemaker
+AI	AI
+Noch kein Wein, der antreten könnte. Nur amtlich geprüfte Flaschen dürfen zur Prämierung – im Keller abfüllen und prüfen lassen.	No wine that could compete yet. Only officially inspected bottles may enter – bottle wine in the cellar and have it inspected.
+Wertung Ende {0} – letzte Gelegenheit zum Anmelden!	Judging at the end of {0} – last chance to enter!
+Wertung Ende {0} – noch {1} {2} zum Anmelden	Judging at the end of {0} – {1} {2} left to enter
+Monat	month
+Monate	months
+Gebühr {0} je Wein · angemeldet {1} / {2}	Fee {0} per wine · entered {1} / {2}
+Wertung = Güte + Bonus der Stufe ± {0} Punkte Tagesform. Danach: {1} im {2} ({3}).	Score = quality + level bonus ± {0} points for form on the day. Next: {1} in {2} ({3}).
+ab {0}	from {0}
++{0} Bekanntheit	+{0} renown
+Keine Medaille in Reichweite	No medal within reach
+{0} so gut wie sicher	{0} almost certain
+{0} sicher, {1} möglich	{0} certain, {1} possible
+{0} möglich	{0} possible
+{0} · Jg. {1}	{0} · vtg. {1}
+Erwartete Wertung	Expected score
+angemeldet	entered
+Kann antreten · Gebühr {0}	Can compete · fee {0}
+Prämierungen	Awards
+Medaillen bringen Punkte und Bekanntheit	Medals bring points and renown
+Zweimal im Jahr bewertet eine Jury eingereichte Weine: im {0} die {1}, im {2} die {3}. Je Prämierung dürfen höchstens {4} geprüfte Weine antreten; {5}	Twice a year a jury judges submitted wines: the {1} in {0} and the {3} in {2}. At most {4} inspected wines may enter each competition; {5}
+angemeldeter Wein bleibt im Verkauf, solange du ihn nicht zurückhältst. Medaillen erhöhen seinen Preis.	entered wine stays on sale unless you hold it back. Medals raise its price.
+angemeldete Flaschen bleiben bis zur Wertung im Lager.	entered bottles stay in the store until the judging.
+{0} · Jahrgang {1} · {2} Fl.	{0} · vintage {1} · {2} btl.
+Bonus für Sekt	Bonus for Sekt
+Bonus der Stufe	Level bonus
+Angemeldet	Entered
+Die Jury wertet Ende {0}.	The jury judges at the end of {0}.
+Anmelden: {0}	Enter: {0}
+Gebühr {0} · Wertung Ende {1}	Fee {0} · judging at the end of {1}
+{0} {1} (Jg. {2})	{0} {1} (vtg. {2})
+Wertung {0}	Score {0}
+Noch kein Wein angemeldet. Bis zu {0} Weine dürfen antreten – die mit der höchsten erwarteten Wertung stehen links vorn.	No wine entered yet. Up to {0} wines may compete – those with the highest expected score are at the front on the left.
+{0} gewonnen · {1} Gold	{0} won · {1} gold
+{0} J. {1}	{0} Y{1}
+Krone	Crown
+Regio	Regional
+Die prämierten Weine sind verkauft – ihre Medaillen zählen weiter.	Wines sold – their medals still count.
+Noch leer – die erste Medaille wartet.	Still empty – the first medal awaits.
+Medaillen der Weine, die noch im Lager liegen.	Medals of the wines still in stock.
+Jeder Wein kann je Prämierung nur einmal eine Medaille holen.	Each wine can win only one medal per competition.
+J	J
+F	F
+S	S
+O	O
+N	N
+D	D
+{0} Bekanntheit{1}	{0} renown{1}
+ (statt +{0})	 (instead of +{0})
+Kampagne buchen	Book campaign
+Beiträge und Anzeigen im Netz halten das Weingut im Gespräch – jeden Monat buchbar.	Posts and ads online keep the estate in the conversation – bookable every month.
+Hoffest ausrichten	Host estate party
+Weinprobe und Fest auf dem eigenen Hof – in der warmen Jahreszeit von Mai bis September.	Tasting and party at your own estate – in the warm season from May to September.
+Messestand buchen	Book fair stand
+Ein Stand auf der großen Weinmesse bringt Händler und Presse – nur im März.	A stand at the big wine fair attracts merchants and press – only in March.
+Für diesen Monat gebucht	Booked for this month
+Diesen Monat möglich	Possible this month
+Wieder möglich im {0}	Possible again in {0}
+{0} · Bekanntheit {1}	{0} · renown {1}
+Geöffnet – noch {0} {1}	Open – {0} {1} left
+Hatte dieses Jahr schon geöffnet	Has already been open this year
+Geschlossen – kann jetzt öffnen	Closed – can open now
+Geschlossen – öffnet wieder ab {0}	Closed – opens again from {0}
+Vier Monate Ausschank auf dem Hof: +{0} % Ab-Hof-Kundschaft, einmal im Jahr (März–Oktober).	Four months of serving wine at the estate: +{0}% cellar-door customers, once a year (March–October).
++{0} % Nachfrage für {1} Monate · {2} Bekanntheit	+{0}% demand for {1} months · {2} renown
+Straußwirtschaft öffnen	Open seasonal tavern
+{0} · {1} Monate mehr Gäste	{0} · {1} months of extra guests
+Wirkung	Effect
+Möglich in	Possible in
+Bekanntheit	Renown
+Wie viele Kunden das Weingut kennen	How many customers know the estate
+von 100	of 100
+Ruf	Reputation
+Ab Hof	Cellar door
+{0} Fl./Monat	{0} btl./month
+Verfall	Decay
+−{0} im Monat	−{0} per month
+Werbewirkung	Ad effect
+Bekannte Güter verkaufen mehr Flaschen ab Hof und erzielen höhere Preise; ab {0} melden sich Importeure.	Well-known estates sell more bottles at the cellar door and get higher prices; from {0} importers get in touch.
+Verfall: Jeden Monat gehen {0} % der Bekanntheit verloren – wer nichts tut, gerät in Vergessenheit.	Decay: {0}% of renown is lost every month – do nothing and you will be forgotten.
+Sättigung: Je bekannter das Gut schon ist, desto weniger bringt jede weitere Maßnahme, Medaille oder Lieferung.	Saturation: the better known the estate already is, the less each further campaign, medal or delivery brings.
+Laufende Effekte	Current effects
+Zurzeit wirkt nichts Besonderes auf Nachfrage oder Preise. Ereignisse, Hoffeste und die Straußwirtschaft erscheinen hier.	Nothing special is affecting demand or prices at the moment. Events, estate parties and the seasonal tavern appear here.
+{0} · noch {1} {2}	{0} · {1} {2} left
+Nachfrage durch Effekte	Demand from effects
+Preise durch Effekte	Prices from effects
+unverändert	unchanged
+Anfragen	Requests
+gelten zwei Monate – annehmen oder ablehnen	valid for two months – accept or decline
+Angenommene Aufträge · {0} / {1}	Accepted orders · {0} / {1}
+Verpasster Termin: {0} % des Auftragswerts Vertragsstrafe	Missed deadline: penalty of {0}% of the order value
+frei	free
+Ab dem zweiten Jahr fragen Kunden nach deinen Weinen.	From the second year on, customers will ask for your wines.
+Gerade liegen keine Anfragen vor – neue kommen regelmäßig.	No requests right now – new ones arrive regularly.
+Keine laufenden Aufträge.	No current orders.
+{0} Flaschen {1}	{0} bottles of {1}
+ · mit Bio-Siegel „{0}“ oder höher	 · with organic label “{0}” or higher
+den {0}{1}	{0}{1}
+Letzter Monat zum Liefern!	Last month to deliver!
+Noch {0} Monate Zeit.	{0} months left.
+{0}/Fl. · zusammen {1}	{0}/btl. · {1} in total
+Liefern bis {0}	Due by {0}
+Passend im Lager: {0} / {1} Fl.	Suitable stock: {0} / {1} btl.
+Die Anfrage gilt bis Ende {0}.	Request valid until end of {0}.
+ANGENOMMENER AUFTRAG	ACCEPTED ORDER
+ANFRAGE	REQUEST
+{0} Flaschen	{0} bottles
+Preis je Flasche	Price per bottle
+Auftragswert	Order value
+Lohn	Reward
++{0} Punkte · +{1} Bekanntheit	+{0} points · +{1} renown
+Liefertermin	Delivery date
+Zeit	Time
+Anfrage gilt bis	Request valid until
+Strafe bei Verzug	Penalty if late
+Passender Vorrat	Suitable stock
+{0} / {1} Fl.	{0} / {1} btl.
+Der Kunde verlangt ein Bio-Siegel – das Weingut trägt keins.	The customer requires an organic label – your estate has none.
+Kein geprüfter, fertiger Wein im Lager erfüllt den Wunsch. Rosé zählt nicht als Ersatz.	No inspected, finished wine in stock meets the request. Rosé doesn't count as a substitute.
+{0} Fl. · Güte {1}	{0} btl. · quality {1}
+… und {0} weitere Posten	… and {0} more lots
+Geliefert werden die einfachsten passenden Weine zuerst – die besten bleiben für den Hofladen.	The simplest suitable wines are delivered first – the best stay for the cellar door.
+Jetzt liefern	Deliver now
++{0} · +{1} Punkte · +{2} Bekanntheit	+{0} · +{1} points · +{2} renown
+Alles da – die Lieferung kann sofort hinaus.	Everything is here – the delivery can leave right away.
+Es fehlen noch {0} passende Flaschen: abfüllen und prüfen lassen.	{0} suitable bottles are still missing: bottle wine and have it inspected.
+Annehmen	Accept
+Liefern bis {0} · sonst {1} Strafe	Deliver by {0} · otherwise {1} penalty
+Die Anfrage verfällt ohne Folgen	The request lapses without consequences
+Aufträge	Orders
+{0} / {1} Aufträge angenommen	{0} / {1} orders accepted
+Kunden bestellen größere Mengen eines bestimmten Weins bis zu einem Termin – besser bezahlt als im Hofladen, dazu Siegpunkte. Wer den Termin verpasst, zahlt {0} % des Auftragswerts Vertragsstrafe.	Customers order larger quantities of a particular wine by a deadline – better paid than at the cellar door, plus victory points. If you miss the deadline, you pay a penalty of {0}% of the order value.
+Bisher geliefert	Delivered so far
+Auftrag	Order
+Exportverträge erfüllt	Export contracts fulfilled
+Flaschen verkauft	Bottles sold
+Sobald eine Anfrage vorliegt, steht sie links. Antippen zeigt hier die Einzelheiten – annehmen, ablehnen oder liefern.	As soon as there is a request, it appears on the left. Click it to see the details here – accept, decline or deliver.
+Keine Anfrage aus dem Ausland	No request from abroad
+Importeure melden sich gelegentlich bei Weingütern ab Bekanntheit {0} (aktuell {1}{2}). Ein Vertrag läuft zwölf Monate: Jeden Monat geht eine feste Menge automatisch hinaus. Fehlende Flaschen kosten {3} Strafe je Flasche; wer vollständig liefert, bekommt +{4} Punkte.	Importers occasionally contact estates with renown from {0} (currently {1}{2}). A contract runs for twelve months: a fixed quantity goes out automatically every month. Missing bottles cost a penalty of {3} each; deliver in full and you get +{4} points.
+ – noch zu unbekannt	 – still too unknown
+Anfrage aus {0} · {1} Monate	Request from {0} · {1} months
+Vertrag mit {0}	Contract with {0}
+{0} Flaschen pro Monat zu {1} · mindestens {2}, Güte ab {3}	{0} bottles per month at {1} · at least {2}, quality from {3}
+Passender Vorrat: {0} Fl. – {1}	Suitable stock: {0} btl. – {1}
+reicht für {0} {1}	lasts for {0} {1}
+zu wenig für eine Monatslieferung	not enough for one monthly delivery
+Geliefert wird automatisch am Monatsende. Fehlende Flaschen kosten {0} Strafe je Flasche; wer ein Jahr lang vollständig liefert, bekommt +{1} Punkte. Die Anfrage gilt nur diesen Monat.	Delivery is automatic at the end of the month. Missing bottles cost a penalty of {0} each; deliver in full for a year and you get +{1} points. The request is only valid this month.
+{0} im Monat	{0} per month
+ohne Folgen	no consequences
+Monat noch	month left
+Monate noch	months left
+bringt {0} im Monat	brings {0} per month
+{0} {1} mit Fehlmengen – der Punktebonus ist verloren. Fehlende Flaschen kosten {2} Strafe je Flasche.	{0} {1} with shortfalls – the point bonus is lost. Missing bottles cost a penalty of {2} each.
+Geliefert wird automatisch am Monatsende, vor dem Hofverkauf. Bisher vollständig – am Ende winken +{0} Punkte; fehlende Flaschen kosten {1} je Flasche.	Delivery is automatic at the end of the month, before cellar-door sales. Complete so far – +{0} points await at the end; missing bottles cost {1} each.
+Hofladen{0}{1}	Cellar door{0}{1}
+, Online-Shop	, online shop
+, Vinothek	, wine shop
+Ab Hof diesen Monat	Cellar door this month
+≈ {0} Flaschen	≈ {0} bottles
+Nachfrage über {0}	Demand: {0}
+Verkaufsbereit	Ready for sale
+Voraussichtlich	Expected
+{0} Fl. · +{1}	{0} btl. · +{1}
+kein Verkauf	no sales
+Preise ab Hof: {0} ›	Cellar-door prices: {0} ›
+Listenpreis	List price
+Verkauf am Monatsende, nach Vertriebskosten.	Sold at the end of the month, after sales costs.
+Aufträge & Export	Orders & export
+Marketing	Marketing
+ Rosé	 Rosé
+Noch keine geprüften Flaschen im Lager	No inspected bottles in stock yet
+Der Großhandel nimmt nur amtlich geprüfte Weine – dafür sofort{0}. Fülle im Keller ausgebauten Wein ab und lass ihn prüfen; dann steht jeder Posten hier zur Auswahl.	Wholesale only accepts officially inspected wines – but pays at once{0}. Bottle finished wine in the cellar and have it inspected; then every lot appears here.
+, ab {0} Flaschen	, from {0} bottles
+ und in jeder Menge	 and in any quantity
+Zum Keller ›	To the cellar ›
+{0} {1} · {2} Flaschen · Großhandel zahlt {3} % vom Hofpreis	{0} {1} · {2} bottles · wholesale pays {3}% of the cellar-door price
+geprüfter Posten	inspected lot
+geprüfte Posten	inspected lots
+Jahrgang {0}	Vintage {0}
+Im Lager	In stock
+zur Prämierung angemeldet	entered for awards
+alles: +{0}	all: +{0}
+Großhandel dieses Jahr	Wholesale this year
+zahlt {0} %	pays {0}%
+Bisher {0} Flaschen geliefert. Je mehr im Jahr, desto weniger zahlt der Großhandel – mindestens {1} % des üblichen Preises. Zum Jahreswechsel erholt er sich.	{0} bottles delivered so far. The more per year, the less wholesale pays – at least {1}% of the usual price. It recovers at the turn of the year.
+{0} · Jahrgang {1} · amtlich geprüft	{0} · vintage {1} · officially inspected
+{0} je Flasche	{0} per bottle
+Großhandelspreis	Wholesale price
+Menge für den Verkauf (ab {0} Flaschen)	Quantity to sell (from {0} bottles)
+Menge für den Verkauf	Quantity to sell
+{0} von {1} Fl.	{0} of {1} btl.
+An den Großhandel verkaufen	Sell to wholesale
+{0} Flaschen · sofort +{1}	{0} bottles · +{1} at once
+Zum Vergleich: Ab Hof brächten dieselben Flaschen etwa {0} (nach Vertriebskosten) – dort gehen aber nur rund {1} Flaschen im Monat weg.	For comparison: at the cellar door the same bottles would bring about {0} (after sales costs) – but only about {1} bottles sell there per month.
+Zur Prämierung angemeldet: Wird der Posten ganz verkauft, verfällt die Anmeldung.	Entered for awards: if the whole lot is sold, the entry lapses.
+Zuletzt prämiert: {0} – {1}, Jahr {2}	Latest award: {0} – {1}, year {2}
+Sofort Geld statt Warten	Money now instead of waiting
+Der Großhandel kauft geprüfte Flaschen {0} – für {1} % des Preises ab Hof. Das lohnt sich, wenn das Lager überquillt oder das Konto leer ist.	Wholesale buys inspected bottles {0} – at {1}% of the cellar-door price. That pays off when the store is overflowing or the account is empty.
+ab {0} Stück oder ganze Restposten	from {0} bottles or entire remnants
+in jeder Menge	in any quantity
+Nachfrage ab Hof	Cellar-door demand
+Kurz	Short
+300 Punkte	300 points
+600 Punkte	600 points
+Klassisch	Classic
+1000 Punkte	1000 points
+Endlos	Endless
+ohne Punkteziel	no target score
+Geheimtipp	Hidden gem
+bekannt	known
+renommiert	renowned
+weltberühmt	world-famous
+kaum Ausflügler	hardly any visitors
+einige Ausflügler	some visitors
+viele Ausflügler	many visitors
+{0} · {1} Punkte	{0} · {1} points
+Endlos · {0} Jahre	Endless · {0} years
+Endlos · ohne Zeitlimit	Endless · no time limit
+Spiellänge	Game length
+Spieldauer	Duration
+{0} Jahre	{0} years
+∞ ohne Limit	∞ no limit
+Nach {0} Jahren endet das Spiel, wer dann die meisten Punkte hat, gewinnt.	The game ends after {0} years; whoever has the most points then wins.
+Das Endlosspiel läuft, bis du es beendest oder pleitegehst. Die Rangliste zeigt jederzeit den Stand.	The endless game runs until you end it or go bankrupt. The ranking always shows the current standing.
+Ziel: {0} Punkte	Goal: {0} points
+Wer zuerst {0} Punkte erreicht, gewinnt die Partie. Ohne Zeitlimit.	The first to reach {0} points wins the game. No time limit.
+Schwierigkeitsgrad	Difficulty level
+{0} Startkapital	{0} starting capital
+Computergegner spielen auf der Stufe „{0}“ – in Schritt 3 für jeden einzeln änderbar.	Computer opponents play at level “{0}” – adjustable individually in step 3.
+Mit den Originalregeln spielen die Computergegner immer gleich stark.	With the original rules computer opponents always play at the same strength.
+Hauptmenü	Main menu
+Weiter: Gebiet wählen  ›	Next: choose region  ›
+Deine Partie	Your game
+Schwierigkeit	Difficulty
+Startkapital	Starting capital
+Erlöse	Revenue
+Anbaugebiet	Region
+an	on
+aus	off
+Zufallsereignisse	Random events
+Seed	Seed
+Weingüter · {0} {1}, {2} KI	Estates · {0} {1}, {2} AI
+Mensch	Human
+Menschen	Humans
+KI: {0}	AI: {0}
+Hier liegt dein Weingut – die Mitspieler ziehen mit.	This is where your estate is – the other players move with you.
+Wärme	Warmth
+Frost	Frost
+Nässe	Rain
+beschleunigt die Reife	speeds up ripening
+Spätfrost, aber auch Chance auf Eiswein	late frost, but also a chance of ice wine
+Krankheitsdruck durch Nässe	disease pressure from rain
+Auf jeder Karte außerdem: Startsorte und Renommee. Tippe ein Gebiet an, um es zu wählen.	Also on every card: starting variety and prestige. Click a region to choose it.
+Zurück	Back
+Weiter: Mitspieler  ›	Next: players  ›
+Spätfrost, aber Chance auf Eiswein	late frost, but a chance of ice wine
+Krankheitsdruck	disease pressure
+Steillagen	Steep slopes
+teurere Handarbeit bei Pflege und Lese, dafür mehr Güte	dearer manual work for care and harvest, but more quality
+Renommee	Prestige
+wirkt auf die Flaschenpreise	affects bottle prices
+Weintourismus	Wine tourism
+mehr Kundschaft ab Hof	more cellar-door customers
+Ertrag	Yield
+Ertragsniveau der Weinberge	Yield level of the vineyards
+Bodenpreis	Land price
+Wert der Weinberge, Kreditrahmen, Versteigerungen	Vineyard value, credit line, auctions
+Startsorte	Starting variety
+Gedeiht hier besonders gut: {0}	Thrives especially well here: {0}
+Bis zu vier Weingüter – Menschen spielen abwechselnd am selben Gerät.	Up to four estates – humans take turns on the same device.
+Weingüter	Estates
+Name	Name
+Gesteuert von	Controlled by
+KI: {0}{1}	AI: {0}{1}
+ (leicht)	 (easy)
+Mitspieler entfernen	Remove player
+Spielt im Wechsel mit den anderen Menschen am selben Gerät (Hot-Seat).	Takes turns with the other humans on the same device (hot seat).
+Das bist du.	That's you.
++ Weingut hinzufügen	+ Add estate
+Ein weiterer Computergegner oder ein Mensch am selben Gerät	Another computer opponent or a human on the same device
+Freier Platz	Free seat
+Mehrere Menschen spielen abwechselnd am selben Gerät (Hot-Seat). Versteigerungen gibt es nur unter Weingütern im selben Gebiet – und gegen auswärtige Investoren.	Several humans take turns on the same device (hot seat). Auctions only take place among estates in the same region – and against outside investors.
+Mindestens ein Weingut muss von einem Menschen gespielt werden.	At least one estate must be played by a human.
+Welt	World
+🌡️ Klimawandel	🌡️ Climate change
+Jedes Jahr etwas wärmer: frühere Reife, mehr Hitze, seltener Eiswein.	A little warmer every year: earlier ripening, more heat, ice wine rarer.
+🎲 Zufallsereignisse	🎲 Random events
+Glücksfälle und Rückschläge – von der Wandergruppe bis zum Kellerbrand.	Strokes of luck and setbacks – from hikers to a cellar fire.
+neu würfeln	reroll
+Gleicher Seed, gleiche Einstellungen – gleiche Partie.	Same seed, same settings – same game.
+📜 Erweiterte Regeln	📜 Extended rules
+Preise selbst setzen, Jahresziele, Ambitionen, Gutsausbau, Lese in Halbmonaten, Gegner in vier Stufen.	Set your own prices, annual goals, ambitions, estate expansion, half-month harvest turns, opponents in four levels.
+Klassisch: die Regeln des ursprünglichen Spiels, ein Zug je Monat.	Classic: the rules of the original game, one turn per month.
+Partie beginnen	Start game
+Mindestens ein Weingut muss ein Mensch spielen	At least one estate must be played by a human
+Spielstand	Saved game
+{0}, Jahr {1}{2}	{0}, year {1}{2}
+ von {0}	 of {0}
+heute, {0}	today, {0}
+Noch keine Spielstände vorhanden.	No saved games yet.
+Starte ein Spiel – es erscheint dann hier.	Start a game – it will appear here.
+Ablage: {0}	Location: {0}
+Tages-Challenge {0}	Daily challenge {0}
+Punkte	Points
+Spielart	Mode
+ · beendet	 · finished
+Gespeichert	Saved
+Wirklich löschen	Really delete
+Behalten	Keep
+Laden	Load
+Löschen	Delete
+{0} · für alle dieselbe Partie	{0} · the same game for everyone
+Szenario des Tages	Scenario of the day
+📅 {0} Jahre	📅 {0} years
+🌡️ ohne Klimawandel	🌡️ no climate change
+Gewertet werden die Punkte am Ende der vorgegebenen Jahre – gleiches Szenario, Gebiet, Wetter und dieselben Gegner für alle.	The points at the end of the given years count – same scenario, region, weather and opponents for everyone.
+Noch nicht gespielt	Not played yet
+🏅 Dein Bestwert heute: {0} Punkte	🏅 Your best today: {0} points
+Challenge starten	Start challenge
+Hinweise zu fremder Software und zu den Namen im Spiel	Notes on third-party software and the names in the game
+📜 Lizenzen	📜 Licences
+WinzerAI steht unter der MIT-Lizenz und nutzt quelloffene Software von Dritten. Alle Namen von Weingütern, Personen, Siegeln und Prämierungen im Spiel sind frei erfunden.	WinzerAI is released under the MIT licence and uses third-party open-source software. All names of estates, people, labels and awards in the game are fictitious.
+Die Lizenztexte der Fremdsoftware liegen der ausgelieferten Fassung als THIRD-PARTY-NOTICES.txt bei. Diese Fassung ist ein Entwicklerbau ohne die Datei.	The licence texts of the third-party software are included with the released version as THIRD-PARTY-NOTICES.txt. This is a development build without that file.
+Alle Lizenztexte, auch die der Bausteine von Skia, HarfBuzz und .NET, stehen in THIRD-PARTY-NOTICES.txt im Programmordner.	All licence texts, including those of the components of Skia, HarfBuzz and .NET, are in THIRD-PARTY-NOTICES.txt in the program folder.
+Lizenztexte öffnen	Open licence texts
+Nur in der ausgelieferten Fassung	Only in the released version
+Die Chronik ist noch leer	The chronicle is still empty
+Was auf dem Weingut geschieht, wird hier Monat für Monat festgehalten.	What happens at the estate is recorded here month by month.
+Chronik	Chronicle
+Noch keine Einträge	No entries yet
+Eintrag	entry
+Einträge	entries
+ · {0} gute	 · {0} good
+ · {0} schlechte	 · {0} bad
+ Nachricht	 news item
+ Nachrichten	 news items
+‹ Früher	‹ Earlier
+Später ›	Later ›
+{0}, Blatt {1} von {2} · Seite {3} von {4}	{0}, sheet {1} of {2} · page {3} of {4}
+Seite {0} von {1}	Page {0} of {1}
+Logbuch seit {0}, Jahr {1}	Logbook since {0}, year {1}
+Monat antippen, um ihn aufzuschlagen.	Click a month to open it.
+Vorheriger Eintrag	Previous entry
+Nächster Eintrag	Next entry
+Jahr {0}	Year {0}
+Bilanz Jahr {0}	Balance, year {0}
+Gute Nachrichten	Good news
+Schlechte Nachrichten	Bad news
+Sonstige Einträge	Other entries
+Zum neuesten Eintrag	To the latest entry
+ist aufgeschlagen	is open
+Punkt	point
+Alle Meilensteine erreicht!	All milestones reached!
+Mehr kann ein Weingut nicht erreichen.	An estate can't achieve more than this.
+Nächstes Ziel	Next goal
+Ziel {0}	Goal {0}
+noch offen	still open
+Alle Meilensteine	All milestones
+{0} von {1} Meilensteinen erreicht	{0} of {1} milestones reached
+Erfolge	Achievements
+Meilensteine bringen Punkte und etwas Bekanntheit.	Milestones bring points and some renown.
+von {0}	of {0}
+aus Meilensteinen	from milestones
+{0} noch offen	{0} still open
++ {0} {1} · + {2} Bekanntheit	+ {0} {1} · + {2} renown
+Zuletzt erreicht	Most recently reached
+Noch kein Meilenstein – die erste Lese bringt den ersten.	No milestone yet – the first harvest brings the first one.
+Ziel wartet noch	goal still to come
+Ziele warten noch	goals still to come
+Finanzen	Finances
+Ausbau	Expansion
+Personal	Staff
+Weinberge	Vineyards
+Pflanzenschutz	Crop protection
+Zinsen	Interest
+Absatz ab Hof: {0} Flaschen im Monat	Cellar-door sales: {0} bottles per month
+Laufende Kosten im {0}: {1}	Running costs in {0}: {1}
+Minus kostet {0} % Zinsen p. a.	Overdraft costs {0}% interest p.a.
+nach den Monatskosten: {0}	after monthly costs: {0}
+Kredit	Loan
+Rahmen {0} · frei {1}	Limit {0} · free {1}
+Betriebswert {0} + Konto − Kredit	Business value {0} + account − loan
+Laufende Kosten im {0}	Running costs in {0}
+im Winterzug für Januar und Februar abgebucht	deducted in the winter turn for January and February
+werden am Monatsende abgebucht	deducted at the end of the month
+ · dazu {0} Unterhalt für den Gutsausbau	 · plus {0} upkeep for the estate expansion
+im Monat	per month
+ + Kellermeister	 + cellar master
+ + Vinothek	 + wine shop
+Pflege von {0} ha, davon {1} ha bestockt	Care of {0} ha, {1} ha of them planted
+Spritzsaison {0} bis {1}	Spraying season {0} to {1}
+fällt nur von {0} bis {1} an	only due from {0} to {1}
+{0} % p. a. auf den Kredit{1}	{0}% p.a. on the loan{1}
+, {0} % auf das Minus	, {0}% on the overdraft
+Jahresverlauf	Over the year
+Monatskosten nach heutigem Stand, in Tausend Euro	Monthly costs at today's level, in thousands of euros
+Die Bank leiht bis zu {0} % des Betriebswerts.	The bank lends up to {0}% of the business value.
+Rahmen	Limit
+Noch frei	Still free
+Zinssatz	Interest rate
+{0} % p. a.	{0}% p.a.
+Zinsen diesen Monat	Interest this month
+Betrag wählen	Choose amount
+Maximum · leihen {0} · tilgen {1}	Maximum · borrow {0} · repay {1}
+Die Partie ist beendet.	The game is over.
+Der Kreditrahmen ist ausgeschöpft.	The credit line is exhausted.
+{0} aufnehmen	Borrow {0}
+sofort aufs Konto · Zinsen + {0} im Monat	straight to the account · interest + {0} per month
+Es ist kein Kredit offen.	There is no outstanding loan.
+Offen sind nur {0}.	Only {0} outstanding.
+{0} tilgen	Repay {0}
+vom Konto · spart {0} Zinsen im Monat	from the account · saves {0} interest per month
+Insolvenzwarnung!	Insolvency warning!
+{0}. Noch {1} Monat{2} bis zur Insolvenz – verkaufe Wein oder Land.	{0}. {1} more {1:month|months} until insolvency – sell wine or land.
+Das Konto ist tiefer im Minus, als dein freier Kreditrahmen reicht	The overdraft exceeds your remaining credit line
+Das Konto ist im Minus und es ist kein Kreditrahmen mehr frei	The account is overdrawn and there is no credit left
+Ein Minus auf dem Konto kostet {0} % Zinsen im Jahr. Ist das Konto im Minus und der Kreditrahmen ausgeschöpft, folgt nach {1} Monaten die Insolvenz. Mehr Land, Reben und Tanks erhöhen den Rahmen.	An overdraft costs {0}% interest per year. If the account is overdrawn and the credit line exhausted, insolvency follows after {1} months. More land, vines and tanks raise the limit.
+läuft	running
+Verkauft zusätzlich ins ganze Land – je bekannter das Gut, desto mehr Bestellungen.	Also sells across the whole country – the better known the estate, the more orders.
+Absatz ab Hof im Monat	Cellar-door sales per month
+{0} → {1} Fl.	{0} → {1} btl.
+Laufende Kosten	Running costs
+Der Online-Shop läuft	The online shop is running
+Online-Shop starten	Start online shop
+kostet {0} · + {1} Flaschen Absatz im Monat	costs {0} · + {1} bottles sold per month
+geöffnet	open
+Probierstube am Hof: + {0} % Ab-Hof-Absatz und + {1} Bekanntheit zur Eröffnung.	Tasting room at the estate: + {0}% cellar-door sales and + {1} renown on opening.
+Die Vinothek ist geöffnet	The wine shop is open
+Vinothek bauen	Build wine shop
+kostet {0} · + {1} % Absatz · + {2} Bekanntheit	costs {0} · + {1}% sales · + {2} renown
+Mehr Platz für die Ernte. Was nicht in die Tanks passt, geht bei der Lese verloren.	More room for the harvest. Whatever doesn't fit into the tanks is lost at harvest.
++ 100 hl kosten {0}	+ 100 hl cost {0}
+Eichenfässer – vor allem Rotwein gewinnt an Güte. Nutzbar nur mit einem Kellermeister, der Barrique beherrscht.	Oak barrels – red wine gains the most quality. Only usable with a cellar master skilled in barrique.
+fehlt noch	still missing
+belegt {0} von {1} hl · {2} hl frei	{0} of {1} hl in use · {2} hl free
+noch keine Fässer im Keller	no barrels in the cellar yet
+Im Keller ausbauen ›	Expand in the cellar ›
+Eine Vollzeitkraft je {0} ha, mindestens eine – dazwischen in Teilzeit.	One full-time worker per {0} ha, at least one – part-time in between.
+für {0} ha Rebland, davon {1} ha bestockt	for {0} ha of vineyard land, {1} ha of it planted
+Lohn je Kraft	Wage per worker
+Arbeiter im Weinberg	Vineyard workers
+Kostenlage	Cost level
+Personal im Monat	Staff per month
+Bis {0} ha genügt eine Kraft. Danach kostet jeder weitere Hektar {1} Lohn im Monat – Land kaufen heißt auch Leute einstellen.	Up to {0} ha one worker is enough. Beyond that each further hectare costs {1} in wages per month – buying land also means hiring people.
+Jeder weitere Hektar kostet {0} Lohn im Monat – Land kaufen heißt auch Leute einstellen. Brachen brauchen dieselben Kräfte wie Rebland.	Each further hectare costs {0} in wages per month – buying land also means hiring people. Fallow land needs the same workers as planted land.
+Anderswo zu finden	Found elsewhere
+Kellermeister ›	Cellar master ›
+einstellen und entlassen im Keller	hire and dismiss in the cellar
+Marketing und Straußwirtschaft ›	Marketing and seasonal tavern ›
+Bekanntheit und Ausschank im Markt	Renown and tavern at the market
+Weitere Ausbauten & Stiftung ›	More expansions & foundation ›
+Schänke, Gästehaus, Brennerei, Schatzkammer	Tavern, guest house, distillery, treasure cellar
+1 Vollzeitkraft	1 full-time worker
+{0} Vollzeitkräfte	{0} full-time workers
+Diese Szene ist noch im Bau.	This scene is still under construction.
+Rangliste	Ranking
+Versteigerung	Auction
+Dorfgespräch	Village talk
+ · KI {0}	 · AI {0}
+Siegpunkte und Weingüter im Vergleich	Victory points and estates compared
+Gewonnen hat, wer zuerst {0} Punkte erreicht.	The first to reach {0} points wins.
+Endlosspiel: Die Rangliste zeigt den aktuellen Stand.	Endless game: the ranking shows the current standing.
+Punkte entscheiden am Ende der Partie.	Points decide at the end of the game.
+{0} Vermögen = Betriebswert + Konto − Kredit.	{0} Wealth = business value + account − loan.
+Siegpunkte bis zum Ziel	Victory points to the goal
+Siegpunkte	Victory points
+Rebfläche	Vineyard area
+Vermögen	Wealth
+ (du)	 (you)
+insolvent	insolvent
+Meilensteine	Milestones
+{0} von {1} erreicht · {2} {3} daraus. Bronze bringt 1 Punkt, Silber 3, Gold 5 – dazu etwas Bekanntheit.	{0} of {1} reached · {2} {2:point|points} from them. Bronze brings 1 point, silver 3, gold 5 – plus some renown.
+Nächste Ziele	Next goals
+So stehen die Computergegner zu dir. Kooperationen machen Nachbarn freundlicher – erwischte Sabotage, weggeschnappte Weinberge und Weinskandale verstimmen sie. Freundliche Nachbarn im selben Gebiet bieten Zusammenarbeit an, verstimmte starten Rabattaktionen oder beschweren sich öffentlich. Mit der Zeit beruhigen sich die Gemüter.	This is how the computer opponents feel about you. Cooperation makes neighbours friendlier – exposed sabotage, snatched vineyards and wine scandals upset them. Friendly neighbours in the same region offer cooperation, upset ones launch discount campaigns or complain publicly. Tempers cool over time.
+Keine Nachbarn im Spiel	No neighbours in the game
+Du wirtschaftest allein – es gibt niemanden, mit dem du dich gut oder schlecht stellen könntest.	You are on your own – there is nobody to be on good or bad terms with.
+Ohne Mitspieler gibt es weder Verhältnisse noch Intrigen.	Without other players there are neither relationships nor intrigues.
+ (Nachbar)	 (neighbour)
+{0} · KI {1}	{0} · AI {1}
+{0} · Mitspieler	{0} · player
+Mitspieler	Players
+Menschen führen keine Liste über ihr Verhältnis zu dir – was sie von dir halten, sagen sie dir selbst.	Humans don't keep a list of their relationship with you – they'll tell you themselves what they think.
+Freundlich gesinnt: bietet dir als Nachbar gelegentlich Zusammenarbeit an.	Well-disposed: as a neighbour, occasionally offers you cooperation.
+Freundlich gesinnt – Zusammenarbeit bieten aber nur Nachbarn im selben Gebiet an.	Well-disposed – but only neighbours in the same region offer cooperation.
+Neutral: weder Angebote noch Ärger zu erwarten.	Neutral: expect neither offers nor trouble.
+Verstimmt: kann eine Rabattaktion gegen dich starten (weniger Kundschaft ab Hof).	Miffed: may launch a discount campaign against you (fewer cellar-door customers).
+Verstimmt – Rabattaktionen starten aber nur Nachbarn im selben Gebiet.	Miffed – but only neighbours in the same region launch discount campaigns.
+Verfeindet: beschwert sich öffentlich über dich, das kostet Bekanntheit{0}	Hostile: complains about you publicly, which costs renown{0}
+, und startet Rabattaktionen.	, and launches discount campaigns.
+Verhältnis zu dir	Relationship with you
+{0} · Mitspieler am selben Gerät	{0} · player on the same device
+Schmutzige Tricks	Dirty tricks
+{0} % Risiko, erwischt zu werden: {1} Strafe, −{2} Bekanntheit – und das Opfer vergisst es so schnell nicht.	{0}% risk of being caught: {1} fine, −{2} renown – and the victim won't forget it in a hurry.
+−{0} Bekanntheit bei {1}	−{0} renown for {1}
+−{0} % Ertrag in einer Lage des Opfers	−{0}% yield on one of the victim's plots
+Diesen Monat hast du schon etwas riskiert	You have already taken a risk this month
+Diesen Monat ist noch eine Intrige möglich	One more intrigue is possible this month
+Höchstens eine Intrige pro Monat – Kellertricks zählen mit.	At most one intrigue per month – cellar tricks count too.
+Deine Nachtwache: noch {0} {1}	Your night watch: {0} {1} left
+Wer dich sabotiert, wird zu {0} % erwischt.	Anyone who sabotages you is caught {0}% of the time.
+Keine Nachtwache auf deinem Gut	No night watch at your estate
+Wirst du sabotiert, kannst du eine anheuern: {0} für {1} Monate, Saboteure fliegen dann zu {2} % auf.	If you are sabotaged, you can hire one: {0} for {1} months, saboteurs are then caught {2}% of the time.
+Du wirtschaftest allein – es gibt keine Nachbarn, über die man reden könnte.	You are on your own – there are no neighbours to talk about.
+Zuletzt gesehen	Last seen
+Noch nichts Neues.	Nothing new yet.
+Weinbergversteigerung {0}	Vineyard auction {0}
+im {0}	in {0}
+{0} wird live geboten: Du bietest Runde für Runde gegen Nachbarn und auswärtige Investoren. Wer am meisten zahlt, bekommt den Zuschlag. Finanzierbar sind derzeit bis zu {1}.	{0} bidding is live: you bid round by round against neighbours and outside investors. Whoever pays the most wins. You can currently finance up to {1}.
+Die Versteigerung dieses Monats: Zuschläge und offene Lose in deinem Anbaugebiet.	This month's auction: sales and open lots in your region.
+Wer bietet mit?	Who is bidding?
+Lose gehen nur an Weingüter im selben Anbaugebiet – oder an auswärtige Investoren.	Lots only go to estates in the same region – or to outside investors.
+Mitspieler – bietet live	Player – bids live
+bieten nicht bei jedem Los – und selten weit über dem Schätzwert	don't bid on every lot – and rarely far above the estimate
+Zuschlag für {0} an {1}	Sold for {0} to {1}
+nicht verkauft	not sold
+wird gerade versteigert	being auctioned right now
+Ausruf für dich finanzierbar	You can afford the starting price
+Ausruf derzeit nicht finanzierbar	You can't currently afford the starting price
+Zurzeit ist keine Versteigerung angekündigt	No auction is announced at the moment
+Etwa alle {0} bis {1} Monate kommen in jedem Anbaugebiet ein bis drei Weinberge unter den Hammer. Die Lose werden einen Monat vorher hier ausgehängt, geboten wird im Folgemonat live – Runde für Runde gegen Nachbarn und auswärtige Investoren.	About every {0} to {1} months one to three vineyards come under the hammer in each region. The lots are posted here a month in advance, and bidding is live the following month – round by round against neighbours and outside investors.
+Letzte Zuschläge	Latest sales
+Bisher wurde noch kein Weinberg versteigert.	No vineyard has been auctioned yet.
+Schätzwert je Hektar	Estimate per hectare
+Du kannst bis {0} % des Schätzwerts mitgehen	You can go up to {0}% of the estimate
+Schon der Ausruf ist nicht finanzierbar	Even the starting price is out of reach
+So läuft die Versteigerung	How the auction works
+Menschen bieten live im Versteigerungsmonat – ein verdecktes Vorabgebot gibt es für dich nicht.	Humans bid live in the auction month – there is no sealed advance bid for you.
+Computergegner und auswärtige Investoren haben Höchstgebote hinterlegt und überbieten Schritt für Schritt.	Computer opponents and outside investors have set maximum bids and outbid each other step by step.
+Wer mitgeboten und verloren hat, ist auf den Gewinner nicht gut zu sprechen.	Anyone who bid and lost won't be fond of the winner.
+In den ersten {0} Jahren bringt der Direktverkauf höchstens {1} % des Zuschlagspreises.	In the first {0} years a direct sale fetches at most {1}% of the hammer price.
+Keiner	None
+Ohne Schutz drohen bei Nässe und Hitze schwere Ausfälle.	Without protection, wet and hot weather can cause severe losses.
+Zuverlässig gegen Pilze und Schädlinge. Bio-Siegel gibt es damit nicht.	Reliable against fungi and pests. No organic label with this, though.
+Teurer und etwas schwächer – aber der Weg zu Grünblatt, Terravita und Lunaris.	Dearer and somewhat weaker – but the path to Grünblatt, Terravita and Lunaris.
+Kosten fallen von Mai bis August an	Costs are due from May to August
+Ohne Bio-Pflanzenschutz verlierst du das {0}-Siegel und die Umstellungszeit. Trotzdem wechseln?	Without organic crop protection you lose the {0} label and your conversion time. Switch anyway?
+Ohne Bio-Pflanzenschutz beginnt die Umstellung später wieder von vorn. Trotzdem wechseln?	Without organic crop protection, conversion will have to start over later. Switch anyway?
+Trotzdem wechseln	Switch anyway
+Schutz	Protection
+je Hektar und Jahr	per hectare and year
+Jedes Siegel muss beantragt werden. Wer vom Bio-Pflanzenschutz abweicht oder beim Panschen erwischt wird, verliert alle Siegel und die Umstellungszeit.	Each label must be applied for. Deviating from organic crop protection or being caught adulterating costs all labels and the conversion time.
+abgeschlossen	completed
+beginnt mit Bio-Pflanzenschutz	needs organic protection
+{0} Monate nach Bio-Vorgaben – noch ohne Siegel.	{0} months under organic rules – no label yet.
+{0} / {1} Monate	{0} / {1} months
+Wähle oben „Bio“, um die Umstellung zu beginnen.	Choose “Organic” above to begin conversion.
+dein Siegel	your label
+jetzt beantragbar	available now
+beantragbar in {0} Monat{1}	available in {0} {0:month|months}
+nach {0} Monaten {1}	after {0} months {1}
+nach der Umstellung	after conversion
+Preise +{0}	Prices +{0}
+Nachfrage +{0}	Demand +{0}
++{0} Güte bei jeder Lese	+{0} quality at every harvest
+Ertrag −{0}	Yield −{0}
+Pflanzenschutz +{0}	Crop protection +{0}
+Antrag {0}	Application {0}
+{0} im Jahr	{0} per year
+gilt für alle bestockten Lagen	applies to all planted plots
+Strategie	Strategy
+Bestockte Fläche	Planted area
+Kosten diesen Monat	Costs this month
+Kosten Mai bis August	Costs May to August
+{0} {1}-zertifiziert	{0} {1} certified
+Umstellung abgeschlossen – das Grünblatt-Siegel kann beantragt werden.	Conversion completed – you can apply for the Grünblatt label.
+In Umstellung – noch {0} Monate bis zum Grünblatt-Siegel.	In conversion – {0} {0:month|months} until the Grünblatt label.
+{0} Schutz vor Pilzen und Schädlingen · Bio-Siegel nur mit Bio-Pflanzenschutz.	{0} protection against fungi and pests · organic label only with organic crop protection.
+Aktuelles Siegel	Current label
+noch keins	none yet
+Nächstes Siegel	Next label
+Antragsgebühr	Application fee
+Jahresgebühr	Annual fee
+Wartezeit	Waiting time
+erst mit Bio-Pflanzenschutz	only with organic crop protection
+noch {0} Monat{1}	{0} {0:month|months} left
+Bringt: {0}	Brings: {0}
+{0}-Siegel beantragen	Apply for {0} label
+Antrag {0} · danach {1} im Jahr	Application {0} · then {1} per year
+Strengstes Siegel erreicht	Strictest label achieved
+Mehr als Lunaris geht nicht.	Nothing beats Lunaris.
+Wer vom Bio-Pflanzenschutz abweicht oder beim Panschen erwischt wird, verliert alle Siegel und die Umstellungszeit.	Deviating from organic crop protection or being caught adulterating costs all labels and the conversion time.
+Gefahr in diesem Monat	Risk this month
+droht im April und Mai	threatens in April and May
+−{0} Ertrag auf tragenden Lagen	−{0} yield on bearing plots
+Frostkerzen stehen bereit	Frost candles are ready
+Schutz: Frostkerzen für einen Monat	Protection: frost candles for one month
+pro Monat von Juni bis August	per month from June to August
+−{0} Ertrag · ein Netz hält {1} ab	−{0} yield · a net keeps off {1}
+{0} von {1} Parzellen mit Hagelnetz	{0} of {1} plots with hail net
+bei Sonne im Juli und August	when sunny in July and August
+−{0} Ertrag ohne Bewässerung	−{0} yield without irrigation
+{0} von {1} Parzellen bewässert	{0} of {1} plots irrigated
+Jetzt ist Saison für diese Gefahr.	This danger is in season now.
+Zurzeit keine Gefahr.	No danger at the moment.
+Hagelnetz und Bewässerung je Parzelle	Hail net and irrigation per plot
+Netz {0}/ha · Wasser {1}/ha	Net {0}/ha · water {1}/ha
+Hagelnetz installiert	Hail net installed
+hält {0} des Hagelschadens ab	keeps off {0} of hail damage
+Hagelnetz installieren	Install hail net
+{0} · hält {1} Hagelschaden ab	{0} · keeps off {1} of hail damage
+Bewässerung installiert	Irrigation installed
+schützt vor Hitze- und Dürreschäden	protects against heat and drought damage
+Bewässerung installieren	Install irrigation
+{0} · schützt vor Hitze und Dürre	{0} · protects against heat and drought
+Wetterschutz	Weather guard
+Versicherung und Frostkerzen fürs ganze Gut	Insurance and frost candles for the whole estate
+Abschluss Januar bis April für das laufende Jahr. Zahlt {0} des Schadens durch Frost, Hagel, Dürre und Unwetter.	Available January to April for the current year. Pays {0} of damage from frost, hail, drought and storms.
+Tragende Fläche	Bearing area
+Prämie	Premium
+Versichert für Jahr {0}	Insured for year {0}
+zahlt {0} des Ernteschadens	pays {0} of harvest losses
+Ernte versichern	Insure harvest
+Prämie {0} für Jahr {1}	Premium {0} for year {1}
+Spätfrostgefahr diesen Monat: {0} (−{1} Ertrag). Kerzen schützen alle tragenden Lagen für diesen Monat.	Risk of late frost this month: {0} (−{1} yield). Candles protect all bearing plots for this month.
+Spätfrost droht im April und Mai – dann lassen sich hier für einen Monat Kerzen aufstellen.	Late frost threatens in April and May – then you can set up candles here for a month.
+Spätfrostgefahr	Late frost risk
+für alle tragenden Lagen in diesem Monat	for all bearing plots this month
+Frostkerzen bereitstellen	Set up frost candles
+kostet {0} · gilt für diesen Monat	costs {0} · valid for this month
+Hagel und Dürre	Hail and drought
+Hagel Juni–August: {0} pro Monat · Dürre bei Sonne im Juli/August: {1}. Netze und Bewässerung installierst du links je Parzelle.	Hail June–August: {0} per month · drought in sunny July/August weather: {1}. Install nets and irrigation per plot on the left.
+Parzellen	Plots
+Pflanzenschutz & Bio	Crop care & organic
+Pflanzzeit	Planting season
+Lesezeit	Harvest time
+Wachstum	Growth
+Winterruhe	Winter rest
+{0} · {1} · {2} von {3} ha bestockt · {4} {5}	{0} · {1} · {2} of {3} ha planted · {4} {4:plot|plots}
+Parzelle	plot
+ideal	ideal
+gut geeignet	well suited
+geeignet	suited
+schwierig	difficult
+ungeeignet	unsuited
+lesereif	ready to pick
+pflanzbereit	ready to plant
+{0} °Oe · {1}	{0} °Oe · {1}
+Reife noch nicht begonnen	Ripening has not begun yet
+Gesundheit {0} %{1}	Health {0}%{1}
+ · Ertrag {0} %	 · yield {0}%
+Brache – gepflanzt wird im März und April.	Fallow – planting is in March and April.
+Junganlage – trägt ab dem dritten Jahr.	Young vines – bear from the third year.
+In diesem Jahr gelesen.	Harvested this year.
+Edelfäule	Noble rot
+Eiswein-Wette {0} %	Ice wine bet {0}%
+Bewässerung	Irrigation
+Steillagen {0}	Steep slopes {0}
+mehr Arbeit, mehr Güte	more work, more quality
+Renommee hebt die Preise	Prestige raises prices
+Kundschaft ab Hof	Cellar-door customers
+Ertrag {0}	Yield {0}
+Ertragsniveau im Gebiet	Yield level in the region
+Boden {0}	Land {0}
+Wert, Kredit, Auktionen	Value, credit, auctions
+Brache – bereit für eine neue Rebsorte	Fallow – ready for a new grape variety
+Junganlage – trägt ab dem dritten Jahr	Young vines – bear from the third year
+Die Trauben hängen für Eiswein	The grapes are hanging for ice wine
+In diesem Jahr gelesen	Harvested this year
+Edelfäule – das Mostgewicht steigt	Noble rot – the must weight is rising
+Die Trauben reifen	The grapes are ripening
+Die Reife hat noch nicht begonnen	Ripening has not begun yet
+Fläche	Area
+Ausstattung	Equipment
+frisch gepflanzt	freshly planted
+1 Jahr	1 year
+ · Junganlage	 · young vines
+ · halber Ertrag	 · half yield
+ · voll im Ertrag	 · full yield
+Sorte	Variety
+rot	red
+weiß	white
+Alter	Age
+Gesundheit	Health
+0 °Oe	0 °Oe
+Spl	Spl
+Asl	Asl
+Das Mostgewicht steigt ab dem Sommer, Lese ab August.	The must weight rises from summer, harvest from August.
+Reicht für {0}{1}	Enough for {0}{1}
+ · noch {0} °Oe bis {1}	 · {0} °Oe more to {1}
+Junge Reben tragen noch nicht. Im dritten Jahr gibt es die halbe, danach die volle Ernte.	Young vines don't bear yet. In the third year there is half a harvest, then a full one.
+Diese Parzelle ist für dieses Jahr gelesen. Im nächsten Sommer reifen neue Trauben.	This plot has been harvested for this year. New grapes will ripen next summer.
+Ertragsvorschau: ~{0} hl {1}	Yield forecast: ~{0} hl of {1}
+ · früh: weniger Menge	 · early: less volume
+Güte {0} · Lesekosten {1}{2}	Quality {0} · harvest costs {1}{2}
+Ertragsvorschau: Güte {0} nach heutigem Stand	Yield forecast: quality {0} as of today
+Lesekosten {0} · gelesen wird von August bis Dezember	Harvest costs {0} · harvest runs from August to December
+Ertragsvorschau	Yield forecast
+erscheint, sobald die Trauben reifen	appears once the grapes are ripening
+erst wenn die Reben tragen	only when the vines bear
+wieder im nächsten Jahr	again next year
+{0} in der Lage {1} roden? Das kostet {2}; eine neue Rebsorte pflanzt du im März oder April – sie trägt erst ab dem dritten Jahr.	Uproot {0} in {1}? It costs {2}; you can plant a new variety in March or April – it only bears from the third year.
+Ja, roden	Yes, uproot
+~{0} hl {1}, Güte {2} · kostet {3}	~{0} hl of {1}, quality {2} · costs {3}
+Lesen	Harvest
+ · Markt {0} %	 · market {0}%
+Als Rosé lesen	Harvest as rosé
+hell gekeltert · in 3 Monaten trinkfertig{0}	pressed pale · ready to drink in 3 months{0}
+Eiswein-Wette abbrechen	Cancel ice wine bet
+Für Eiswein hängen lassen	Leave hanging for ice wine
+Frostchance {0} % · die Trauben werden wieder normal gelesen	Frost chance {0}% · the grapes will be harvested normally again
+Frost im Dezember: {0} % · sonst ist die Ernte verloren	Frost in December: {0}% · otherwise the harvest is lost
+Roden	Uproot
+kostet {0} · macht Platz für eine andere Sorte	costs {0} · makes room for another variety
+bringt {0} · 90 % des Schätzwerts	brings {0} · 90% of the estimate
+Versteigerung zurückziehen	Withdraw from auction
+angemeldet für die nächste Versteigerung · Ausruf {0}	registered for the next auction · starting price {0}
+{0} sofort	{0} at once
+Versteigern	Auction off
+Ausruf {0}	Starting price {0}
+Die Lage {0} für {1} verkaufen? Der Weinberg ist danach weg, Trauben am Stock inklusive.	Sell {0} for {1}? The vineyard will be gone, including grapes on the vine.
+Ja, verkaufen	Yes, sell
+Bist du sicher?	Are you sure?
+Rebsorte wählen	Choose grape variety
+{0}: {1} · {2} hl/ha · Güte-Potenzial {3}/10	{0}: {1} · {2} hl/ha · quality potential {3}/10
+In {0} {1} · Markt {2} · neue Reben tragen erst ab dem dritten Jahr.	In {0} {1} · market {2} · new vines only bear from the third year.
+{0} pflanzen	Plant {0}
+kostet {0} für {1}	costs {0} for {1}
+Der Spielstand konnte nicht gesichert werden.	The game could not be saved.
+gefragt	in demand
+{0} · Jahr {1}{2}	{0} · year {1}{2}
+ · Tages-Challenge {0}	 · daily challenge {0}
+ · Endlosspiel	 · endless game
+ · {0} spult vor	 · {0} is fast-forwarding
+{0}:konto	{0}:konto
+Kontostand – zum Kontor	Account balance – to the office
+{0}:punkte	{0}:punkte
+Punkte – zur Rangliste im Dorf	Points – to the ranking in the village
+{0}:punktebalken	{0}:punktebalken
+Gutsplanung: Ziele, Ausbau, Preise	Estate planning: goals, expansion, prices
+Lexikon und Hilfe	Lexicon and help
+Offene Entscheidung	Pending decision
+Ende	End
+Menü ›	Menu ›
+Zug	Turn
+Tages-Challenge beendet. {0}	Daily challenge finished. {0}
+{0} hat gewonnen!	{0} has won!
+Alle Weingüter sind insolvent – Spiel vorbei.	All estates are insolvent – game over.
+Du bist insolvent und scheidest aus.	You are insolvent and drop out.
+Genossenschafts-Typ	Cooperative type
+Saale-Unstrut	Saale-Unstrut
+Bio-zertifiziert	Certified organic
+Bio-Vorreiter	Organic trailblazer
+Online-Shop	Online shop
+Bio-Siegel	Organic label
+Bio-Weinbau	Organic winegrowing
+Verspielt.	Forfeited.
+Barrique-Ausbau	Barrique ageing
+Tages-Challenge	Daily challenge
+Medaillen-Vitrine	Medal cabinet
+Bio-Stufenleiter	Organic ladder
+Kleines Rotweintal mit steilen Schieferhängen und vielen Ausflüglern.	A small red wine valley with steep slate slopes and many day trippers.
+Sonnigstes Gebiet: Burgunder in Hülle und Fülle, solide Nachfrage.	The sunniest region: Pinots in abundance, solid demand.
+Silvaner im Bocksbeutel, eigenwillig und bodenständig – Frost ist ein Thema.	Silvaner in the Bocksbeutel, headstrong and down-to-earth – frost is an issue.
+Kleines, mildes Gebiet an der Bergstraße – wenig bekannt, gute Rieslinge.	A small, mild region along the Bergstraße – little known, good Rieslings.
+Fast nur Steillagen im romantischen Welterbe-Rheintal: viele Touristen, viel Handarbeit.	Almost nothing but steep slopes in the romantic World Heritage Rhine valley: many tourists, lots of manual work.
+Weltberühmter Riesling aus Steilstlagen – teuer zu bewirtschaften, aber begehrt.	World-famous Riesling from the steepest slopes – expensive to farm, but coveted.
+Vielfältige Böden, feine Rieslinge – abseits der großen Touristenströme.	Diverse soils, fine Rieslings – off the beaten tourist track.
+Warm, flach, ertragreich – und die Weinstraße lockt die Gäste in Scharen.	Warm, flat, productive – and the wine route draws guests in droves.
+Adelige Rieslinglagen mit großem Namen – Boden ist hier besonders teuer.	Noble Riesling sites with a great name – land is especially expensive here.
+Größtes Gebiet: sanfte Hügel, hohe Erträge, günstiges Land – aber wenig Glamour.	The largest region: gentle hills, high yields, cheap land – but little glamour.
+Nördlichster Weinbau: kleine Erträge, günstiger Boden, ein echter Geheimtipp.	The northernmost winegrowing: small yields, cheap land, a real hidden gem.
+Terrassen an der Elbe: rare, gesuchte Weine, günstiges Land, harte Winter.	Terraces on the Elbe: rare, sought-after wines, cheap land, harsh winters.
+Trollinger und Lemberger, viel davon im eigenen Land getrunken.	Trollinger and Lemberger, much of it drunk in the region itself.
+# Bausteine, die erst beim Zusammensetzen entstehen
+Jan	Jan
+Feb	Feb
+Mär	Mar
+Apr	Apr
+Jun	Jun
+Jul	Jul
+Aug	Aug
+Sep	Sep
+Okt	Oct
+Nov	Nov
+Dez	Dec
+den USA	the USA
+den Niederlanden	the Netherlands
+Regent	Regent
+Solaris	Solaris
+Deutsch	Deutsch
+English	English
+{0} Mio. €	€{0} m
+{0} Tsd. €	€{0} k
+J. {0}	Y{0}
+Jg. {0}	vtg. {0}
+den {0}	{0}
+Ab Hof und online {0} Flaschen verkauft: +{1} (nach Vertriebskosten).	Cellar door and online: {0} bottles sold, +{1} (after sales costs).
+pflanzt {0} ha {1}.	plants {0} ha of {1}.
+rodet {0} ha {1}.	uproots {0} ha of {1}.
+„{0}“	“{0}”
+{0} Auftrag	{0} order
+{0} Aufträge	{0} orders
+{0} Parzelle	{0} plot
+{0} Parzellen	{0} plots
+{0} Nachfrage	{0} demand
+{0} Kosten	{0} costs
+{0} Preise	{0} prices
+{0} Punkt	{0} point
+{0} Punkte	{0} points
+{0}: „{1}“	{0}: “{1}”
+# Kennungen, die nie auf dem Bildschirm stehen
+!absatz
+!auftraege
+!auslese
+!bauen
+!bekanntheit
+!bestThisYear
+!bewertung
+!bieten
+!bio
+!biovorreiter
+!bottlesSold
+!brache
+!brennerei
+!discounter
+!e
+!edelsuess
+!einbruch
+!eiswein
+!en
+!erbe
+!erbschaft
+!erntehelfer
+!erntehilfe
+!export
+!exportboom
+!exportmeister
+!fernsehen
+!fernsehkoch
+!filmdreh
+!fire
+!firmenfeier
+!flaeche
+!foerderung
+!gaestehaus
+!gastronomie
+!gebietsskandal
+!gewitter
+!gewohnt
+!glas
+!gold
+!grossgrund
+!handelskette
+!hangrutsch
+!hire{0}
+!hochzeit
+!influencer
+!investor
+!jahrhundertunwetter
+!journalist
+!kaltzeit
+!kellerbrand
+!kellermeister
+!klassiker
+!korken
+!lagerbrand
+!lagern
+!lexikon
+!loan
+!lokalblatt
+!lunaris
+!maezen
+!marathon
+!max
+!medaille
+!medaillen
+!medals
+!n
+!nachbarlage
+!name
+!netWorth
+!november
+!onlineshop
+!orders
+!pflanzen
+!planted
+!points
+!praedikat
+!praktikum
+!preiskampf
+!pumpe
+!p{0}
+!raeumen
+!reblaus
+!rebschnitt
+!rechtsstreit
+!rehe
+!reputation
+!saubermann
+!savedAt
+!schaenke
+!schatzkammer
+!schulden
+!schuldenberg
+!schuldenfrei
+!sektbaron
+!setup
+!show
+!sommelier
+!sortenkoenig
+!sparen
+!sprint
+!stadtweinfest
+!stare
+!starkregen
+!state
+!steuer
+!strom
+!sturm
+!summary
+!tankleck
+!traktor
+!undefined
+!vereinsfest
+!vermoegen
+!versteigerung
+!vinothek
+!wandergruppe
+!warten
+!wasserschaden
+!weinfest
+!weinfuehrer
+!weinpapst
+!werben
+!wildschweine
+!zahlungsausfall
+!{0}× · {1} breit, Schrift {2}, {3} Zeile(n): {4}

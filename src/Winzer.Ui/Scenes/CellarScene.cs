@@ -121,7 +121,7 @@ internal static class CellarParts
     /// <summary>Titel und Unterzeile oben im Inspektor</summary>
     public static void Head(SkiaShape card, string title, string sub, Color? subColor = null)
     {
-        card.With(Kit.Text(title, Pad, 26, Inner, 46, title.Length > 27 ? 24 : 31, Theme.Ink, bold: true, serif: true));
+        card.With(Kit.Text(title, Pad, 26, Inner, 46, Translator.T(title).Length > 27 ? 24 : 31, Theme.Ink, bold: true, serif: true));
         card.With(Kit.Text(sub, Pad, 72, Inner, 28, 18, subColor ?? Theme.InkSoft));
     }
 
