@@ -33,6 +33,10 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
     /// (<see cref="GameSession.Post"/>); Prüfläufe lassen sie weg und spielen nacheinander.
     /// </summary>
     public Action<Action>? Post { get; set; }
+    /// <summary>Wartezeit für ein Bild zwischen den Zügen der Computergegner; nur für Köpfe ohne zweiten Thread (<see cref="GameSession.Pause"/>)</summary>
+    public Func<Task>? Pause { get; init; }
+    /// <summary>Der Kopf kann sich selbst beenden. Im Browser schließt der Spieler den Tab, dort fehlen diese Schaltflächen.</summary>
+    public bool CanQuit { get; init; } = true;
     /// <summary>Zustand des Hauptmenüs (Schritt, Auswahl), der einen Neuaufbau überdauert</summary>
     public MenuState Menu { get; } = new();
     public event Action? Changed;
@@ -84,7 +88,7 @@ public sealed class AppHost(ISaveStore store, IAudio audio)
         var id = saveId ?? NewSaveId(DateTime.Now);
         if (saveId is null) Store.Write(id, state);
         Anim.Reset();
-        Session = new GameSession(state, id, Store, Audio) { Post = Post };
+        Session = new GameSession(state, id, Store, Audio) { Post = Post, Pause = Pause };
         Session.Changed += () => Changed?.Invoke();
         Session.Resume();
         Changed?.Invoke();

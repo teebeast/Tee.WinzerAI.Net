@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- Browser-Kopf: dieselbe Oberfläche wie Winzer.Desktop als WebAssembly. Braucht die Workload wasm-tools. -->
+  <PropertyGroup>
+    <TargetFramework>$(WebTfm)</TargetFramework>
+    <RootNamespace>Winzer.Web</RootNamespace>
+    <!-- Nicht auf InvariantGlobalization stellen: Der Markt formatiert Zahlen mit der Kultur de-DE -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Beim Veröffentlichen vorab übersetzt: Der Meister rechnet sonst 3–4 Sekunden je Zug statt unter einer -->
+    <RunAOTCompilation Condition="'$(RunAOTCompilation)' == '' and '$(Configuration)' == 'Release'">true</RunAOTCompilation>
+    <!-- Spielstände gehen über Reflexion als JSON hinaus; deshalb bleiben die eigenen Assemblies ungekürzt (unten) -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <!-- BL0016 verlangt try/catch um jeden JS-Aufruf; winzer.js fängt selbst ab, was im Betrieb scheitern darf -->
+    <NoWarn>$(NoWarn);BL0016</NoWarn>
+    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Winzer.Ui\Winzer.Ui.csproj" />
+    <PackageReference Include="DrawnUi.Blazor.Wasm" Version="$(DrawnUiVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Winzer.Engine" />
+    <TrimmerRootAssembly Include="Winzer.Presentation" />
+    <TrimmerRootAssembly Include="Winzer.Ui" />
+    <TrimmerRootAssembly Include="SkiaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+  </ItemGroup>
+
+</Project>

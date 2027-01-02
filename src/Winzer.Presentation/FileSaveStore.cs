@@ -3,6 +3,29 @@ using Winzer.Engine;
 
 namespace Winzer.Presentation;
 
+/// <summary>Das Format eines gesicherten Spielstands ({ format, savedAt, state }) – in allen Köpfen dasselbe</summary>
+public static class SaveFile
+{
+    public static string Compose(GameState state) =>
+        $"{{\"format\":1,\"savedAt\":{DateTimeOffset.Now.ToUnixTimeMilliseconds()},\"state\":{Json.Serialize(state)}}}";
+
+    /// <summary>Liest einen Spielstand; null, wenn er unlesbar ist oder aus einer älteren Fassung stammt (wird nicht angehoben).</summary>
+    public static SaveSlot? Parse(string id, string content)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(content);
+            var savedAt = DateTimeOffset.FromUnixTimeMilliseconds(doc.RootElement.GetProperty("savedAt").GetInt64()).LocalDateTime;
+            var state = Json.DeserializeState(doc.RootElement.GetProperty("state").GetRawText());
+            return state is { Version: 17 } ? new SaveSlot(id, savedAt, state) : null;
+        }
+        catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
+}
+
 /// <summary>
 /// Spielstände als JSON-Dateien unter %LOCALAPPDATA%\WinzerAI\Spielstände – derselbe Ort und dasselbe
 /// Format ({ format, savedAt, state }) wie in der bisherigen Desktop-App.
@@ -30,8 +53,7 @@ public sealed class FileSaveStore : ISaveStore
     {
         try
         {
-            var savedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-            var content = $"{{\"format\":1,\"savedAt\":{savedAt},\"state\":{Json.Serialize(state)}}}";
+            var content = SaveFile.Compose(state);
             // Erst daneben schreiben, dann ersetzen – ein Absturz hinterlässt nie eine halbe Datei
             var temp = FileFor(id) + ".tmp";
             File.WriteAllText(temp, content);
@@ -63,13 +85,9 @@ public sealed class FileSaveStore : ISaveStore
         {
             try
             {
-                using var doc = JsonDocument.Parse(File.ReadAllText(file));
-                var savedAt = DateTimeOffset.FromUnixTimeMilliseconds(doc.RootElement.GetProperty("savedAt").GetInt64()).LocalDateTime;
-                var state = Json.DeserializeState(doc.RootElement.GetProperty("state").GetRawText());
-                // Ältere Fassungen des Spielstands werden nicht angehoben
-                if (state is { Version: 17 }) slots.Add(new SaveSlot(Path.GetFileNameWithoutExtension(file), savedAt, state));
+                if (SaveFile.Parse(Path.GetFileNameWithoutExtension(file), File.ReadAllText(file)) is { } slot) slots.Add(slot);
             }
-            catch (Exception e) when (e is IOException or JsonException or KeyNotFoundException or InvalidOperationException or UnauthorizedAccessException)
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 // Unlesbare Dateien werden übergangen
             }

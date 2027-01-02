@@ -101,14 +101,18 @@ public class OpponentTests
     }
 
     [Theory]
-    [InlineData(AiLevel.Meister, 1)]
-    [InlineData(AiLevel.Koenner, 2)]
-    [InlineData(null, 1)]
-    public void Im_Hintergrund_kommt_dasselbe_heraus(AiLevel? level, int humans)
+    [InlineData(AiLevel.Meister, 1, false)]
+    [InlineData(AiLevel.Koenner, 2, false)]
+    [InlineData(null, 1, false)]
+    // Wie im Browser: ohne zweiten Thread, mit Pausen zwischen den Gegnern
+    [InlineData(AiLevel.Meister, 1, true)]
+    [InlineData(AiLevel.Koenner, 2, true)]
+    [InlineData(null, 1, true)]
+    public void Im_Hintergrund_kommt_dasselbe_heraus(AiLevel? level, int humans, bool pauses)
     {
         var direct = new GameSession(Game.NewGame(Options(2, level, humans: humans)), "a", new MemorySaveStore(), new SilentAudio());
         var pump = new Pump();
-        var background = new GameSession(Game.NewGame(Options(2, level, humans: humans)), "b", new MemorySaveStore(), new SilentAudio()) { Post = pump.Post };
+        var background = new GameSession(Game.NewGame(Options(2, level, humans: humans)), "b", new MemorySaveStore(), new SilentAudio()) { Post = pump.Post, Pause = pauses ? () => Task.Delay(1) : null };
         for (var i = 0; i < 6; i++)
         {
             GameAction action = i == 3 ? new GameAction.AutoSkipTurn() : new GameAction.EndTurn();
@@ -124,6 +128,29 @@ public class OpponentTests
                 while (session.LiveLot is { } lot) session.Run(new GameAction.AuctionPass(lot.Id));
             }
         }
+    }
+
+    /// <summary>Ohne zweiten Thread hält die Oberfläche nur an, solange einer überlegt: Vor jedem steht sein Name auf dem Schirm.</summary>
+    [Fact]
+    public void Ohne_zweiten_Thread_gibt_es_vor_jedem_Gegner_eine_Pause()
+    {
+        var pump = new Pump();
+        var thread = Environment.CurrentManagedThreadId;
+        var shown = new List<string?>();
+        GameSession session = null!;
+        Task Pause()
+        {
+            Assert.Equal(thread, Environment.CurrentManagedThreadId);
+            // Erst zeichnen lassen, was gemeldet wurde, dann weiterrechnen
+            pump.Until(() => session.Thinking?.PlayerName is { } name && !shown.Contains(name));
+            shown.Add(session.Thinking!.PlayerName);
+            return Task.CompletedTask;
+        }
+        session = new GameSession(Game.NewGame(Options(2, AiLevel.Meister)), "test", new MemorySaveStore(), new SilentAudio()) { Post = pump.Post, Pause = Pause };
+        session.Run(new GameAction.EndTurn());
+        pump.Until(() => !session.Busy);
+        Assert.Equal([Ai.AiEstateNames[AiProfileId.Bio], Ai.AiEstateNames[AiProfileId.Tradition]], shown);
+        Assert.Equal(3, session.State.Month);
     }
 
     [Fact]

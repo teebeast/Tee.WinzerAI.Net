@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Browser-Kopf kommt über $(WebTfm) dazu, sobald DrawnUi/SkiaSharp unter .NET 11 für WebAssembly bauen -->
+    <!-- Derselbe Quelltext für beide Köpfe: Desktop (WPF) und Browser ($(WebTfm), Blazor WebAssembly) -->
     <TargetFrameworks>net11.0-windows;$(WebTfm)</TargetFrameworks>
   </PropertyGroup>
 

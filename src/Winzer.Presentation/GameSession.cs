@@ -76,6 +76,11 @@ public sealed class GameSession
     /// Ohne sie läuft alles nacheinander im Aufruf – für Tests, Autopilot und Prüfläufe. Das Ergebnis ist dasselbe.
     /// </summary>
     public Action<Action>? Post { get; init; }
+    /// <summary>
+    /// Für Köpfe ohne zweiten Thread (Browser): Ist sie neben <see cref="Post"/> gesetzt, überlegen die Computergegner auf
+    /// dem Thread der Oberfläche und warten zwischendurch hierauf, damit ein Bild gezeichnet werden kann.
+    /// </summary>
+    public Func<Task>? Pause { get; init; }
     /// <summary>Die Computergegner ziehen gerade: Weitere Züge werden bis dahin nicht angenommen.</summary>
     public bool Busy { get; private set; }
     /// <summary>Anzeige „… überlegt“; null, solange es zu schnell geht, um sie zu lesen</summary>
@@ -207,7 +212,8 @@ public sealed class GameSession
             });
         }
         // Die Gegner rechnen auf Kopien; State bleibt bis zum Ergebnis unverändert und darf weiter gezeichnet werden
-        Task.Run(() =>
+        if (Pause is { } pause) _ = Cooperate(pause);
+        else Task.Run(() =>
         {
             GameState? result = null;
             Exception? error = null;
@@ -219,6 +225,36 @@ public sealed class GameSession
             {
                 error = e;
             }
+            Complete(result, error);
+        });
+
+        async Task Cooperate(Func<Task> pause)
+        {
+            GameState? result = null;
+            Exception? error = null;
+            try
+            {
+                var drawn = Stopwatch.StartNew();
+                foreach (var (state, done) in Advisor.Steps(applied))
+                {
+                    result = state;
+                    if (done) break;
+                    var earlier = shown;
+                    Progress(state);
+                    // Zeichnen lassen, wenn es etwas Neues zu sehen gibt oder die Oberfläche schon länger steht
+                    if (shown == earlier && drawn.ElapsedMilliseconds < 100) continue;
+                    await pause();
+                    drawn.Restart();
+                }
+            }
+            catch (Exception e)
+            {
+                (result, error) = (null, e);
+            }
+            Complete(result, error);
+        }
+
+        void Complete(GameState? result, Exception? error) =>
             post(() =>
             {
                 Busy = false;
@@ -233,7 +269,6 @@ public sealed class GameSession
                     ExceptionDispatchInfo.Throw(error!);
                 }
             });
-        });
     }
 
     /// <summary>Übernimmt den Stand nach den Zügen der anderen und zeigt, was seitdem geschehen ist.</summary>

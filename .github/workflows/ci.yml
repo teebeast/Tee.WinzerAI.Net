@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
+      - name: WebAssembly-Werkzeuge (Browser-Kopf)
+        run: dotnet workload install wasm-tools
       - name: Bauen
         run: dotnet build Winzer.slnx -c Release
       - name: Tests (Regeln, Vergleichspartien gegen das Original)

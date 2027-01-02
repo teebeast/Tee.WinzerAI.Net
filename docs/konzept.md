@@ -44,6 +44,8 @@ Geprüft mit einem Wegwerfprojekt (gemeinsame UI-Bibliothek, WPF-Kopf, Blazor-WA
 | Hilft die SkiaSharp-Vorabversion 4.158? | Nein. Sie enthält Bibliotheken für 6.0.2 und linkt, aber DrawnUi prüft zur Laufzeit auf Version 148 und bricht ab. Hebt man alle SkiaSharp-Pakete an, fehlen HarfBuzz-Symbole beim Linken. |
 | Läuft der Browser-Kopf vorerst unter `net10.0`? | Offen. Das Projekt baut mit dem SDK 11, linkt SkiaSharp aber nur mit installierter Workload `wasm-tools-net10`. Die Workload habe ich nicht installiert, deshalb ist dieser Weg ungeprüft. |
 
+**Nachtrag 2.1.2027:** Mit DrawnUi 1.11.0.16 (eigenes Ziel `net11.0`, SkiaSharp 4.159 mit Bibliotheken für Emscripten 6.0.2) baut, linkt und zeichnet der Browser-Kopf unter .NET 11. `WebTfm` ist gesetzt, der Kopf liegt in `src/Winzer.Web`, Einzelheiten in `docs/browser.md`. Die Tabelle beschreibt den Stand vom November 2026.
+
 Folgerungen:
 
 1. Engine, Präsentationsschicht und Tests zielen auf `net11.0`, der Desktop auf `net11.0-windows`.
@@ -286,7 +288,7 @@ Phase 1 und der Anfang von Phase 2 hängen nicht voneinander ab und können para
 
 | Risiko | Einschätzung | Gegenmaßnahme |
 |---|---|---|
-| Browser-Kopf unter .NET 11 baut nicht | eingetreten (Abschnitt 3) | Desktop zuerst; `WebTfm` als Schalter; in Phase 6 neu prüfen |
+| Browser-Kopf unter .NET 11 baut nicht | behoben mit DrawnUi 1.11.0.16 (Abschnitt 3) | vor jedem Anheben von DrawnUi auch den Browser-Kopf prüfen |
 | DrawnUi für WPF ist jung | rund 4.500 Downloads, Touch laut Dokumentation ungetestet, ein Hauptentwickler | DrawnUi nur in `Winzer.Ui`; eigene Steuerelemente auf wenigen Grundbausteinen; Version festschreiben |
 | Abweichungen zwischen JavaScript- und C#-Rechnung | wahrscheinlich an einzelnen Stellen | Vergleichstest meldet Monat und Feld |
 | Ladezeit und Tempo im Browser | WebAssembly ohne AOT läuft interpretiert | AOT und Trimming in Phase 6 einplanen; Engine und Serialisierung von Anfang an ohne Reflexion |
@@ -299,7 +301,7 @@ Phase 1 und der Anfang von Phase 2 hängen nicht voneinander ab und können para
 Getroffen am 11.11.2026:
 
 1. **Handy-Hochformat:** nicht vorgesehen.
-2. **Browser-Kopf:** zurückgestellt, bis er unter .NET 11 baut. `WebTfm` in `Directory.Build.props` bleibt leer.
+2. **Browser-Kopf:** war zurückgestellt, bis er unter .NET 11 baut; seit Januar 2027 umgesetzt (`docs/browser.md`).
 3. **Lese in Halbmonaten:** Teil der ersten Version (erweiterte Regeln).
 4. **Name:** bleibt „WinzerAI“.
 
@@ -315,7 +317,7 @@ Stand 12.11.2026. Maßgeblich ist der Code; diese Liste sagt, was davon geprüft
 | 3 Vollständig | fertig | Ganze Partien über die Spielsitzung (`FullGameTests`: klassisch, erweitert, zwei Menschen, Jahreslimit, jede Zugart außer dem verdeckten Gebot der Computergegner). Ganze Partien im echten Fenster (`--selbstspiel`), bei denen nach jedem Zug reihum alle Szenen, Reiter und Überlagerungen gezeichnet werden: sieben Partien, kein Fehler. Echte Mausklicks auf die Aktionen aller Szenen und echte Tastendrücke für alle Kürzel. Spielstände: sichern, laden, weiterspielen, löschen (`SaveStoreTests`) |
 | 4 Aufhübschen | teilweise | Gemalte Szenen, Jahreszeiten, Regen und Schnee als Zeichnung; **keine** Shader, **keine** Animationen, Systemschriften statt mitgelieferter |
 | 5 Regelversion 2 | fertig, Balancing vorläufig | 18 Regeltests, Tests zum Spielende; Report mit 2 Seeds: Vermögen nach 15 Jahren rund 2 statt 6,5 Mio. €, Punkte +18 %, Pleiten der Computergegner 1 statt 3 von 104 |
-| 6 Browser | zurückgestellt | – |
+| 6 Browser | spielbar | `docs/browser.md` nennt, was geprüft ist und was nicht |
 | 7 Erweiterungen | offen | – |
 | Auslieferung | ZIP fertig, Installer vorbereitet | `installer/build.ps1` baut je Architektur ein ZIP; beide entpackt, gestartet und eine Partie gespielt (x64 in der Emulation). Das Inno-Setup-Skript ist geschrieben, aber **nie gebaut** – Inno Setup ist auf dem Entwicklungsrechner nicht installiert |
 
@@ -339,7 +341,7 @@ Stand 12.11.2026. Maßgeblich ist der Code; diese Liste sagt, was davon geprüft
 
 - **Ansichtsmodelle je Szene** gibt es nicht. Die Szenen lesen den Spielzustand direkt und nutzen die Rechenfunktionen der Engine; `GameSession` und `Navigator` bilden die Präsentationsschicht.
 - **Skalierung:** Statt `RescalingCanvas` rechnet `Kit` alle Maße beim Aufbau um; nach jeder Änderung und bei jeder Größenänderung wird der Baum neu aufgebaut.
-- **JSON:** Serialisierung über Reflexion statt Quellgenerator. Für den Browser-Kopf (Trimming, AOT) muss das umgestellt werden.
+- **JSON:** Serialisierung über Reflexion statt Quellgenerator. Im Browser-Kopf funktioniert das, weil die Winzer-Assemblies vom Trimming ausgenommen sind; der Quellgenerator würde den Download verkleinern.
 - **Gutsausbau:** vier Ausbauten (Gutsschänke, Gästehaus, Brennerei, Schatzkammer) und die Stiftung. Die Sektmanufaktur entfiel; die Schatzkammer wirkt als Preis- und Punktebonus, das Einlagern einzelner Jahrgänge bleibt eine Erweiterung.
 - **Parzellen versteigern lassen** (nach der ersten Fassung ergänzt): Neben dem Direktverkauf zu 90 % des Schätzwerts lässt sich eine Parzelle zur nächsten Versteigerung anmelden. Sie kommt dort als eigenes Los mit Ausruf bei 80 % unter den Hammer; der Einlieferer bietet auf sein Los nicht mit. Mit zwei Bietern steigt der Preis über den Direktverkauf, mit einem bleibt es beim Ausruf, ohne Gebot bleibt die Parzelle beim Gut. Bis zur Ankündigung lässt sich die Anmeldung zurückziehen; angemeldete Parzellen können nicht verkauft, gerodet oder bepflanzt werden.
 - **Ambitionen** bringen ihre Punkte sofort beim Erreichen (einmalig, je nach Schwierigkeit 15 bis 60; gewählt wird bis zum Ende des zweiten Jahres; Sektbaron wird, wer in vier Jahren je mindestens 5 hl ansetzt; der Großgrundbesitzer verlangt 20 ha – 30 ha waren in Probepartien über zehn Jahre nicht ohne Pleite zu erreichen), nicht erst bei Spielende – eine Partie endet, sobald jemand das Punkteziel erreicht.

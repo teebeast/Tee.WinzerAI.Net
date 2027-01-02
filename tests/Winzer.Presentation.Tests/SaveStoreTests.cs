@@ -25,6 +25,18 @@ public class SaveStoreTests : IDisposable
     });
 
     [Fact]
+    public void Format_ist_in_allen_Koepfen_dasselbe_und_Unlesbares_wird_uebergangen()
+    {
+        var state = NewGame();
+        var slot = SaveFile.Parse("x", SaveFile.Compose(state));
+        Assert.NotNull(slot);
+        Assert.Equal("x", slot.Id);
+        Assert.Equal(Json.Serialize(state), Json.Serialize(slot.State));
+        Assert.Null(SaveFile.Parse("x", "{ halb"));
+        Assert.Null(SaveFile.Parse("x", "{}"));
+    }
+
+    [Fact]
     public void Jeder_Zug_wird_gesichert_und_laesst_sich_laden()
     {
         var store = new FileSaveStore(root);

@@ -187,7 +187,7 @@ internal static class MenuPages
         card.With(text is null
             ? Kit.Text("Die Lizenztexte der Fremdsoftware liegen der ausgelieferten Fassung als THIRD-PARTY-NOTICES.txt bei. Diese Fassung ist ein Entwicklerbau ohne die Datei.",
                 60, 226, 980, 64, 20, Theme.InkSoft, maxLines: 2)
-            : Kit.Text("Alle Lizenztexte, auch die der Bausteine von Skia, HarfBuzz und .NET, stehen in THIRD-PARTY-NOTICES.txt im Programmordner.",
+            : Kit.Text("Alle Lizenztexte, auch die der Bausteine von Skia, HarfBuzz und .NET, stehen in THIRD-PARTY-NOTICES.txt.",
                 60, y + 12, 980, 64, 20, Theme.InkSoft, maxLines: 2));
         layer.With(card);
         MenuUi.Footer(layer, "Hauptmenü", () => MainMenu.Go(app, MainMenu.Home), "Lizenztexte öffnen", () => app.Notices.Open(),

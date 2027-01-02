@@ -6,7 +6,7 @@ namespace Winzer.Presentation;
 /// </summary>
 public interface INotices
 {
-    /// <summary>Inhalt der Datei; null, wenn diese Fassung keine mitbringt (Entwicklerbau, Browser)</summary>
+    /// <summary>Inhalt der Datei; null, wenn diese Fassung keine mitbringt (Entwicklerbau)</summary>
     string? Read();
     /// <summary>Öffnet die Datei im Textbetrachter des Systems; false, wenn das nicht ging</summary>
     bool Open();
@@ -85,6 +85,7 @@ public static class ThirdPartyNotices
         _ when id.StartsWith("Microsoft.NETCore.App.", StringComparison.Ordinal) => ".NET",
         _ when id.StartsWith("Microsoft.WindowsDesktop.App.", StringComparison.Ordinal) => ".NET (WPF)",
         _ when id.StartsWith("Microsoft.Extensions.", StringComparison.Ordinal) => "Microsoft.Extensions",
+        _ when id.StartsWith("Microsoft.AspNetCore.", StringComparison.Ordinal) || id.StartsWith("Microsoft.JSInterop", StringComparison.Ordinal) => "ASP.NET Core",
         _ when id.StartsWith("Avalonia.Angle.", StringComparison.Ordinal) => "ANGLE",
         "ShimSkiaSharp" => "Svg.Skia",
         "Svg.Custom" => "SVG.NET",
