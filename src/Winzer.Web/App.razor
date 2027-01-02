@@ -1,0 +1,132 @@
+@namespace Winzer.Web
+@using DrawnUi.Draw
+@using DrawnUi.Views
+@using Microsoft.JSInterop
+@using Winzer.Presentation
+@using Winzer.Ui
+@implements IDisposable
+@inject IJSInProcessRuntime JS
+@inject BrowserSaveStore Store
+@inject HttpClient Http
+
+@* Die Seite hält genau eine gezeichnete Fläche; alles Sichtbare kommt aus AppHost – wie MainWindow im Desktop-Kopf. *@
+@if (width > 0)
+{
+    <Canvas @ref="canvas" WidthRequest="@width" HeightRequest="@height" RenderingMode="RenderingModeType.Accelerated"
+            Gestures="GesturesMode.Enabled" Content="@root" />
+}
+
+@code {
+    // Bleibt dauerhaft Inhalt der Fläche, nur sein Kind wird ausgetauscht: Bekommt Canvas nach dem ersten Bild einen anderen
+    // Content, zeichnet es unter DrawnUi 1.11.0.16 nichts mehr, und das Bild bleibt schwarz.
+    readonly SkiaLayout root = new() { Type = LayoutType.Absolute, HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill };
+    readonly CancellationTokenSource closing = new();
+    AppHost app = null!;
+    Canvas? canvas;
+    SkiaControl? shown;
+    DotNetObjectReference<App>? self;
+    double width, height;
+    bool visible = true, rebuildPending;
+    int trailing;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var notices = new WebNotices(JS);
+        await Task.WhenAll(Store.LoadAsync(), notices.LoadAsync(Http));
+        Translator.Language = Translator.FromSetting(Store.GetSetting("sprache"), System.Globalization.CultureInfo.CurrentUICulture);
+        app = new AppHost(Store, new WebAudio(JS) { Muted = Store.GetSetting("muted") == "1" })
+        {
+            Notices = notices,
+            CanQuit = false,
+            Post = work => _ = Dispatch(work),
+            // Ein Thread für alles: zwischen den Zügen der Computergegner kurz warten, damit „… überlegt“ zu sehen ist
+            Pause = () => Task.Delay(40),
+        };
+        app.Changed += ScheduleRebuild;
+        Store.Failed += ScheduleRebuild;
+        Kit.HoverChanged += ShowCursor;
+        self = DotNetObjectReference.Create(this);
+        JS.InvokeVoid("winzer.start", self);
+        _ = Dispatch(Animate);
+    }
+
+    /// <summary>Fehler aus nachgereichter Arbeit gehen an Blazor (Fehlerleiste, Konsole) statt verloren.</summary>
+    async Task Dispatch(Func<Task> work)
+    {
+        try { await InvokeAsync(work); }
+        catch (Exception e) when (e is not OperationCanceledException) { await DispatchExceptionAsync(e); }
+    }
+
+    Task Dispatch(Action work) => Dispatch(() => { work(); return Task.CompletedTask; });
+
+    [JSInvokable]
+    public void Resized(double w, double h)
+    {
+        if (w < 1 || h < 1 || (w == width && h == height)) return;
+        (width, height) = (w, h);
+        // Die Fläche erst vergrößern, dann für die neue Größe aufbauen
+        StateHasChanged();
+        ScheduleRebuild();
+    }
+
+    [JSInvokable]
+    public void VisibilityChanged(bool now)
+    {
+        visible = now;
+        if (now) trailing = 8;
+    }
+
+    /// <summary>Taste nach ihrer Lage (<c>KeyboardEvent.code</c>) oder ihrem Zeichen; true, wenn das Spiel sie verbraucht hat.</summary>
+    [JSInvokable]
+    public bool KeyPressed(string key) => app.HandleKey(key);
+
+    void ShowCursor() => JS.InvokeVoid("winzer.cursor", Kit.Hovering > 0);
+
+    /// <summary>Mehrere Änderungen in einem Zug führen zu einem einzigen Neuaufbau.</summary>
+    void ScheduleRebuild()
+    {
+        if (rebuildPending) return;
+        rebuildPending = true;
+        _ = Dispatch(async () =>
+        {
+            await Task.Yield();
+            rebuildPending = false;
+            Rebuild();
+        });
+    }
+
+    void Rebuild()
+    {
+        if (width < 1) return;
+        var previous = shown;
+        shown = app.Build(width, height);
+        if (previous is not null) root.RemoveSubView(previous);
+        root.AddSubView(shown);
+        previous?.Dispose();
+        trailing = 8;
+        root.Update();
+    }
+
+    /// <summary>Bewegte Bilder wie im Desktop-Kopf: Übergänge flüssig, Wetter gemächlich, sonst Ruhe.</summary>
+    async Task Animate()
+    {
+        while (!closing.IsCancellationRequested)
+        {
+            await Task.Delay(Anim.InTransition ? 16 : 50, closing.Token);
+            var draw = Anim.Step(ambient: visible);
+            if (draw) trailing = 8;
+            else if (trailing > 0) trailing--;
+            else continue;
+            canvas?.Update();
+        }
+    }
+
+    public void Dispose()
+    {
+        closing.Cancel();
+        app.Changed -= ScheduleRebuild;
+        Store.Failed -= ScheduleRebuild;
+        Kit.HoverChanged -= ShowCursor;
+        self?.Dispose();
+    }
+}

@@ -68,7 +68,7 @@ public static class MainMenu
         layer.With(Kit.Text("Übernimm ein Weingut mit 10 ha, keltere die besten Weine und miss dich mit klugen Computer-Winzern.",
             116, 322, 700, 76, 25, Theme.Cream, maxLines: 2));
 
-        var panel = Kit.Glass(104, 430, 560, 524, 24);
+        var panel = Kit.Glass(104, 430, 560, app.CanQuit ? 524 : 426, 24);
         const double x = 28, w = 504, h = 84;
         var y = 24.0;
         if (saves.Count > 0)
@@ -91,7 +91,7 @@ public static class MainMenu
         panel.With(Kit.Button("Spielstände", x, y, w, h, () => Go(app, Saves), ButtonKind.Dark,
             saves.Count == 0 ? "Laden und löschen" : saves.Count == 1 ? "1 Spielstand · laden und löschen" : $"{saves.Count} Spielstände · laden und löschen", fontSize: 26));
         y += 98;
-        panel.With(Kit.Button("Beenden", x, y, w, h, app.Quit, ButtonKind.Dark, "Jede Partie wird nach jedem Zug automatisch gespeichert", fontSize: 26));
+        if (app.CanQuit) panel.With(Kit.Button("Beenden", x, y, w, h, app.Quit, ButtonKind.Dark, "Jede Partie wird nach jedem Zug automatisch gespeichert", fontSize: 26));
         layer.With(panel);
 
         layer.With(Kit.Text("Alle Weingüter, Personen, Siegel und Prämierungen sind frei erfunden.", 116, 992, 640, 30, 19, Theme.CreamSoft));
@@ -365,8 +365,6 @@ internal static class MenuUi
 /// <summary>Gemalte Weinlandschaft für Titel und Hintergrund des Menüs</summary>
 internal static class MenuArt
 {
-    static readonly SKTypeface SerifBold = SKTypeface.FromFamilyName(Theme.Serif, SKFontStyle.Bold);
-
     const string FarHill = "M0 520 C260 420 520 470 760 440 C1040 400 1300 470 1560 430 C1720 410 1840 440 1920 430 L1920 1080 L0 1080 Z";
     const string MidHill = "M0 640 C300 540 640 600 900 560 C1200 510 1500 600 1920 540 L1920 1080 L0 1080 Z";
     const string River = "M0 700 C300 660 520 720 820 690 C1100 660 1400 720 1920 670 L1920 730 C1400 780 1100 720 820 750 C520 780 300 720 0 760 Z";
@@ -554,7 +552,7 @@ internal static class MenuArt
     /// <summary>Schriftzug „WinzerAI“ mit goldenem „AI“ und Zierlinie</summary>
     static void Title(SKCanvas c)
     {
-        using var font = new SKFont(SerifBold, 168);
+        using var font = new SKFont(Theme.Face(serif: true, bold: true), 168);
         var first = font.MeasureText("Winzer");
         using (var shadow = new SKPaint { IsAntialias = true, Color = SKColors.Black.WithAlpha(150), MaskFilter = SKMaskFilter.CreateBlur(SKBlurStyle.Normal, 10) })
             c.DrawText("WinzerAI", 108, 252, font, shadow);

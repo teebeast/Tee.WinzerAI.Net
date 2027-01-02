@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md)
 
-Rundenbasierte Weingut-Simulation – Neuauflage von [Tee.WinzerAI](https://github.com/teebeast/Tee.WinzerAI) auf .NET 11 mit einer gezeichneten Oberfläche (DrawnUi) als Windows-App. Ein Browser-Kopf (Blazor WebAssembly) ist vorbereitet und folgt, sobald DrawnUi und SkiaSharp unter .NET 11 für WebAssembly bauen.
+Rundenbasierte Weingut-Simulation – Neuauflage von [Tee.WinzerAI](https://github.com/teebeast/Tee.WinzerAI) auf .NET 11 mit einer gezeichneten Oberfläche (DrawnUi) als Windows-App. Dieselbe Oberfläche läuft auch im Browser (Blazor WebAssembly, `src/Winzer.Web`).
 
 ![Das Gut im Mai des zweiten Jahres](docs/screenshot.png)
 

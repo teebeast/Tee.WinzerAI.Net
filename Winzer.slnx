@@ -5,6 +5,7 @@
     <Project Path="src/Winzer.Engine/Winzer.Engine.csproj" />
     <Project Path="src/Winzer.Presentation/Winzer.Presentation.csproj" />
     <Project Path="src/Winzer.Ui/Winzer.Ui.csproj" />
+    <Project Path="src/Winzer.Web/Winzer.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Winzer.Engine.Tests/Winzer.Engine.Tests.csproj" />

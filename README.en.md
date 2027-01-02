@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English**
 
-A turn-based winery simulation – a remake of [Tee.WinzerAI](https://github.com/teebeast/Tee.WinzerAI) on .NET 11 with a drawn user interface (DrawnUi) as a Windows app. A browser head (Blazor WebAssembly) is prepared and will follow as soon as DrawnUi and SkiaSharp build for WebAssembly under .NET 11.
+A turn-based winery simulation – a remake of [Tee.WinzerAI](https://github.com/teebeast/Tee.WinzerAI) on .NET 11 with a drawn user interface (DrawnUi) as a Windows app. The same user interface also runs in the browser (Blazor WebAssembly, `src/Winzer.Web`).
 
 ![The estate in May of the second year](docs/screenshot.en.png)
 

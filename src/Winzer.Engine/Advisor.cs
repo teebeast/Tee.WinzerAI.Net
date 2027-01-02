@@ -157,34 +157,42 @@ public static class Advisor
     /// <param name="thinking">Wird vor jedem Zug eines Computergegners mit dem Stand davor gerufen – für die Anzeige „… überlegt“</param>
     public static GameState Advance(GameState state, Action<GameState>? thinking = null)
     {
-        var s = Opponents(state, thinking);
-        for (var guard = 0; guard < 10_000; guard++)
+        var s = state;
+        foreach (var (next, done) in Steps(state))
         {
-            if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Ai.ActiveHumans(s).Count() == 0) return s;
-            var skip = Rules.CurrentPlayer(s).AutoSkip;
-            if (skip is null) return s;
-            if (Bio.GameMonth(s) >= skip.Until || ImportantHints(s).Count > 0)
-            {
-                s = s.Clone();
-                Rules.CurrentPlayer(s).AutoSkip = null;
-                return s;
-            }
-            s = Opponents(Game.ApplyAction(s, new GameAction.EndTurn()), thinking);
+            s = next;
+            if (!done) thinking?.Invoke(next);
         }
         return s;
     }
 
-    /// <summary>Wie <see cref="Ai.RunAiTurns"/>, meldet aber vorher, wer zieht.</summary>
-    static GameState Opponents(GameState state, Action<GameState>? thinking)
+    /// <summary>
+    /// <see cref="Advance"/> in Schritten: liefert vor jedem Zug eines Computergegners den Stand davor und zuletzt mit
+    /// <c>Done</c> das Ergebnis. Zwischen zwei Schritten kann ein Kopf ohne zweiten Thread (Browser) ein Bild zeichnen.
+    /// </summary>
+    public static IEnumerable<(GameState State, bool Done)> Steps(GameState state)
     {
-        if (thinking is null) return Ai.RunAiTurns(state);
         var s = state;
         for (var guard = 0; guard < 10_000; guard++)
         {
-            if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Rules.CurrentPlayer(s).Ai is null || Ai.ActiveHumans(s).Count == 0) return s;
-            thinking(s);
-            s = Ai.PlayAiTurn(s);
+            // Wie Ai.RunAiTurns, meldet aber vorher, wer zieht
+            for (var turns = 0; turns < 10_000; turns++)
+            {
+                if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Rules.CurrentPlayer(s).Ai is null || Ai.ActiveHumans(s).Count == 0) break;
+                yield return (s, false);
+                s = Ai.PlayAiTurn(s);
+            }
+            if (!string.IsNullOrEmpty(s.WinnerId) || s.Finished || Ai.ActiveHumans(s).Count == 0) break;
+            var skip = Rules.CurrentPlayer(s).AutoSkip;
+            if (skip is null) break;
+            if (Bio.GameMonth(s) >= skip.Until || ImportantHints(s).Count > 0)
+            {
+                s = s.Clone();
+                Rules.CurrentPlayer(s).AutoSkip = null;
+                break;
+            }
+            s = Game.ApplyAction(s, new GameAction.EndTurn());
         }
-        return s;
+        yield return (s, true);
     }
 }

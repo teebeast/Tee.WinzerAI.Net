@@ -1028,6 +1028,9 @@ menü	menü
 Escape	Escape
 Georgia	Georgia
 Segoe UI	Segoe UI
+Gelasio	Gelasio
+Selawik	Selawik
+WinzerSymbole1, WinzerSymbole2, WinzerEmoji	WinzerSymbole1, WinzerSymbole2, WinzerEmoji
 Seite	Page
 {0} {1} von {2}	{0} {1} of {2}
 Zurückblättern	Previous page
@@ -1813,7 +1816,7 @@ Hinweise zu fremder Software und zu den Namen im Spiel	Notes on third-party soft
 📜 Lizenzen	📜 Licences
 WinzerAI steht unter der MIT-Lizenz und nutzt quelloffene Software von Dritten. Alle Namen von Weingütern, Personen, Siegeln und Prämierungen im Spiel sind frei erfunden.	WinzerAI is released under the MIT licence and uses third-party open-source software. All names of estates, people, labels and awards in the game are fictitious.
 Die Lizenztexte der Fremdsoftware liegen der ausgelieferten Fassung als THIRD-PARTY-NOTICES.txt bei. Diese Fassung ist ein Entwicklerbau ohne die Datei.	The licence texts of the third-party software are included with the released version as THIRD-PARTY-NOTICES.txt. This is a development build without that file.
-Alle Lizenztexte, auch die der Bausteine von Skia, HarfBuzz und .NET, stehen in THIRD-PARTY-NOTICES.txt im Programmordner.	All licence texts, including those of the components of Skia, HarfBuzz and .NET, are in THIRD-PARTY-NOTICES.txt in the program folder.
+Alle Lizenztexte, auch die der Bausteine von Skia, HarfBuzz und .NET, stehen in THIRD-PARTY-NOTICES.txt.	All licence texts, including those of the components of Skia, HarfBuzz and .NET, are in THIRD-PARTY-NOTICES.txt.
 Lizenztexte öffnen	Open licence texts
 Nur in der ausgelieferten Fassung	Only in the released version
 Die Chronik ist noch leer	The chronicle is still empty

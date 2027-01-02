@@ -8,8 +8,30 @@ namespace Winzer.Ui;
 /// <summary>Farben und Schriften der Oberfläche</summary>
 public static class Theme
 {
+#if WINDOWS
     public const string Serif = "Georgia";
     public const string Sans = "Segoe UI";
+#else
+    // Der Browser kennt keine Systemschriften: freie Schriften gleicher Laufweite, vom Kopf beim Start angemeldet
+    public const string Serif = "Gelasio";
+    public const string Sans = "Selawik";
+    /// <summary>Schriften für Symbole und Emojis, die Selawik und Gelasio nicht haben (tools/webschriften)</summary>
+    public const string Fallback = "WinzerSymbole1, WinzerSymbole2, WinzerEmoji";
+#endif
+
+    static readonly Dictionary<(bool Serif, bool Bold), SKTypeface> Faces = [];
+
+    /// <summary>Schriftschnitt zum Messen und für selbst gemalten Text; gehört der Oberfläche, nicht freigeben.</summary>
+    public static SKTypeface Face(bool serif = false, bool bold = false)
+    {
+        if (Faces.TryGetValue((serif, bold), out var face)) return face;
+#if WINDOWS
+        face = SKTypeface.FromFamilyName(serif ? Serif : Sans, bold ? SKFontStyle.Bold : SKFontStyle.Normal);
+#else
+        face = SkiaFontManager.Instance.GetFont(serif ? Serif : Sans, bold ? 700 : 400);
+#endif
+        return Faces[(serif, bold)] = face;
+    }
 
     public static Color C(string hex) => Colors.ToColor(hex);
 
@@ -269,15 +291,13 @@ public static class Kit
     public static SkiaShape Glass(double x, double y, double w, double h, double radius = 18, bool shadow = true) =>
         Box(x, y, w, h, Theme.Glass, radius, shadow: shadow);
 
-    static readonly SKTypeface SansFace = SKTypeface.FromFamilyName(Theme.Sans);
-
     /// <summary>
     /// Gemessene Breite eines einzeiligen Textes in Entwurfseinheiten. Entscheidet, ob ein Text umbrechen muss –
     /// eine Schätzung über die Zeichenzahl lag oft daneben und reservierte dann Platz für eine Zeile, die es nicht gab.
     /// </summary>
     public static double TextWidth(string text, double size)
     {
-        using var font = new SKFont(SansFace, (float)size);
+        using var font = new SKFont(Theme.Face(), (float)size);
         return font.MeasureText(Translator.T(text));
     }
 
@@ -286,8 +306,7 @@ public static class Kit
 
     static void CheckWidth(string text, double w, double size, bool bold, bool serif, int maxLines)
     {
-        using var face = SKTypeface.FromFamilyName(serif ? Theme.Serif : Theme.Sans, bold ? SKFontStyle.Bold : SKFontStyle.Normal);
-        using var font = new SKFont(face, (float)size);
+        using var font = new SKFont(Theme.Face(serif, bold), (float)size);
         var width = font.MeasureText(text);
         // Mehrzeiliger Text bricht an Wortgrenzen um und füllt die Zeilen nicht ganz
         var room = maxLines == 1 ? w : w * maxLines * 0.93;
@@ -309,13 +328,23 @@ public static class Kit
         // Hier kommt jeder Text der Oberfläche vorbei – die eine Stelle, an der übersetzt wird
         text = Translator.T(text);
         if (TooWide is not null) CheckWidth(text, w, size, bold, serif, maxLines);
+#if !WINDOWS
+        // Das Variantenzeichen hinter Emojis hat in den Textschriften kein Bild und erschiene als Pünktchen; die Emoji-Schrift braucht es nicht
+        text = text.Replace("\uFE0F", "");
+#endif
         var label = NeedsRich(text) ? new SkiaRichLabel(text) : new SkiaLabel(text);
         label.FontSize = size * S;
         label.TextColor = color;
         label.FontFamily = serif ? Theme.Serif : Theme.Sans;
+#if !WINDOWS
+        label.FontFamilyFallback = Theme.Fallback;
+#endif
         if (bold)
         {
+#if WINDOWS
             label.FontAttributes = FontAttributes.Bold;
+#endif
+            // Im Browser wählt das Gewicht allein den fetten Schnitt; mit FontAttributes würde er noch einmal künstlich gefettet
             label.FontWeight = 700;
         }
         label.HorizontalTextAlignment = align switch
